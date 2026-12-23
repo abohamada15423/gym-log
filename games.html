@@ -64,6 +64,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .games [aria-pressed=true]{background:#7c2014;color:var(--ivory);box-shadow:inset 0 0 0 2.5px var(--ivory)}
 .small button{padding:6px 2px;font-size:14px}.small svg{width:34px;height:34px}
 .joining #pickMode,.joining #joinF,.joining .solo,.joining .look{display:none}
+.last .alt{padding-inline:12px;font-size:14.5px;white-space:nowrap}.last .look{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.last .pop{flex:0 0 auto}
+#away p{margin:0;color:var(--dim)}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #picks{display:grid;gap:14px}
 .chip{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;padding:9px 3px 8px;border-radius:14px;background:rgba(246,239,221,.07);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-weight:600;line-height:1.2;color:var(--dim);min-height:44px}
@@ -213,17 +215,37 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   #acts{right:8px;bottom:calc(var(--hand) + 34px);gap:7px}.act{min-height:46px;padding:2px 16px;font-size:16px}
   .seat{padding:4px 10px 5px}.seat b{font-size:14px}
 }
-@media(max-height:710px) and (min-width:761px){
+@media(max-height:740px) and (min-width:761px){
   .side{padding-block:12px;gap:9px}.side h1{font-size:70px}.side p{font-size:15px}.field{height:46px}.go{min-height:50px}.alt{min-height:42px}.seg button{min-height:38px}
   .games button{padding:6px 2px}.games svg{width:42px;height:42px}.small svg{width:28px;height:28px}.stack2{gap:7px}
   .tm{min-height:112px;padding:8px 12px}.code b{font-size:36px}.wide .art{height:66px}.cues .art{height:36px}.backs .art{width:52px;height:75px}
 }
-@media(max-height:480px) and (min-width:761px){
-  .side{padding-block:12px;gap:8px}.side h1{font-size:52px}.games svg{width:34px;height:34px}
-  .team{min-height:46px;padding:3px 12px}.team .pips{height:16px}.team .pips .b{width:14px;height:14px}.team .pips .b b{display:none}#clock{width:46px;height:46px}
-  #fx{top:60px}#toast,.cardgame #toast{top:64px}.card{width:60px;height:80px;font-size:13px;padding:6px 2px}.card svg{width:28px;height:28px}#tip{bottom:104px}#spin{width:66px;height:66px}
-  .cardgame #cards .card{width:54px;height:62px;font-size:0;justify-content:center}.cardgame #cards{bottom:74px}.cardgame #tip{bottom:144px}
+/* small windows, for playing between matches: two columns, thin score bar, everything on one screen */
+@media(max-height:620px) and (min-width:440px){
+  .side{width:100%;height:auto;max-height:100%;top:0;bottom:0;padding:14px 20px calc(12px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;align-content:safe center;align-items:center;background:rgba(14,8,6,.88)}
+  .side[hidden]{display:none}.side::before,.side::after{display:none}
+  .side h1{font-size:50px;line-height:1}.side h1+p{display:none}.big{font-size:36px}
+  .field{height:44px;font-size:17px}.go{min-height:46px;font-size:18px;padding-block:4px}.alt{min-height:42px;padding-block:3px;font-size:15px}.seg button{min-height:36px;font-size:14px}
+  #pickMode{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}#pickMode .games{grid-column:1/-1}
+  .games button{flex-direction:row;justify-content:center;gap:8px;padding:6px 4px}.games svg{width:34px;height:34px}.small svg{width:26px;height:26px}
+  #lobby #out{order:1}#lobby #st{order:2;grid-column:1/-1}
+  #menuMsg,#how,#teams,#chairs,#spec,#lobby .games,#lobby claude-share{grid-column:1/-1}.solo .alt{padding-inline:8px;font-size:14px}
+  .code b{font-size:32px}.code{grid-column:1/-1}.net{font-size:13px}.tm{min-height:0;padding:7px 12px;gap:2px}.tm button{min-height:36px}.tm ul{min-height:26px;display:flex;flex-wrap:wrap;gap:0 12px}.chair{min-height:36px;padding:2px 12px;font-size:15px}.chair.x{min-height:32px}.chairs{gap:6px}.lab{margin-bottom:0;font-size:13px}
+  #style{inset-inline-start:0;inset-inline-end:auto;right:0;left:auto;width:max(50%,300px);display:flex;gap:9px;background:linear-gradient(to left,rgba(14,8,6,.95) 80%,rgba(14,8,6,.7) 94%,transparent);padding-left:34px;max-height:100%;top:0}
+  .wide .art{height:58px}.cues .art{height:32px}.backs .art{width:46px;height:66px}.chip svg{width:34px;height:34px}.sw{width:30px;height:30px;border-width:6px}
+  .bar{top:calc(7px + env(safe-area-inset-top));gap:8px}.team{min-height:42px;padding:3px 12px;border-radius:12px;font-size:14px}.team .sc{font-size:22px}.team .pips{height:15px}.team .pips .b{width:13px;height:13px}.team .pips .b b{display:none}#clock{width:42px;height:42px;font-size:15px}
+  #fx{top:56px}#toast,.cardgame #toast{top:58px}#toast div{font-size:16px;padding:6px 18px 8px}.tool{width:40px;height:40px}.tool svg{width:19px;height:19px}#tools{left:10px;bottom:calc(10px + env(safe-area-inset-bottom));flex-direction:row}
+  #spin{width:66px;height:66px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom))}#spin i{width:14px;height:14px;margin:-7px}#power.show{right:24px;bottom:98px;height:min(180px,34vh)}
+  #cards{gap:5px;bottom:calc(8px + env(safe-area-inset-bottom))}.card{width:62px;height:78px;font-size:12px;padding:7px 2px 5px;border-radius:9px}.card svg{width:28px;height:28px}#tip{bottom:98px;padding:10px 14px}#tip p{margin-bottom:8px;font-size:14px}
+  #hint{bottom:calc(14px + env(safe-area-inset-bottom));left:150px;right:92px;font-size:14px;line-height:1.35}.power #hint{bottom:94px}
+  .seat{padding:2px 10px 3px;border-radius:11px}.seat b{font-size:14px}.seat span{font-size:12px}.say{font-size:14px;padding:2px 11px 3px}
+  .cardgame #tools{bottom:auto;top:calc(8px + env(safe-area-inset-top))}.cardgame #hint{left:14px;right:14px;bottom:calc(var(--tag) + 3px)}.cardgame #cards{left:10px;transform:none;bottom:calc(var(--hand) + 14px)}.cardgame #cards .card{width:52px;height:56px;padding:5px 2px 4px;font-size:0;justify-content:center}.cardgame #cards .card svg{width:27px;height:27px}.cardgame #tip{left:10px;transform:none;bottom:calc(var(--hand) + 80px);width:270px}
+  #acts{right:10px;bottom:calc(var(--hand)*.35 + 6px);gap:6px}.act{min-height:42px;padding:2px 16px;font-size:15px}#cols button{width:96px;height:56px;font-size:17px}#cols{padding:10px;gap:8px}
+  #end{padding-bottom:18px}#end h2{font-size:58px}#end p{font-size:15px}.sheet{padding:8px}.sheet>div{padding:16px 18px;gap:10px;width:min(560px,100%)}#round .rw{padding:5px 14px}
+  #banner{font-size:clamp(60px,15vw,120px)}#reveal .card{width:120px;height:160px;font-size:18px;padding:16px 8px 12px}#reveal .card svg{width:60px;height:60px}
 }
+@media(max-height:620px) and (min-width:440px) and (max-width:600px){#lobby>.seg,#lobby>.row{grid-column:1/-1}.games button{font-size:13px;gap:5px}.games svg{width:26px;height:26px}#how{font-size:12px}}
+@media(max-height:620px) and (min-width:440px) and (max-width:700px){.cardgame #hint{right:112px}.solo .alt{font-size:13px;padding-inline:6px}}
 </style>
 </head>
 <body>
@@ -243,7 +265,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <button id="mk" class="go" type="button">افتح أوضة</button>
   <form id="joinF" class="row"><input id="code" class="field" maxlength="5" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" aria-label="كود الأوضة" placeholder="معاك كود؟"><button class="alt" style="flex:none">ادخل</button></form>
   <div class="row solo"><button id="vsBot" class="alt" type="button">ضد الكمبيوتر</button><button id="vsTwo" class="alt" type="button">اتنين على جهاز واحد</button><div id="many" class="seg num" data-k="n" role="group" aria-label="عدد اللعيبة"></div></div>
-  <button class="alt look" type="button"></button>
+  <div class="row last"><button class="alt look" type="button"></button><button class="alt pop" type="button" hidden>شباك صغير</button></div>
   <p id="menuMsg" class="net bad" role="status" hidden></p>
 </main>
 
@@ -260,7 +282,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <p id="spec" class="net"></p>
   <div class="seg" data-k="mode"><button data-v="classic" type="button">عادي</button><button data-v="power" type="button">بالقدرات</button></div>
   <div class="row"><div class="seg" data-k="len" style="flex:1.1"><button data-v="q" type="button"></button><button data-v="f" type="button"></button></div><div class="seg" data-k="clock" style="flex:1" role="group" aria-label="وقت كل دور"><button data-v="30" type="button">30 ث</button><button data-v="60" type="button">60 ث</button><button data-v="0" type="button">مفتوح</button></div></div>
-  <button class="alt look" type="button"></button>
+  <div class="row last"><button class="alt look" type="button"></button><button class="alt pop" type="button" hidden>شباك صغير</button></div>
   <button id="st" class="go" type="button">ابدأ الجيم</button>
   <button id="out" class="alt" type="button">اخرج من الأوضة</button>
 </section>
@@ -289,7 +311,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 </div>
 <div id="common" hidden>
   <div id="hint" role="status"></div>
-  <div id="tools"><button id="bCam" class="tool" type="button" aria-label="غيّر الكاميرا"><svg viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button><button id="bSet" class="tool" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  <div id="tools"><button id="bCam" class="tool" type="button" aria-label="غيّر الكاميرا"><svg viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button><button id="bSet" class="tool" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button><button class="tool pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button></div>
   <div id="tip" hidden></div>
   <div id="cards"></div>
 </div>
@@ -308,6 +330,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <button id="shX" class="go" type="button">كمّل لعب</button>
   <button id="quit" class="alt" type="button">اخرج من الجيم</button>
 </div></div>
+<div id="away" class="sheet" hidden><div><h2>اللعبة في الشباك الصغير</h2><p>سيب الصفحة دي مفتوحة وراه. لو قفلته اللعبة بترجع هنا وتكمّل من مكانها.</p><button class="go" type="button">رجّعها هنا</button></div></div>
 <div id="load">بيجهز الترابيزة</div>
 
 <script type="module">
@@ -593,10 +616,11 @@ function simulate(balls, shot, o = {}) {
     X.push(x); W.push(w);
   };
   if (rec) snap();
+  let far = 0;
   while (t < maxT && !done) {
     let vm = 0, any = false;
     for (const i of act) if (mv[i]) { any = true; const s = vx[i] * vx[i] + vy[i] * vy[i]; if (s > vm) vm = s; }
-    if (!any) break;
+    if (!any) break; if (probe === 1 && (far += sq(vm) * DT) > 2.5) break;      // the aim line is never longer than this
     let n = Math.ceil(sq(vm) * DT / (0.2 * R)); if (n < 1) n = 1; if (o.bomb && n < 5) n = 5;
     const h = DT / n;
     for (let s = 0; s < n; s++) {
@@ -1242,6 +1266,7 @@ const BROKERS = window.BROKERS || [
 ];
 const rid = (n, abc = 'abcdefghjkmnpqrstuvwxyz23456789') => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => abc[v % abc.length]).join('');
 const NONCE = rid(6);
+let sent = 0;      // numbers every message of this page, also after leaving a room and coming back to it: a used number is ignored
 
 /* a clock that keeps ticking when the tab is in the background */
 const ticker = (() => {
@@ -1306,7 +1331,7 @@ function mqttLink(url, sub, onMsg, onChange) {
   };
 }
 function brokerNet(code, onMsg, onChange) {
-  const topic = 'beyn-elgeimat-v1/' + code, seen = new Set(); let c = 0;
+  const topic = 'beyn-elgeimat-v1/' + code, seen = new Set();
   const recv = m => {
     if (m.z === NONCE || typeof m.f !== 'string') return;
     const k = m.z + ':' + m.i; if (seen.has(k)) return; seen.add(k);
@@ -1316,7 +1341,7 @@ function brokerNet(code, onMsg, onChange) {
   const links = BROKERS.map(u => mqttLink(u, topic + '/+', recv, () => onChange()));
   return {
     kind: 'web', get up() { return links.some(l => l.up); },
-    send(m) { const t = JSON.stringify({ ...m, f: ME, z: NONCE, i: ++c }); for (const l of links) l.pub(topic + '/' + NONCE, t); },
+    send(m) { const t = JSON.stringify({ ...m, f: ME, z: NONCE, i: ++sent }); for (const l of links) l.pub(topic + '/' + NONCE, t); },
     close() { links.forEach(l => l.close()); },
   };
 }
@@ -1325,7 +1350,7 @@ async function claudeNet(code, onMsg, onChange) {
   const lobby = await Promise.race([window.claude.use('room'), new Promise(r => setTimeout(r, 15000, null))]);
   if (!lobby) return null;
   let ch = lobby; try { ch = await lobby.join(code); } catch (e) {}
-  const seen = new Map(); let c = 0, up = false, dead = false;
+  const seen = new Map(); let up = false, dead = false;
   const fail = () => { dead = true; up = false; onChange(); };
   const off = [
     ch.onPeers(({ joined, updated }) => {
@@ -1344,7 +1369,7 @@ async function claudeNet(code, onMsg, onChange) {
   ch.presence({ c: code });
   return {
     kind: 'claude', get up() { return up && !dead; },
-    send(m) { ch.presence({ [m.k]: [++c, { ...m, f: ME }] }).catch(() => {}); },
+    send(m) { ch.presence({ [m.k]: [++sent, { ...m, f: ME }] }).catch(() => {}); },
     close() { off.forEach(f => f()); ch.presence({ c: null, hi: null, do: null, aim: null, shot: null, st: null }).catch(() => {}); if (ch.leave) ch.leave().catch(() => {}); },
   };
 }
@@ -1358,7 +1383,9 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('bg.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('bg.' + k, JSON.stringify(v)); } catch (e) {} },
 };
-const ME = (() => { try { let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
+/* the game can move between this page and its own small window; what was going on waits here for a moment */
+const FLOAT = window.name === 'beyn', takeMove = () => { const m = store.get('move', null); if (!m) return null; try { localStorage.removeItem('bg.move'); } catch (e) {} return Date.now() - m.at < 20000 ? m : null; }, MOVED = takeMove();
+const ME = (() => { try { if (MOVED && MOVED.id) sessionStorage.setItem('bg.id', MOVED.id); let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 14);
 const TEAM_MAX = 4;
 const BOTS = ['عم سيد', 'أم حسن', 'حمادة', 'الكابتن', 'زيزو', 'نانا'];
@@ -1552,21 +1579,26 @@ const room = (() => {
     }
     if (isHost() && live()) mind(t);
   });
-  addEventListener('pagehide', () => { if (net) net.send({ k: 'bye' }); closing = true; });
+  addEventListener('pagehide', () => { if (FLOAT) store.set('move', pack()); else if (net) net.send({ k: 'bye' }); closing = true; });
   addEventListener('pageshow', e => { closing = false; if (e.persisted) { fresh(); hi(); } });
 
   async function connect(c) {
     code = c; offline = false; joinedAt = now(); peers.clear();
-    const chg = () => fire('conn', net ? net.up : false);
-    if (window.claude && window.claude.use) net = await claudeNet(c, onMsg, () => { if (net && net.up) { fresh(); hi(); } chg(); });
-    else net = brokerNet(c, onMsg, () => { if (net && net.up) { fresh(); if (!S) joinedAt = now(); hi(); } chg(); });
+    /* a room that was just left can still be talking for a moment: it may not touch the next game */
+    const chg = () => fire('conn', net ? net.up : false), hear = m => { if (code === c) onMsg(m); };
+    if (window.claude && window.claude.use) net = await claudeNet(c, hear, () => { if (net && net.up) { fresh(); hi(); } chg(); });
+    else net = brokerNet(c, hear, () => { if (net && net.up) { fresh(); if (!S) joinedAt = now(); hi(); } chg(); });
     if (code !== c) { if (net) net.close(); return false; }
     if (!net) { offline = true; code = null; S = null; return false; }
-    if (net.up) hi(); if (S) send(); chg();
+    if (net.up) hi(); if (isHost()) send(); chg();
     return true;
   }
+  /* moving to another window of the same player: same chair, same cards, and nobody at the table notices */
+  const pack = () => ({ at: Date.now(), id: ME, code, left: left(), S: S && (S.m || code) ? S : null });
   return {
-    on, isHost, pl, ask, left, hi,
+    on, isHost, pl, ask, left, hi, pack,
+    release() { const n = net; net = null; S = null; code = null; offline = true; want = null; resend = null; peers.clear(); if (n) n.close(); },
+    async resume(m, cfg) { if (!m.code) { if (m.S && m.S.m) this.restore(m.S); return; } S = m.S; want = m.S ? null : cfg; lastHi = 0; const ok = await connect(m.code); if (m.left) deadline = now() + m.left; if (ok && S) fire('state', S, { fresh: 1 }); return ok; },
     get S() { return S; }, get code() { return code; }, get offline() { return offline; }, get up() { return !!net && net.up; }, get deadline() { return deadline; }, get calm() { return calm; },
     get kind() { return net ? net.kind : null; },
     mine: id => id === ME || !!(offline && pl(id) && pl(id).loc),
@@ -2067,7 +2099,7 @@ function createGfx(THREE, lib, canvas) {
     float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     void main(){vec4 a=texture2D(map,u),g=texture2D(glow,u);vec2 p=u-.5;vec3 c=tone((a.rgb+g.rgb*str)*1.6333);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-5)),vec3(1./2.4))-.055,step(.0031308,c));
     float r=dot(p*vec2(1.,.86),p*vec2(1.,.86));c*=1.-.71*smoothstep(.1,.62,r);
-    if(frost>.001){vec2 q=u*vec2(asp,1.);float e=smoothstep(.3,.58,max(abs(p.x),abs(p.y))+.12*n2(q*7.)+.07*n2(q*23.)-.05);float k=.55+.45*n2(q*46.)*n2(q*19.+4.);c=mix(c,vec3(.78,.9,1.)*k,e*frost*.7);}
+    if(frost>.001){vec2 q=u*vec2(asp,1.);float e=smoothstep(.34,.62,max(abs(p.x),abs(p.y))+.12*n2(q*7.)+.07*n2(q*23.)-.05);float k=.55+.45*n2(q*46.)*n2(q*19.+4.);c=mix(c,vec3(.78,.9,1.)*k,e*frost*.7);}
     c+=(h(u*917.)-.5)*.012;gl_FragColor=vec4(c,sqrt(clamp((a.a+max(0.,g.a*.05-.004))*.25,0.,1.)));}`);
   function pipe(w, h, samples) {
     const p = { w, h, hdr: RT(w, h, { depthBuffer: true, samples }), out: RT(w, h, { type: THREE.UnsignedByteType }), d: [], u: [] };
@@ -2096,7 +2128,7 @@ function createGfx(THREE, lib, canvas) {
   /* ---------- live: the photo behind everything, then what moves ---------- */
   const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), flatM({ map: { value: null }, led: { value: C('#fff') }, off: px(), dark: { value: 0 }, torch: px(), Hm: { value: new THREE.Matrix3() } }, `varying vec2 u;uniform sampler2D map;uniform vec3 led;uniform vec2 off,torch;uniform float dark;uniform mat3 Hm;
     void main(){vec4 b=texture2D(map,u+off);vec3 c=b.rgb;if(b.a>.004)c=min(pow(pow(c,vec3(2.2))+1.-exp(-led*b.a*b.a*6.),vec3(.4545)),1.);
-    if(dark>.001){vec3 q=Hm*vec3(u*2.-1.,1.);float t=q.z>0.?smoothstep(.25,.03,distance(q.xy/q.z,torch)):0.;c*=mix(1.,.045+.8*t,dark);}gl_FragColor=vec4(c,1.);}`)); back.frustumCulled = false; back.renderOrder = -100; live.add(back);
+    if(dark>.001){vec3 q=Hm*vec3(u*2.-1.,1.);float t=q.z>0.?smoothstep(.25,.03,distance(q.xy/q.z,torch)):0.;c*=mix(1.,.08+.8*t,dark);}gl_FragColor=vec4(c,1.);}`)); back.frustumCulled = false; back.renderOrder = -100; live.add(back);
   const hemiL = new THREE.HemisphereLight('#ffe9cf', '#2a1c14', 0.3), fxL = new THREE.PointLight('#fff', 0, 3, 1.6); live.add(hemiL, fxL);
   const lamps = [-1, 0, 1].map(x => { const s = new THREE.SpotLight('#fff', 6, 0, 1.13, 0.85, 2); s.k = x; live.add(s, s.target); return s; });
 
@@ -2209,13 +2241,13 @@ function createGfx(THREE, lib, canvas) {
   const waves = [0, 1, 2].map(() => { const o = disc(1, 'float r=t;v=smoothstep(r-.16,r,d)*smoothstep(r+.012,r,d)*(1.-t)*3.;', 0.012); o.life = 0; return o; });
   function wave(x, y, r, c, k = 1) { const o = waves.reduce((a, b) => a.life < b.life ? a : b); o.position.x = x; o.position.z = -y; o.scale.set(r, 1, r); o.u.c.value.set(c); o.u.a.value = k; o.life = 1; o.visible = true; }
   /* a flash also lights the cloth around it */
-  const flashO = disc(0.85, 'v=pow(max(0.,1.-d),2.4);', 0.0016); let flash = 0; function light(x, y, c, k) { fxL.color.set(c); fxL.position.set(x, 0.16, -y); flashO.u.c.value.set(c); flashO.position.x = x; flashO.position.z = -y; flash = k; }
+  const flashO = disc(0.85, 'v=pow(max(0.,1.-d),4.5)*1.6;', 0.0016); let flash = 0; function light(x, y, c, k) { fxL.color.set(c); fxL.position.set(x, 0.16, -y); flashO.u.c.value.set(c); flashO.position.x = x; flashO.position.z = -y; flash = k; }
 
   /* the bonus orb */
   const orb = new THREE.Group(); live.add(orb); orb.visible = false; let orbAt = -9;
   const orbCore = new THREE.Mesh(new THREE.IcosahedronGeometry(0.0135, 0), new THREE.MeshBasicMaterial({ color: '#fff' }));
   const orbShell = new THREE.Mesh(new THREE.SphereGeometry(0.03, 32, 20), new THREE.ShaderMaterial({ ...screenOn, uniforms: { t: { value: 0 } }, vertexShader: 'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}', fragmentShader: SHOW + 'uniform float t;varying vec3 n,v;void main(){float f=1.-abs(dot(normalize(n),normalize(v)));vec3 c=.5+.5*cos(6.283*(f*.7+t*.12+vec3(0.,.33,.67)));gl_FragColor=vec4(show(c*pow(f,1.8)*2.4),1.);}' }));
-  const orbSpot = disc(0.12, 'v=pow(max(0.,1.-d),1.7);', 0.0018); orb.add(orbCore, orbShell);
+  const orbSpot = disc(0.13, 'v=pow(max(0.,1.-d),3.4);', 0.0018); orb.add(orbCore, orbShell);
   function setOrb(p) { const was = orb.visible; orb.visible = orbSpot.visible = !!p; if (!p) return; if (!was || Math.abs(orb.position.x - p[0]) + Math.abs(orb.position.z + p[1]) > 1e-4) orbAt = T; orb.position.set(p[0], 0.068, -p[1]); orbSpot.position.x = p[0]; orbSpot.position.z = -p[1]; }
 
   /* ---------- how the room looks ---------- */
@@ -2293,10 +2325,10 @@ function createGfx(THREE, lib, canvas) {
   function project(x, y, h = R) { pv.set(x, h, -y).project(camera); return [(pv.x + 1) / 2 * W, (1 - pv.y) / 2 * H]; }
 
   /* ---------- size and quality ---------- */
-  const Q = [{ dpr: 1, max: 0.95e6, aa: 2, quick: 0.5, qa: 0 }, { dpr: 1.5, max: 1.7e6, aa: 4, quick: 0.66, qa: 0 }, { dpr: 2, max: 2.8e6, aa: 4, quick: 0.8, qa: 2 }]; let fine = null, quick = null, quickK = 1, BW = 1, BH = 1;
+  const Q = [{ dpr: 1, max: 0.95e6, aa: 2, quick: 0.5, qa: 0 }, { dpr: 1.5, max: 1.7e6, aa: 4, quick: 0.66, qa: 0 }, { dpr: 2, max: 2.8e6, aa: 4, quick: 0.8, qa: 2 }]; let fine = null, quick = null, quickK = 1, BW = 1, BH = 1, rushTo = 0;
   function resize() {
     W = Math.max(2, canvas.clientWidth); H = Math.max(2, canvas.clientHeight); const q = Q[quality], pr = Math.min(devicePixelRatio || 1, q.dpr, sq(q.max / (W * H))) * scale;
-    renderer.setPixelRatio(pr); renderer.setSize(W, H, false); camera.aspect = W / H; BW = canvas.width; BH = canvas.height; drop(fine); drop(quick); fine = quick = null; stale.photo = true; cam.first = true; shown = 0;
+    renderer.setPixelRatio(pr); renderer.setSize(W, H, false); camera.aspect = W / H; BW = canvas.width; BH = canvas.height; drop(fine); drop(quick); fine = quick = null; stale.photo = true; cam.first = true; shown = 0; rushTo = performance.now() + 170; late = lateN = 0;
   }
   function setQuality(q) { quality = q; scale = quickK = 1; resize(); }
 
@@ -2313,13 +2345,14 @@ function createGfx(THREE, lib, canvas) {
     /* the photo: quick ones while the camera moves, a good one when it stops */
     hash = 17; for (const v of [cam.pos.x, cam.pos.y, cam.pos.z, cam.tgt.x, cam.tgt.y, cam.tgt.z, cam.fov, cam.sx, cam.sy]) feel(v); const view = hash, moved = view !== seenView; seenView = view; rest = moved ? 0 : rest + dt; let took = false;
     if (stale.env) { stale.env = false; reflections(); stale.photo = true; }
-    if (moved || stale.photo) { if (st.ice !== st.iceTo || (moved && !cam.still)) { const q = Q[quality]; if (!quick) quick = pipe(Math.max(8, Math.round(BW * q.quick * quickK)), Math.max(8, Math.round(BH * q.quick * quickK)), q.qa); expose(quick); isFine = false; took = true; } else if (!moved || cam.still) { good(); took = true; } stale.photo = false; }
-    else if (!isFine && cam.still && (rest > 0.07 || !real)) { good(); took = true; }
+    const rush = real && performance.now() < rushTo;      // the window is being dragged to a new size
+    if (moved || stale.photo) { if (rush || st.ice !== st.iceTo || (moved && !cam.still)) { const q = Q[quality]; if (!quick) quick = pipe(Math.max(8, Math.round(BW * q.quick * quickK)), Math.max(8, Math.round(BH * q.quick * quickK)), q.qa); expose(quick); isFine = false; took = true; } else if (!moved || cam.still) { good(); took = true; } stale.photo = false; }
+    else if (!isFine && cam.still && !rush && (rest > 0.07 || !real)) { good(); took = true; }
     if (took) idle = 0; else if (idle < 9) { idle += dt; if (idle >= 1.5) { idle = 9; if (fine) lean(fine); if (isFine && quick) { drop(quick); quick = null; } } }
 
     /* effects */
     const sh = st.shake * (lib.calm ? 0.2 : 1), sx = sh ? (Math.random() - 0.5) * sh * 0.5 : 0, sy = sh ? (Math.random() - 0.5) * sh * 0.5 : 0, U = back.material.uniforms; lens(sx, sy); U.off.value.set(-sx / 2, -sy / 2);
-    ns = 0; let busy = false; for (const s of lamps) { const q = s.k === 0 && stage === 'pool' ? st.dark : 0; s.intensity = L.lampI * lit + 2.2 * q; if (s.k === 0) { s.position.x = lerp(0, torch.x, q); s.position.z = lerp(0, -torch.y, q); s.target.position.set(s.position.x, 0, s.position.z); s.angle = lerp(1.13, 0.2, q); } } hemiL.intensity = L.hemi * (0.04 + 0.96 * lit); live.environmentIntensity = 0.75 * (0.05 + 0.95 * lit); for (const b of balls) b.m.envMapIntensity = 1.15 * (0.1 + 0.9 * lit); fxL.intensity = flash; flashO.u.a.value = flash * 0.16; flashO.visible = flash > 0;
+    ns = 0; let busy = false; for (const s of lamps) { const q = s.k === 0 && stage === 'pool' ? st.dark : 0; s.intensity = L.lampI * lit + 2.2 * q; if (s.k === 0) { s.position.x = lerp(0, torch.x, q); s.position.z = lerp(0, -torch.y, q); s.target.position.set(s.position.x, 0, s.position.z); s.angle = lerp(1.13, 0.2, q); } } hemiL.intensity = L.hemi * (0.1 + 0.9 * lit); live.environmentIntensity = 0.75 * (0.1 + 0.9 * lit); for (const b of balls) b.m.envMapIntensity = 1.15 * (0.1 + 0.9 * lit); fxL.intensity = flash; flashO.u.a.value = flash * 0.16; flashO.visible = flash > 0;
     U.led.value.copy(turn).multiplyScalar(0.12 + 0.88 * lit); U.dark.value = st.dark; U.torch.value.set(torch.x, -torch.y); if (st.dark > 0) { const v = pv0.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements; M3.set(v[0], v[8], v[12], v[1], v[9], v[13], v[3], v[11], v[15]).invert(); } cm.tube.color.copy(turn).multiplyScalar(1.75 * (0.3 + 0.7 * lit));
     if (stage === 'pool') { for (let i = 0; i < 16; i++) { const b = balls[i]; if (b.fall) falling(b, i, dt); if (b.on) { b.o.position.set(b.x, R + b.h, -b.y); ballShade(b); } } cueShade(); for (const p of pins) { p.k = p.k < 0.01 ? 0 : p.k * Math.exp(-dt * 5); p.material.color.copy(turn).multiplyScalar((0.5 + 5 * p.k) * (0.1 + 0.9 * lit)); } }
     const amb = ambient(); for (const o of [...portals, ...magnets, ...locks]) { const a = o.u.a.value = step(o.u.a.value, stage === 'pool' ? o.want : 0, dt * 7); o.visible = a > 0.01; if (o.visible) o.u.t.value = amb; if (o.wall) { o.wall.material.opacity = a * 0.24; o.wall.visible = o.visible; } }
@@ -2340,9 +2373,14 @@ function createGfx(THREE, lib, canvas) {
   }
   const pv0 = new THREE.Matrix4(), feels = [], step = (v, to, k) => Math.abs(v - to) < 0.004 ? to : lerp(v, to, 1 - Math.exp(-k)); let pictures = 0;
   function good() { if (!fine) fine = pipe(BW, BH, Q[quality].aa); expose(fine); isFine = true; }
-  /* slow machine: smaller quick photos first, then no camera flights, then fewer dots */
-  let late = 0, lateN = 0, drops = 0;
-  function tune(ms) { if (!lib.auto || ms > 200) return; late = lerp(late || ms, ms, 0.08); if (late < 25) { lateN = 0; return; } if (++lateN < 40 || drops > 5) return; lateN = 0; late = 0; drops++; if (!isFine && quickK > 0.7) { quickK = 0.65; drop(quick); quick = null; } else if (!isFine && !lib.cuts) lib.cuts = true; else if (scale > 0.8) { scale = 0.75; resize(); } else if (quality > 0) setQuality(quality - 1); }
+  /* slow machine: simpler pictures while the camera flies, then no flights at all. Only when even a still camera is very slow
+     are there fewer dots, and they come back when there is room again (another game may have been using the graphics card) */
+  let late = 0, lateN = 0, fastN = 0, fly = 0, flyN = 0;
+  function tune(ms) {
+    if (!lib.auto || ms > 250) return;
+    if (!isFine) { fly = lerp(fly || ms, ms, 0.15); if (fly > 27 && ++flyN > 12) { flyN = fly = 0; if (quickK > 0.7) { quickK = 0.6; drop(quick); quick = null; } else lib.cuts = true; } return; }
+    late = lerp(late || ms, ms, 0.05); if (late > 45) { fastN = 0; if (++lateN > 90 && scale > 0.8) { scale = 0.7; resize(); render(0, false); } } else { lateN = 0; if (late < 22 && scale < 1 && ++fastN > 500) { fastN = 0; scale = 1; resize(); render(0, false); } }
+  }
 
   return {
     THREE, renderer, live, set, camera, cam, st, torch, balls, draw, mat, tex, STD, render, resize, setQuality, setup, setBall, spinBall, dropBall, setCue, cueStyle, setOrb, burst, wave, light, pick, project, aimRay, portals, disc, shade, tune,
@@ -2879,11 +2917,11 @@ const ui = (() => {
     end(o) { const e = $('end'); vis(e, !!o); if (!o) return; e.style.setProperty('--tc', o.c); setTxt(e.querySelector('h2'), o.title); setTxt(e.querySelector('p'), o.sub); setTxt($('back'), o.back); },
     keys(g) { setTxt($('keysT'), 'إزاي تلعب ' + GNAME[g]); $('keys').replaceChildren(...HOWTO[g].flatMap(([a, b]) => [h('dt', '', a), h('dd', '', b)])); },
     sheet(v) { vis($('sheet'), v); if (v) { api.keys(room.S ? room.S.cfg.game : 'pool'); api.cueRow(); $('vol').value = sfx.vol; segs($('sheet'), { q: store.get('q', 'auto') }); $('shX').focus(); } },
-    msg(t) { const e = $('menuMsg'); setTxt(e, t || ''); vis(e, !!t); },
+    msg(t, good) { const e = $('menuMsg'); setTxt(e, t || ''); vis(e, !!t); e.classList.toggle('bad', !good); },
     pads(power) {
-      const w = innerWidth, hh = innerHeight, short = hh <= 480 && w > 760;
+      const w = innerWidth, hh = innerHeight, short = hh <= 620 && w >= 440; if (short) return [54, TOUCH ? 62 : 16, power ? 92 : 46, 16];
       if (w <= 760) return TOUCH ? [84, 60, power ? 122 : 104, 10] : [84, 14, power ? 122 : 104, 14];
-      return short ? [56, TOUCH ? 66 : 30, power ? 92 : 20, 20] : [88, TOUCH ? 70 : 30, power ? 146 : 66, 30];
+      return [88, TOUCH ? 70 : 30, power ? 146 : 66, 30];
     },
   };
   return api;
@@ -3281,7 +3319,7 @@ const table = (() => {
   const sorted = h => kind === 'last' ? h.slice().sort((a, b) => a - b) : h;
   const quiet = () => !cur && !queue.length;
   const myTurn = () => !!(on && V && V.m && V.m.win < 0 && !V.m.stop && quiet() && V.m.who === ME && sentSeq !== V.m.seq);
-  const tall = () => innerWidth / innerHeight < 0.95, short = () => innerHeight <= 480;
+  const tall = () => innerWidth / innerHeight < 0.95, short = () => innerHeight <= 620 && innerWidth >= 440;
 
   function init(g) {
     G = g; TH = G.THREE; PX = buildPieces(TH, G.tex, (devicePixelRatio || 1) > 1.4); G.live.add(PX.group); G.before(paint); G.watch(f => PX.feel(f)); v0 = new TH.Vector3(); v1 = new TH.Vector3(); v2 = new TH.Vector3(); q0 = new TH.Quaternion(); q1 = new TH.Quaternion(); m0 = new TH.Matrix4(); X3 = new TH.Vector3(); Y3 = new TH.Vector3(); colT = new TH.Color();
@@ -3375,7 +3413,7 @@ const table = (() => {
   function hold(p, i, n, topRow, dt) {
     const c = G.camera, e = c.projectionMatrix.elements, [W, H] = G.size, dom = isDom(), CHh = dom ? TL : CH, k0 = (dom ? TW : CW) / CHh, T = tall();
     const rows = topRow ? 1 : dom ? (n > (T ? 8 : 14) ? 2 : 1) : T && n > 9 ? 2 : 1, per = Math.ceil(n / rows), row = Math.floor(i / per), cnt = row === rows - 1 ? n - per * row : per, room = W - (T ? 24 : Math.min(560, W * 0.42));
-    let hp = short() ? H * 0.33 : T ? clamp(H * 0.175, 104, 158) : clamp(H * 0.25, 120, 215); if (dom) hp = Math.min(hp * (rows > 1 ? 0.62 : 0.86), room / per / k0 / 1.09); else if (rows > 1) hp *= 0.8; if (topRow) hp *= 0.62;
+    let hp = short() ? clamp(H * 0.27, 104, 160) : T ? clamp(H * 0.175, 104, 158) : clamp(H * 0.25, 120, 215); if (dom) hp = Math.min(hp * (rows > 1 ? 0.62 : 0.86), room / per / k0 / 1.09); else if (rows > 1) hp *= 0.8; if (topRow) hp *= 0.62;
     const wp = hp * k0, up1 = dom ? 1.05 : 0.6; if (!topRow) handPx = hp * (1 + (rows - 1) * up1);
     const gap = cnt > 1 ? Math.min(wp * (dom ? 1.09 : 0.8), (room - wp) / (cnt - 1)) : 0, t = i - per * row - (cnt - 1) / 2, fan = dom || topRow ? 0 : Math.min(0.052, 0.34 / cnt), up = p.id === sel || p.id === over, d = NEAR * (CHh * H * e[5] / 2 / hp - i * 0.0014 - (up ? 0.03 : 0));
     let x = t * gap, y = topRow ? H / 2 - hp * 0.5 - 66 : -H / 2 + hp * (dom ? 0.56 : 0.45) + (rows - 1 - row) * hp * up1 - (t * fan) ** 2 * hp * 2.2 + (up ? hp * 0.17 : 0); if (!topRow && p.dim && !up) y -= hp * 0.08;
@@ -3543,7 +3581,7 @@ const table = (() => {
     const l = [...box.children], [W, H] = G.size, ms = V.cfg.clock && m.win < 0 && !m.stop && quiet() ? room.left() : null; for (const e of l) if (!e.bw) { const q = e.lastElementChild; e.bw = e.offsetWidth / 2 + 6; e.bh = e.offsetHeight / 2; e.say = q.className === 'say' ? q : null; e.sw = e.say ? q.offsetWidth / 2 + 6 : 0; }
     for (const e of l) {
       const id = e.dataset.id, k = rel(id), w = e.bw; let x, y; if (k === 0) { x = W / 2; y = H - handPx * (isDom() ? 1.13 : 0.98) - 26; } else { const [sx, sy] = seatAt(k, n); [x, y] = G.project(sx, sy, isDom() ? 0.13 : 0.17); y -= e.bh; }
-      const cx = clamp(x, w, W - w), tf = `translate(-50%,-50%) translate(${Math.round(cx)}px,${Math.round(clamp(y, tall() ? 78 : 30, H - 40))}px)`; if (tf !== e.tf) { e.tf = e.style.transform = tf; if (e.say) e.say.style.setProperty('--dx', Math.round(clamp(cx, e.sw, W - e.sw) - cx) + 'px'); }
+      const cx = clamp(x, short() && y < 56 ? w + 146 : w, W - w), tf = `translate(-50%,-50%) translate(${Math.round(cx)}px,${Math.round(clamp(y, tall() ? 78 : 30, H - 40))}px)`; if (tf !== e.tf) { e.tf = e.style.transform = tf; if (e.say) e.say.style.setProperty('--dx', Math.round(clamp(cx, e.sw, W - e.sw) - cx) + 'px'); }
       if (id === m.who) { const v = ms === null ? 1 : Math.ceil(clamp(ms / (V.cfg.clock * 1000), 0, 1) * 100) / 100; if (v !== e.tv) { e.tv = v; e.style.setProperty('--t', v); } }
     }
     if (ms !== null && m.who === ME && ms < 5200) { const s = Math.ceil(ms / 1000); if (s !== lastTick) { lastTick = s; sfx.tick(); } }
@@ -3630,7 +3668,7 @@ const hall = (() => {
   function setTab(t) { tab = t; scenery(); ui.style(room.S ? room.S.cfg : cfg, tab); }
   function update(dt, real) {
     if (screen === 'game' && active) { active.update(dt, real); return; } G.draw.clear(); if (!inPool(room.S ? room.S.cfg : cfg)) table.update(dt, real);
-    G.cam.mode = screen === 'style' ? (tab === 'cue' && inPool(room.S ? room.S.cfg : cfg) ? 'cueshow' : 'style') : 'menu'; const w = innerWidth, h = innerHeight; G.cam.pad = w > 760 ? [screen === 'style' ? 30 : 0, Math.min(430, w * 0.42), 0, 0] : [0, 0, h * (screen === 'style' ? 0.5 : 0.55), 0];
+    G.cam.mode = screen === 'style' ? (tab === 'cue' && inPool(room.S ? room.S.cfg : cfg) ? 'cueshow' : 'style') : 'menu'; const w = innerWidth, h = innerHeight; G.cam.pad = h <= 620 && w >= 440 ? [0, screen === 'style' ? w * 0.48 : 0, 0, 0] : w > 760 ? [screen === 'style' ? 30 : 0, Math.min(430, w * 0.42), 0, 0] : [0, 0, h * (screen === 'style' ? 0.5 : 0.55), 0];
   }
   return {
     get G() { return G; }, set G(g) { G = g; game.G = g; table.G = g; if (screen === 'game' && active) { const S = room.S; active.state(S, { fresh: 1 }); dress(S); } else scenery(); }, get screen() { return screen; }, get active() { return active; }, get cfg() { return cfg; }, dress, scenery, go, set, style, setTab, update, ended: false,
@@ -3670,6 +3708,24 @@ $('name').addEventListener('keydown', e => { if (e.key === 'Enter') openRoom($('
 $('joinF').addEventListener('submit', e => { e.preventDefault(); const c = codeOf($('code').value); if (c.length < 5) { ui.msg('الكود 5 حروف وأرقام.'); return; } openRoom(c); });
 for (const [id, foe] of [['vsBot', 'bot'], ['vsTwo', 'two']]) $(id).addEventListener('click', () => { sfx.start(); const v = cleanName($('name').value); if (v) store.set('name', v); room.local({ ...hall.cfg, clock: 0 }, foe, store.get('n.' + hall.cfg.game, 2)); });
 document.querySelectorAll('.look').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); hall.style(true); }));
+
+/* A small window of its own. Chrome and Edge can keep it above every other window, so the game stays in sight while the next
+   match loads; elsewhere it is an ordinary small window. The game goes there as it is, in the middle of a round if need be,
+   and comes back here when that window is closed. */
+if (!TOUCH && self === top && !FLOAT && !IN_CLAUDE) {
+  let win = null; const url = () => location.href.split('#')[0];
+  const comeBack = () => { if (!win) return; win = null; ui.vis($('away'), false); setTimeout(() => { const m = takeMove(); if (m && (m.code || m.S)) go(m); }, 150); };
+  async function open() {
+    const v = cleanName($('name').value), pip = window.documentPictureInPicture; if (v) store.set('name', v); sfx.click(); let w = null, f = null;
+    if (pip) try { w = await pip.requestWindow({ width: 920, height: 580 }); f = w.document.createElement('iframe'); f.name = 'beyn'; f.allow = 'autoplay; clipboard-write'; f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0'; w.document.title = 'بين الجيمات'; w.document.body.style.cssText = 'margin:0;background:#070403'; w.addEventListener('pagehide', comeBack); } catch (e) { w = null; }
+    if (!w) w = window.open('about:blank', 'beyn', 'popup=1,width=920,height=620'); if (!w) { ui.msg('المتصفح منع الشباك الصغير. اسمح بالـpop-ups للصفحة دي وجرّب تاني.'); return; }
+    const m = room.pack(), hash = m.code ? '#' + m.code : ''; store.set('move', m); room.release(); setHash(''); linkView(''); ui.sheet(false); ui.end(null); hall.go('menu'); ui.menu(hall.cfg); win = w; ui.vis($('away'), true);
+    if (f) { f.src = url() + hash; w.document.body.append(f); f.focus(); } else { w.location.replace(url() + hash); const t = setInterval(() => { if (win !== w) clearInterval(t); else if (w.closed) { clearInterval(t); comeBack(); } }, 700); }
+  }
+  document.querySelectorAll('.pop').forEach(b => { b.hidden = false; b.addEventListener('click', open); }); $('away').querySelector('button').addEventListener('click', () => { if (win) win.close(); });
+}
+/* picks up a game that was going on in the other window */
+async function go(m) { if (m.code) { setHash(m.code); linkView(''); $('rc').textContent = m.code; if (!m.S) hall.go('lobby'); } await room.resume(m, { ...hall.cfg }); }
 
 /* lobby and the look panel */
 ui.onSegs($('lobby'), (k, v) => room.ask({ op: 'cfg', c: { [k]: v } }));
@@ -3732,7 +3788,8 @@ async function load3D() {
   if (!window.HOLD) setTimeout(() => G.prepare(), 400);
 }
 function start(saved) {
-  const c = codeOf(location.hash || (saved && saved.code)); if (c.length === 5) { linkView(c); if (store.get('name', '')) openRoom(c); }
+  const c = codeOf(location.hash || (saved && saved.code)); if (MOVED && (MOVED.code || MOVED.S)) go(MOVED);
+  else if (c.length === 5) { linkView(c); if (store.get('name', '')) openRoom(c); }
   else if (saved && saved.S && saved.S.m) room.restore(saved.S);
   load3D().catch(e => { console.error(e); let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (x) {} $('load').textContent = gl ? 'الترابيزة ما حمّلتش. اتأكد من النت واعمل ريفرش.' : 'الـ3D مقفول في المتصفح ده. شغّل Hardware acceleration من إعداداته، أو افتح اللينك في Chrome.'; });
 }
