@@ -198,6 +198,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .team .sc{font-size:22px}.team .pips{gap:2px;height:16px}.team .pips .b{width:13px;height:13px}.team .pips .b b{display:none}
   #clock{width:48px;height:48px;font-size:17px}
   #fx{top:calc(72px + env(safe-area-inset-top))}#toast{top:calc(106px + env(safe-area-inset-top))}
+  #load{top:calc(16px + env(safe-area-inset-top));bottom:auto;left:16px;right:16px}
   #tools{left:10px;bottom:calc(12px + env(safe-area-inset-bottom));flex-direction:column}.tool{width:44px;height:44px}
   #spin{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));width:72px;height:72px}
   .card{width:68px;height:94px;font-size:13px;padding:9px 3px 7px;border-radius:10px}.card svg{width:34px;height:34px}
@@ -1235,6 +1236,7 @@ const BROKERS = window.BROKERS || [
   'wss://broker.emqx.io:8084/mqtt',
   'wss://broker.hivemq.com:8884/mqtt',
   'wss://test.mosquitto.org:8081/mqtt',
+  'wss://mqtt.eclipseprojects.io:443/mqtt',       // the ordinary https port, for networks that block the others
 ];
 const rid = (n, abc = 'abcdefghjkmnpqrstuvwxyz23456789') => Array.from(crypto.getRandomValues(new Uint8Array(n)), v => abc[v % abc.length]).join('');
 const NONCE = rid(6);
@@ -2717,7 +2719,7 @@ const ui = (() => {
       if (pool) { const miss = [0, 1].find(t => !teamList(S, t).some(p => p.on)); $('st').disabled = miss !== undefined; setTxt($('st'), miss === undefined ? 'ابدأ الجيم' : 'مستنيين حد ينزل مع ' + TNAME[miss]); }
       else { const ok = seated.filter(p => p.on).length >= 2; $('st').disabled = !ok; setTxt($('st'), ok ? 'ابدأ الجيم' : 'مستنيين لاعب كمان، أو ضيف كمبيوتر'); }
     },
-    net(up, kind) { const e = $('how'); e.classList.toggle('bad', !up); setTxt(e, !up ? 'بيوصّل بالسيرفر…' : kind === 'claude' ? 'صحابك يفتحوا نفس الصفحة ويكتبوا الكود. لازم تكون عازمهم عليها.' : 'ابعت اللينك في الديسكورد. اللي يفتحه يدخل على طول، ونفس اللينك ينفع كل يوم.'); },
+    net(up, kind, late) { const e = $('how'); e.classList.toggle('bad', !up); setTxt(e, !up ? (late ? 'السيرفرات المجانية مش بترد من النت ده. بيحاول تاني، ولو طوّلت جرّب نت الموبايل.' : 'بيوصّل بالسيرفر…') : kind === 'claude' ? 'صحابك يفتحوا نفس الصفحة ويكتبوا الكود. لازم تكون عازمهم عليها.' : 'ابعت اللينك في الديسكورد. اللي يفتحه يدخل على طول، ونفس اللينك ينفع كل يوم.'); },
     /* place, table and cue or card design; the choice shows behind the panel at once */
     style(c, tab) {
       const pool = c.game === 'pool', tabs = [['pc', 'المكان'], ['sh', 'الترابيزة'], ['cue', pool ? 'العصاية' : c.game === 'domino' ? 'الأحجار' : 'ضهر الورق']]; $('tabs').replaceChildren(...tabs.map(([v, n]) => { const b = h('button', '', n); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', String(v === tab)); return b; }));
@@ -3483,7 +3485,8 @@ const hall = (() => {
   };
   room.on.shot = (a, by) => { if (active === game) game.shot(a); else if (active === table) table.shot(a, by); };
   room.on.aim = m => { if (active === game) game.aim(m); };
-  room.on.conn = up => { ui.net(up, room.kind); };
+  /* after ten seconds without any server, say so and what to try */
+  let lateT = 0; room.on.conn = up => { clearTimeout(lateT); ui.net(up, room.kind); if (!up) lateT = setTimeout(() => { if (room.S && !room.offline && !room.up) ui.net(false, room.kind, true); }, 10000); };
   function set(k, v) { if (room.S && back === 'lobby' && screen !== 'menu') { room.ask({ op: 'cfg', c: { [k]: v } }); return; } cfg = cleanCfg({ [k]: v }, cfg); store.set('cfg', cfg); scenery(); if (screen === 'style') ui.style(cfg, tab); else ui.menu(cfg); }
   function style(open, t) { if (open) { back = screen; tab = t || tab; go('style'); ui.style(room.S ? room.S.cfg : cfg, tab); } else { go(back); if (back === 'menu') ui.menu(cfg); } }
   function setTab(t) { tab = t; scenery(); ui.style(room.S ? room.S.cfg : cfg, tab); }
@@ -3578,7 +3581,7 @@ async function load3D() {
 function start(saved) {
   const c = codeOf(location.hash || (saved && saved.code)); if (c.length === 5) { linkView(c); if (store.get('name', '')) openRoom(c); }
   else if (saved && saved.S && saved.S.m) room.restore(saved.S);
-  load3D().catch(e => { console.error(e); $('load').textContent = 'الترابيزة ما حمّلتش. اتأكد من النت واعمل ريفرش، أو جرّب متصفح تاني.'; });
+  load3D().catch(e => { console.error(e); let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (x) {} $('load').textContent = gl ? 'الترابيزة ما حمّلتش. اتأكد من النت واعمل ريفرش.' : 'الـ3D مقفول في المتصفح ده. شغّل Hardware acceleration من إعداداته، أو افتح اللينك في Chrome.'; });
 }
 const hotR = window.claude && window.claude.hot;
 if (hotR && hotR.snapshot) hotR.snapshot(() => ({ code: room.code, S: room.offline && room.S && room.S.m && room.S.m.win < 0 ? room.S : null }));
