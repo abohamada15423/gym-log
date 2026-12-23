@@ -518,7 +518,8 @@ function simulate(balls, shot, o = {}) {
     }
 
     /* ball against ball: rewind to the exact moment of contact, so angles match the aim line */
-    for (let a = 0; a < act.length; a++) for (let b = a + 1; b < act.length; b++) {
+    /* up to its first contact the cue ball is the only one moving, so a probe looks at its pairs alone */
+    for (let a = 0, n = probe === 1 && act[0] === 0 && first < 0 ? 1 : act.length; a < n; a++) for (let b = a + 1; b < act.length; b++) {
       const i = act[a], j = act[b];
       if (!mv[i] && !mv[j]) continue;
       let dx = px[j] - px[i]; if (dx > D || dx < -D) continue;
@@ -1698,14 +1699,14 @@ const sfx = (() => {
    ============================================================ */
 const TEAM = ['#ff5a3c', '#35a7ff'];
 const BCOL = ['#f6efdd', '#f3b60d', '#1c4fc4', '#d8281c', '#6a2f9e', '#f07018', '#14894a', '#851a26', '#14130f'];
-function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+/* kept in ordinary memory: a canvas on the graphics card would have to wait its turn there for every reading */
+function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; }
 /* smooth random field used by every texture */
 function noiseField(seed) {
   const r = rng(seed), P = new Float32Array(65536); for (let i = 0; i < 65536; i++) P[i] = r();
   return (x, y) => {
-    const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
-    const h = (a, b) => P[((a & 255) + ((b & 255) << 8))];
-    return lerp(lerp(h(xi, yi), h(xi + 1, yi), u), lerp(h(xi, yi + 1), h(xi + 1, yi + 1), u), v);
+    const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, u = fx * fx * (3 - 2 * fx), x0 = xi & 255, x1 = (xi + 1) & 255, y0 = (yi & 255) << 8, y1 = ((yi + 1) & 255) << 8;
+    const a = P[x0 + y0], b = P[x0 + y1], p = a + (P[x1 + y0] - a) * u; return p + (b + (P[x1 + y1] - b) * u - p) * fy * fy * (3 - 2 * fy);
   };
 }
 function pixels(w, h, fn) {
@@ -2066,7 +2067,7 @@ function createGfx(THREE, lib, canvas) {
   function useTable(id, leg) {
     const key = id + leg; if (key === tableKey) return false; tableKey = key; geo = GEO[id]; if (table) wipe(table); table = order(fuse(THREE, buildTable(THREE, mat, geo, leg))); set.add(table);
     /* the same table once more in the live scene, as depth only: it hides a ball behind a rail or down in a pocket */
-    hull.clear(); for (const o of table.children) if (o.isMesh && o.material !== mat.led && o.material !== mat.well && o.material !== mat.pearl) { const q = new THREE.Mesh(o.geometry, hullM); q.renderOrder = -50; hull.add(q); }
+    hull.children.forEach(o => o.geometry.dispose()); hull.clear(); for (const o of table.children) if (o.isMesh && o.material !== mat.led && o.material !== mat.well && o.material !== mat.pearl) hull.add(new THREE.Mesh(o.geometry, hullM)); fuse(THREE, hull); hull.children.forEach(o => { o.renderOrder = -50; });
     mat.bed.map = beds[id] || (beds[id] = tex(texBed(geo))); for (const o of [...magnets, ...locks, ...pins]) { live.remove(o); if (o.wall) live.remove(o.wall); }
     magnets = geo.pock.map(p => { const o = disc(0.3, 'float w=fract(d*3.+t*1.3);v=smoothstep(.0,.25,w)*smoothstep(.6,.3,w)*(1.-d)*(1.-d)*1.1*smoothstep(1.,.9,d);'); o.position.set(p.x, 0.0024, -p.y); o.u.c.value.set('#ff4fa0'); return o; });
     locks = geo.pock.map(p => {
@@ -2118,11 +2119,11 @@ function createGfx(THREE, lib, canvas) {
      without the table, so the cloth does not tint the wood */
   const pmrem = new THREE.PMREMGenerator(renderer), cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), cubeCam = new THREE.CubeCamera(0.03, 70, cubeRT); set.add(cubeCam); let env = null, room3 = null;
   /* an empty reflection of the same size, so that no program has to be prepared twice */
-  const blank = RT(768, 1024, { generateMipmaps: false }); blank.texture.mapping = THREE.CubeUVReflectionMapping; renderer.setRenderTarget(blank); renderer.setClearColor('#000'); renderer.clear(); renderer.setRenderTarget(null); set.environment = blank.texture;
+  const blank = RT(768, 1024, { generateMipmaps: false }); blank.texture.mapping = THREE.CubeUVReflectionMapping; renderer.setRenderTarget(blank); renderer.setClearColor('#000'); renderer.clear(); renderer.setRenderTarget(null); set.environment = live.environment = blank.texture;
   function reflections() {
     const ly = lamp.position.y, lv = lamp.visible, ov = place.over.visible, tv = table && table.visible, bv = board && board.group.visible, cv = cones.map(o => o.visible); cones.forEach(o => { o.visible = false; }); lamp.position.y = LAMPY; lamp.visible = true; place.over.visible = true; set.environment = blank.texture; if (stale.shadow) { renderer.shadowMap.needsUpdate = true; stale.shadow = false; }
     cubeCam.position.set(0, 0.06, 0); cubeCam.update(renderer, set); const a = pmrem.fromCubemap(cubeRT.texture); if (table) table.visible = false; if (board) board.group.visible = false; cubeCam.position.set(0, 0.35, 0.2); cubeCam.update(renderer, set); const b = pmrem.fromCubemap(cubeRT.texture);
-    if (table) table.visible = tv; if (board) board.group.visible = bv; lamp.position.y = ly; lamp.visible = lv; place.over.visible = ov; cones.forEach((o, i) => { o.visible = cv[i]; }); balls.forEach(q => { q.m.envMap = a.texture; }); set.environment = live.environment = b.texture; if (env) { env.dispose(); room3.dispose(); } env = a; room3 = b; renderer.setRenderTarget(null);
+    if (table) table.visible = tv; if (board) board.group.visible = bv; lamp.position.y = ly; lamp.visible = lv; place.over.visible = ov; cones.forEach((o, i) => { o.visible = cv[i]; }); solidO.material.envMap = ghostO.material.envMap = a.texture; set.environment = live.environment = b.texture; if (env) { env.dispose(); room3.dispose(); } env = a; room3 = b; renderer.setRenderTarget(null);
   }
 
   /* ---------- live: the photo behind everything, then what moves ---------- */
@@ -2163,25 +2164,36 @@ function createGfx(THREE, lib, canvas) {
     for (const q of ['position', 'color', 'size']) sparkG.attributes[q].needsUpdate = true;
   }
 
-  /* balls */
-  const poolG = new THREE.Group(); live.add(poolG);
-  const boxPatch = s => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vBgW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBgW=(modelMatrix*vec4(position,1.)).xyz;');
-    /* reflections shift with the ball's place on the table, as if the room were a real box around it */
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBgW;\nvec3 bgBox(vec3 v){vec3 a=(vec3(3.,1.02,2.6)-vBgW)/v,b=(vec3(-3.,-.02,-2.6)-vBgW)/v,m=max(a,b);float f=min(min(m.x,m.y),m.z);return normalize(vBgW+v*f-vec3(0.,.06,0.));}')
-      .replace('#include <envmap_physical_pars_fragment>', THREE.ShaderChunk.envmap_physical_pars_fragment.replace(/envMapRotation \* reflectVec/g, 'envMapRotation * bgBox( reflectVec )'));
+  /* balls: one shape drawn sixteen times in one go; each copy brings its place, its turn and the number of its picture */
+  const poolG = new THREE.Group(); live.add(poolG); const ballQ = new Float32Array(64), ballP = new Float32Array(64), SW = 512, SH2 = 256, skinT = new THREE.DataArrayTexture(new Uint8Array(4), 1, 1, 1); let skins = false;
+  skinT.colorSpace = THREE.SRGBColorSpace; skinT.wrapS = THREE.RepeatWrapping; skinT.minFilter = THREE.LinearMipmapLinearFilter; skinT.magFilter = THREE.LinearFilter; skinT.generateMipmaps = true; skinT.anisotropy = 4; skinT.needsUpdate = true;
+  function paintBalls() { skins = true; const d = new Uint8Array(SW * SH2 * 4 * 16), row = SW * 4; for (let i = 0; i < 16; i++) { const s = texBall(i).getContext('2d').getImageData(0, 0, SW, SH2).data; for (let y = 0; y < SH2; y++) d.set(s.subarray(y * row, y * row + row), i * SW * SH2 * 4 + (SH2 - 1 - y) * row); } skinT.dispose(); skinT.image = { data: d, width: SW, height: SH2, depth: 16 }; skinT.needsUpdate = true; }
+  const ballM = ghost => {
+    const m = new THREE.MeshPhysicalMaterial({ map: white, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.035, envMapIntensity: 1.15, envMap: blank.texture, ...(ghost ? { transparent: true, opacity: 0.42, emissive: '#5fe0ff', emissiveIntensity: 0.5 } : {}) });
+    m.onBeforeCompile = s => {
+      s.uniforms.skins = { value: skinT };
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 iq,ip;varying vec3 vBgW;varying float vSkin;\nvec3 qrot(vec3 v){return v+2.*cross(iq.xyz,cross(iq.xyz,v)+iq.w*v);}').replace('#include <beginnormal_vertex>', 'vec3 objectNormal=qrot(normal);').replace('#include <begin_vertex>', 'vec3 transformed=qrot(position)+ip.xyz;vBgW=transformed;vSkin=ip.w;');
+      /* reflections shift with the ball's place on the table, as if the room were a real box around it */
+      s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBgW;varying float vSkin;uniform sampler2DArray skins;\nvec3 bgBox(vec3 v){vec3 a=(vec3(3.,1.02,2.6)-vBgW)/v,b=(vec3(-3.,-.02,-2.6)-vBgW)/v,m=max(a,b);float f=min(min(m.x,m.y),m.z);return normalize(vBgW+v*f-vec3(0.,.06,0.));}')
+        .replace('#include <map_fragment>', 'diffuseColor*=texture(skins,vec3(vMapUv,floor(vSkin+.5)));').replace('#include <envmap_physical_pars_fragment>', THREE.ShaderChunk.envmap_physical_pars_fragment.replace(/envMapRotation \* reflectVec/g, 'envMapRotation * bgBox( reflectVec )'));
+    };
+    return m;
   };
-  const ballG = new THREE.SphereGeometry(R, 40, 26), balls = [];
-  for (let i = 0; i < 16; i++) { const m = new THREE.MeshPhysicalMaterial({ map: white, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.035, envMapIntensity: 1.15 }); m.onBeforeCompile = boxPatch; const o = new THREE.Mesh(ballG, m); o.visible = false; poolG.add(o); balls.push({ o, m, x: 0, y: 0, h: 0, fall: null, on: false }); }
+  const sphere = new THREE.SphereGeometry(R, 40, 26), rack = ghost => { const g = new THREE.InstancedBufferGeometry(); for (const k of ['position', 'normal', 'uv']) g.setAttribute(k, sphere.attributes[k]); g.setIndex(sphere.index); const n = ghost ? 1 : 16, o = new THREE.Mesh(g, ballM(ghost)); for (const [k, a] of [['iq', ballQ], ['ip', ballP]]) { const b = new THREE.InstancedBufferAttribute(ghost ? new Float32Array(4) : a, 4); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, b); } g.instanceCount = n; o.frustumCulled = false; o.visible = false; poolG.add(o); return o; };
+  const solidO = rack(false), ghostO = rack(true), balls = []; let ghostly = false; for (let i = 0; i < 16; i++) balls.push({ q: new THREE.Quaternion(), x: 0, y: 0, h: 0, fall: null, on: false });
+  function placeBalls() {
+    let n = 0; ghostO.visible = false; for (let i = 0; i < 16; i++) { const b = balls[i]; if (!b.on) continue; const g = ghostly && i === 0, Q = g ? ghostO.geometry.attributes.iq.array : ballQ, P = g ? ghostO.geometry.attributes.ip.array : ballP, k = g ? 0 : n++ * 4; Q[k] = b.q.x; Q[k + 1] = b.q.y; Q[k + 2] = b.q.z; Q[k + 3] = b.q.w; P[k] = b.x; P[k + 1] = R + b.h; P[k + 2] = -b.y; P[k + 3] = i; if (g) ghostO.visible = true; }
+    solidO.visible = n > 0; solidO.geometry.instanceCount = n; for (const o of [solidO, ghostO]) if (o.visible) for (const k of ['iq', 'ip']) o.geometry.attributes[k].needsUpdate = true;
+  }
   const qa = new THREE.Quaternion(), ax = V3(0, 0, 0);
-  function face(i) { const b = balls[i]; if (b.m.map === white) b.m.map = tex(texBall(i)); b.o.quaternion.setFromEuler(new THREE.Euler(-Math.PI / 2 + (Math.random() - 0.5) * 1.1 + 0.5, (Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 1.2)); }
-  function setBall(i, p, fresh) { const b = balls[i]; b.fall = null; if (!p) { b.on = b.o.visible = false; return; } if (fresh || !b.on) face(i); b.on = b.o.visible = true; b.x = p[0]; b.y = p[1]; b.h = 0; }
-  function spinBall(i, wx, wy, wz, dt) { const a = sq(wx * wx + wy * wy + wz * wz); if (a < 0.01) return; ax.set(wx / a, wz / a, -wy / a); qa.setFromAxisAngle(ax, a * dt); balls[i].o.quaternion.premultiply(qa); }
+  function face(i) { if (!skins) paintBalls(); balls[i].q.setFromEuler(new THREE.Euler(-Math.PI / 2 + (Math.random() - 0.5) * 1.1 + 0.5, (Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 1.2)); }
+  function setBall(i, p, fresh) { const b = balls[i]; b.fall = null; if (!p) { b.on = false; return; } if (fresh || !b.on) face(i); b.on = true; b.x = p[0]; b.y = p[1]; b.h = 0; }
+  function spinBall(i, wx, wy, wz, dt) { const a = sq(wx * wx + wy * wy + wz * wz); if (a < 0.01) return; ax.set(wx / a, wz / a, -wy / a); qa.setFromAxisAngle(ax, a * dt); balls[i].q.premultiply(qa).normalize(); }
   function dropBall(i, p, x, y, vx, vy) { const b = balls[i], s = len2(vx, vy) || 1, k = Math.min(s, 1.6) / s; b.fall = { p, vx: vx * k, vy: vy * k, vh: 0, x, y }; }
   function falling(b, i, dt) {
     const f = b.fall, p = geo.pock[f.p], ex = p.x - f.x, ey = p.y - f.y, d = len2(ex, ey), n = Math.min(dt, 0.033); f.vx += ex * 60 * n; f.vy += ey * 60 * n; const q = Math.exp(-n * 7); f.vx *= q; f.vy *= q; f.x += f.vx * n; f.y += f.vy * n;
     const e = len2(p.x - f.x, p.y - f.y), m = p.r - R + 0.004; if (b.h < -0.012 && e > m) { f.x = p.x - (p.x - f.x) / e * m; f.y = p.y - (p.y - f.y) / e * m; }
-    if (d < p.r) { f.vh -= 9 * n; b.h += f.vh * n; } b.x = f.x; b.y = f.y; spinBall(i, -f.vy / R, f.vx / R, 0, n); if (b.h < -0.115) { b.on = b.o.visible = false; b.fall = null; }
+    if (d < p.r) { f.vh -= 9 * n; b.h += f.vh * n; } b.x = f.x; b.y = f.y; spinBall(i, -f.vy / R, f.vx / R, 0, n); if (b.h < -0.115) { b.on = false; b.fall = null; }
   }
   /* each lamp throws its own shadow of each ball, longer the further away the lamp is; plus the dark spot where it touches */
   const LY = LAMPY + 0.03, near3 = [0, 0, 0], smooth = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
@@ -2352,9 +2364,9 @@ function createGfx(THREE, lib, canvas) {
 
     /* effects */
     const sh = st.shake * (lib.calm ? 0.2 : 1), sx = sh ? (Math.random() - 0.5) * sh * 0.5 : 0, sy = sh ? (Math.random() - 0.5) * sh * 0.5 : 0, U = back.material.uniforms; lens(sx, sy); U.off.value.set(-sx / 2, -sy / 2);
-    ns = 0; let busy = false; for (const s of lamps) { const q = s.k === 0 && stage === 'pool' ? st.dark : 0; s.intensity = L.lampI * lit + 2.2 * q; if (s.k === 0) { s.position.x = lerp(0, torch.x, q); s.position.z = lerp(0, -torch.y, q); s.target.position.set(s.position.x, 0, s.position.z); s.angle = lerp(1.13, 0.2, q); } } hemiL.intensity = L.hemi * (0.1 + 0.9 * lit); live.environmentIntensity = 0.75 * (0.1 + 0.9 * lit); for (const b of balls) b.m.envMapIntensity = 1.15 * (0.1 + 0.9 * lit); fxL.intensity = flash; flashO.u.a.value = flash * 0.16; flashO.visible = flash > 0;
+    ns = 0; let busy = false; for (const s of lamps) { const q = s.k === 0 && stage === 'pool' ? st.dark : 0; s.intensity = L.lampI * lit + 2.2 * q; if (s.k === 0) { s.position.x = lerp(0, torch.x, q); s.position.z = lerp(0, -torch.y, q); s.target.position.set(s.position.x, 0, s.position.z); s.angle = lerp(1.13, 0.2, q); } } hemiL.intensity = L.hemi * (0.1 + 0.9 * lit); live.environmentIntensity = 0.75 * (0.1 + 0.9 * lit); solidO.material.envMapIntensity = ghostO.material.envMapIntensity = 1.15 * (0.1 + 0.9 * lit); fxL.intensity = flash; flashO.u.a.value = flash * 0.16; flashO.visible = flash > 0;
     U.led.value.copy(turn).multiplyScalar(0.12 + 0.88 * lit); U.dark.value = st.dark; U.torch.value.set(torch.x, -torch.y); if (st.dark > 0) { const v = pv0.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).elements; M3.set(v[0], v[8], v[12], v[1], v[9], v[13], v[3], v[11], v[15]).invert(); } cm.tube.color.copy(turn).multiplyScalar(1.75 * (0.3 + 0.7 * lit));
-    if (stage === 'pool') { for (let i = 0; i < 16; i++) { const b = balls[i]; if (b.fall) falling(b, i, dt); if (b.on) { b.o.position.set(b.x, R + b.h, -b.y); ballShade(b); } } cueShade(); for (const p of pins) { p.k = p.k < 0.01 ? 0 : p.k * Math.exp(-dt * 5); p.material.color.copy(turn).multiplyScalar((0.5 + 5 * p.k) * (0.1 + 0.9 * lit)); } }
+    if (stage === 'pool') { for (let i = 0; i < 16; i++) { const b = balls[i]; if (b.fall) falling(b, i, dt); if (b.on) ballShade(b); } placeBalls(); cueShade(); for (const p of pins) { p.k = p.k < 0.01 ? 0 : p.k * Math.exp(-dt * 5); p.material.color.copy(turn).multiplyScalar((0.5 + 5 * p.k) * (0.1 + 0.9 * lit)); } }
     const amb = ambient(); for (const o of [...portals, ...magnets, ...locks]) { const a = o.u.a.value = step(o.u.a.value, stage === 'pool' ? o.want : 0, dt * 7); o.visible = a > 0.01; if (o.visible) o.u.t.value = amb; if (o.wall) { o.wall.material.opacity = a * 0.24; o.wall.visible = o.visible; } }
     for (const o of waves) if (o.life > 0) { o.life -= dt * 1.7; o.u.t.value = 1 - Math.max(0, o.life); o.visible = o.life > 0; }
     if (orb.visible) { const t = Math.min(T - orbAt, 2.6), e = orbAt + t; orbCore.rotation.set(e * 1.3, e * 1.9, 0); orbShell.material.uniforms.t.value = e; orb.position.y = 0.068 + Math.sin(t * 2.4) * 0.006; orbCore.material.color.set('#ffd24a').multiplyScalar(4); orbSpot.u.c.value.set('#ffd24a'); orbSpot.u.a.value = 1.1; }
@@ -2362,7 +2374,7 @@ function createGfx(THREE, lib, canvas) {
 
     /* is there anything new to show? */
     hash = 17; feel(photos); feel(ni); feel(ns); feel(sx); feel(sy); feel(st.dark); feel(torch.x); feel(torch.y); feel(flash); feel(alive); feel(camera.position.x); feel3(turn);
-    if (stage === 'pool') { for (const b of balls) { if (!b.on) { feel(-3); continue; } feel(b.x); feel(b.y); feel(b.h); const q = b.o.quaternion; feel(q.x); feel(q.y); feel(q.z); feel(q.w); feel(b.m.opacity); } if (cue.visible) { for (const v of [tip, butt]) { feel(v.x); feel(v.y); feel(v.z); } feel(cueId.length + cueId.charCodeAt(0)); feel3(cm.wrap.color); } for (const p of pins) feel(p.k); }
+    if (stage === 'pool') { for (const b of balls) { if (!b.on) { feel(-3); continue; } feel(b.x); feel(b.y); feel(b.h); const q = b.q; feel(q.x); feel(q.y); feel(q.z); feel(q.w); } feel(+ghostly); if (cue.visible) { for (const v of [tip, butt]) { feel(v.x); feel(v.y); feel(v.z); } feel(cueId.length + cueId.charCodeAt(0)); feel3(cm.wrap.color); } for (const p of pins) feel(p.k); }
     for (let i = 0, n = ni * 12; i < n; i++) feel(inkP[i]); for (let i = 0, n = ni * 16; i < n; i += 4) { feel(inkC[i]); feel(inkC[i + 1]); feel(inkC[i + 3]); } for (let i = 0, n = ns * 4; i < n; i++) { feel(sA[i]); feel(sB[i]); feel(sC[i]); }
     live.traverseVisible(o => { if (o.u) { feel(o.u.a.value); feel(o.u.t.value); feel(o.position.x); feel(o.position.z); feel3(o.u.c.value); } }); if (orb.visible) { feel(orb.position.x); feel(orb.position.y); feel(orbCore.rotation.x); } for (const f of feels) f(feel);
     if (hash === shown && real) return false; shown = hash; if (alive) busy = true;
@@ -2385,11 +2397,14 @@ function createGfx(THREE, lib, canvas) {
   return {
     THREE, renderer, live, set, camera, cam, st, torch, balls, draw, mat, tex, STD, render, resize, setQuality, setup, setBall, spinBall, dropBall, setCue, cueStyle, setOrb, burst, wave, light, pick, project, aimRay, portals, disc, shade, tune,
     /* before(f): f runs before every picture and may add shadows; watch(f): f(feel) reports what else can change the picture */
-    before(f) { props.push(f); }, watch(f) { feels.push(f); }, prepare: () => renderer.compileAsync ? renderer.compileAsync(live, camera) : renderer.compile(live, camera),
+    before(f) { props.push(f); }, watch(f) { feels.push(f); }, 
+    /* gets the programs ready side by side, while the page stays usable: first what the first picture shows, and with all
+       set everything else a game may need, so nothing stops for it later */
+    async prepare(all) { const l = []; if (!all) { renderer.setRenderTarget(blank); l.push(renderer.compileAsync(set, camera)); renderer.setRenderTarget(null); for (const o of live.children) if (o.visible && !o.isLight) l.push(renderer.compileAsync(o, camera, live)); } else l.push(renderer.compileAsync(live, camera)); await Promise.race([Promise.all(l), new Promise(r => setTimeout(r, 5000))]); },
     get magnets() { return magnets; }, get locks() { return locks; }, get geo() { return geo; }, get board() { return board; }, get stage() { return stage; }, get quality() { return quality; }, get T() { return T; }, get lit() { return 1 - st.dark; }, get size() { return [W, H]; }, get counts() { return { photos, pictures, fine: isFine }; },
     pin(n) { if (pins[n]) pins[n].k = 1; },
     turn(t) { typeof t === 'string' ? turnTo.set(t) : t < 0 ? turnTo.set(now.pid ? PLACE_LOOK[now.pid].lamp : '#ffd9a3') : turnTo.set(TEAM[t]); }, wrap(t) { cm.wrap.color.set(t < 0 ? '#777' : TEAM[t]); },
-    ghost(on) { const m = balls[0].m; if (m.transparent === on) return; m.transparent = on; m.opacity = on ? 0.42 : 1; m.emissive.set(on ? '#5fe0ff' : '#000'); m.emissiveIntensity = on ? 0.5 : 0; m.needsUpdate = true; },
+    ghost(on) { ghostly = on; },
   };
 }
 
@@ -3756,6 +3771,7 @@ const lib = { auto: store.get('q', 'auto') === 'auto', calm: matchMedia('(prefer
 ui.onSegs($('sheet'), (k, v) => { if (k === 'cue') { setCue(v); ui.cueRow(); return; } store.set('q', v); lib.auto = v === 'auto'; ui.segs($('sheet'), { q: v }); if (hall.G) hall.G.setQuality(v === 'auto' ? (TOUCH ? 1 : 2) : v); });
 addEventListener('hashchange', () => { const c = codeOf(location.hash); if (c.length === 5 && c !== room.code) { if (room.code) leaveRoom(); linkView(c); setHash(c); if (store.get('name', '')) openRoom(c); } });
 
+let awake = false;
 /* The loop. While something moves it runs in step with the screen. When the picture has been still for a moment it sleeps
    and only looks ten times a second whether something changed; a touch, a key or a message wakes it at once. */
 {
@@ -3771,7 +3787,7 @@ addEventListener('hashchange', () => { const c = codeOf(location.hash); if (c.le
     if (++skip >= every()) { skip = 0; turn(t); } if (quiet < 0.35) raf = requestAnimationFrame(frame); else nap = setTimeout(look, 100);
   }
   function look() { nap = 0; if (document.hidden) return; turn(performance.now(), true); if (quiet) nap = setTimeout(look, 100); else raf = requestAnimationFrame(frame); }
-  loop.wake = () => { if (!hall.G || window.HOLD) return; quiet = 0; if (nap) { clearTimeout(nap); nap = 0; woke = true; } if (!raf) { woke = true; raf = requestAnimationFrame(frame); } };
+  loop.wake = () => { if (!awake || window.HOLD) return; quiet = 0; if (nap) { clearTimeout(nap); nap = 0; woke = true; } if (!raf) { woke = true; raf = requestAnimationFrame(frame); } };
   for (const e of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'wheel', 'keydown', 'keyup', 'click', 'input', 'focus', 'resize']) addEventListener(e, () => loop.wake(), { capture: true, passive: true });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loop.wake(); });
 }
@@ -3781,11 +3797,11 @@ async function load3D() {
   const G = createGfx(THREE, lib, $('c')), q = store.get('q', 'auto'); G.setQuality(q === 'auto' ? (TOUCH ? 1 : 2) : q); hall.G = G;
   addEventListener('resize', () => G.resize());
   $('c').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('كارت الشاشة قفل العرض. اعمل ريفرش للصفحة.', null, 20000); });
+  hall.update(0.016, 0.016); await G.prepare();
   if (window.HOLD) window.BG = { game, table, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, DT28, GEO, simulate }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
-  else { hall.update(0.016, 0.016); G.render(0.016, false); loop.wake(); }
+  else { hall.update(0.016, 0.016); G.render(0.016, false); awake = true; loop.wake(); }
   $('c').classList.add('on'); $('load').remove();
-  /* what a game needs but the menu does not is prepared now, so nothing stops for it later */
-  if (!window.HOLD) setTimeout(() => G.prepare(), 400);
+  if (!window.HOLD) setTimeout(() => G.prepare(true), 500);
 }
 function start(saved) {
   const c = codeOf(location.hash || (saved && saved.code)); if (MOVED && (MOVED.code || MOVED.S)) go(MOVED);
