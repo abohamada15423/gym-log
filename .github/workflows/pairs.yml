@@ -1,0 +1,18 @@
+# Temporary: how often two machines on different networks reach each other directly.
+name: Pairs
+on:
+  push:
+    branches: [games-light-test]
+    paths: [win/pair.mjs, win/page.html, .github/workflows/pairs.yml]
+permissions:
+  contents: read
+jobs:
+  p:
+    strategy: { fail-fast: false, matrix: { pair: [1, 2, 3, 4, 5, 6], side: [a, b] } }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults: { run: { working-directory: win } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm init -y > /dev/null; npm i --no-audit --no-fund playwright-core@1 > /dev/null
+      - run: node pair.mjs ${{ matrix.side }} ${{ matrix.pair }}

@@ -3,6 +3,7 @@ name: Windows program
 on:
   push:
     branches: [games-light-test]
+    paths: [win/test.mjs, win/friend.mjs, win/Beyn-ElGeimat-Setup.exe]
 permissions:
   contents: read
 jobs:
