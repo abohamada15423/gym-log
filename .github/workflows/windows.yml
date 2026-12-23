@@ -14,9 +14,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm init -y | Out-Null; npm i --no-audit --no-fund playwright-core@1 | Out-Null
       - run: node test.mjs
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: windows, path: win/shots }
   friend:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

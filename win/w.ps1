@@ -13,7 +13,7 @@ public class W {
   public struct R { public int l, t, r, b; }
 }
 "@
-if ($do -eq 'shot') { $b = [Windows.Forms.SystemInformation]::VirtualScreen; $i = New-Object Drawing.Bitmap $b.Width, $b.Height; $g = [Drawing.Graphics]::FromImage($i); $g.CopyFromScreen($b.X, $b.Y, 0, 0, $i.Size); $i.Save($arg, [Drawing.Imaging.ImageFormat]::Png); exit }
+if ($do -eq 'shot') { $b = [Windows.Forms.SystemInformation]::VirtualScreen; $i = New-Object Drawing.Bitmap $b.Width, $b.Height; $g = [Drawing.Graphics]::FromImage($i); $g.CopyFromScreen($b.X, $b.Y, 0, 0, $i.Size); $c = [Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' }; $o = New-Object Drawing.Imaging.EncoderParameters 1; $o.Param[0] = New-Object Drawing.Imaging.EncoderParameter ([Drawing.Imaging.Encoder]::Quality), ([long]72); $i.Save($arg, $c, $o); exit }
 if ($do -eq 'mem') { $s = 0; $n = 0; Get-CimInstance Win32_PerfRawData_PerfProc_Process | Where-Object { $_.Name -match $arg } | ForEach-Object { $s += $_.WorkingSetPrivate; $n++ }; "{0} {1}" -f $n, [math]::Round($s / 1MB); exit }
 $p = Get-Process 'Beyn ElGeimat' -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
 if (!$p) { '{}'; exit }
