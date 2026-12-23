@@ -1,0 +1,17 @@
+# Temporary: an installed program that is behind, and the real page on the internet.
+name: Live page
+on:
+  push:
+    branches: [games-light-test]
+    paths: [win/live.mjs]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    defaults: { run: { working-directory: win } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm init -y | Out-Null; npm i --no-audit --no-fund playwright-core@1 | Out-Null
+      - run: node live.mjs
