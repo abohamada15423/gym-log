@@ -472,6 +472,13 @@ function simulate(balls, shot, o = {}) {
     vx[0] = shot.v * shot.x; vy[0] = shot.v * shot.y; mv[0] = 1;
     wx[0] = -k * (shot.b || 0) * shot.y; wy[0] = k * (shot.b || 0) * shot.x; wz[0] = k * (shot.a || 0);
   }
+  /* A closed pocket is a line across its mouth. A ball that already hangs in that mouth is behind the line, so the lid of the
+     hole holds it, until it is out on the cloth. */
+  const hung = new Int8Array(N).fill(-1), over = (s, i) => ((py[i] - s.y) * s.dx - (px[i] - s.x) * s.dy) / sq(s.l2);
+  if (o.lockAll || o.lock >= 0) for (const i of act) for (let k = 0; k < POCK.length; k++) {
+    if (!o.lockAll && o.lock !== k) continue; const s = g.lock[k], q = POCK[k], u = ((px[i] - s.x) * s.dx + (py[i] - s.y) * s.dy) / s.l2;
+    if (u > 0 && u < 1 && len2(px[i] - q.x, py[i] - q.y) < q.r + 0.1 && over(s, i) < R) hung[i] = k;
+  }
   const trail = i => {
     if (!paths) return;
     let p = paths.get(i); if (!p) paths.set(i, p = []);
@@ -568,7 +575,7 @@ function simulate(balls, shot, o = {}) {
       if (cell !== null) {
         const near = cell || { s: [], l: [], p: [], b: [] };
         for (let q = near.s.length + near.l.length - 1; q >= 0; q--) {
-          let s; if (q < near.s.length) s = near.s[q]; else { const k = near.l[q - near.s.length]; if (!o.lockAll && o.lock !== k) continue; s = g.lock[k]; }
+          let s; if (q < near.s.length) s = near.s[q]; else { const k = near.l[q - near.s.length]; if (!o.lockAll && o.lock !== k) continue; s = g.lock[k]; if (hung[i] === k) { if (over(s, i) < R) continue; hung[i] = -1; } }
           let u = ((px[i] - s.x) * s.dx + (py[i] - s.y) * s.dy) / s.l2; u = u < 0 ? 0 : u > 1 ? 1 : u;
           let nx = px[i] - (s.x + s.dx * u), ny = py[i] - (s.y + s.dy * u);
           const d2 = nx * nx + ny * ny; if (d2 >= R * R || d2 < 1e-12) continue;
@@ -580,6 +587,10 @@ function simulate(balls, shot, o = {}) {
         for (const k of near.b) {
           const q = g.bumps[k]; let nx = px[i] - q.x, ny = py[i] - q.y; const d2 = nx * nx + ny * ny, m = R + q.r; if (d2 >= m * m || d2 < 1e-12) continue;
           const d = sq(d2); nx /= d; ny /= d; px[i] = q.x + nx * m; py[i] = q.y + ny * m; const vn = vx[i] * nx + vy[i] * ny; if (vn >= 0) continue; bank(i, nx, ny, -vn, k + 1);
+        }
+        if (hung[i] >= 0) {
+          const q = POCK[hung[i]], m = q.r + 1e-4; let nx = px[i] - q.x, ny = py[i] - q.y; const d2 = nx * nx + ny * ny;
+          if (d2 < m * m && d2 > 1e-12) { const d = sq(d2); nx /= d; ny /= d; px[i] = q.x + nx * m; py[i] = q.y + ny * m; const vn = vx[i] * nx + vy[i] * ny; if (vn < 0) bank(i, nx, ny, -vn, 0); }
         }
         let gone = -1;
         if (!o.lockAll) for (const p of near.p) { if (o.lock === p) continue; const q = POCK[p], dx = px[i] - q.x, dy = py[i] - q.y; if (dx * dx + dy * dy < q.r * q.r) { gone = p; break; } }
@@ -816,6 +827,7 @@ function applyShot(S0, a) {
     if (brk) { respot(G, m.b, 8); note.k = 'spot8'; }
     else { m.win = eight && !foul ? me : 1 - me; note.k = 'end'; note.w = eight ? (foul ? 'eightfoul' : 'ok') : 'early'; }
   }
+  if (m.win < 0 && !m.b[8]) respot(G, m.b, 8);      // whatever happened to it: without the eight nobody could ever win
   if (m.win >= 0) {
     S.sc[m.win]++; S.br = 1 - (S.br || 0); m.note = note; m.nx = {}; m.orb = null;
     return { S, sim, before };
@@ -1580,7 +1592,10 @@ const room = (() => {
     }
     if (isHost() && live()) mind(t);
   });
-  addEventListener('pagehide', () => { if (FLOAT) store.set('move', pack()); else if (net) net.send({ k: 'bye' }); closing = true; });
+  /* a game without the network lives through a refresh, and through the browser closing a page nobody looks at to save memory */
+  let staying = FLOAT; const solo = () => { if (!FLOAT) try { if (offline && live()) sessionStorage.setItem('bg.solo', JSON.stringify(S)); else sessionStorage.removeItem('bg.solo'); } catch (e) {} };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) solo(); });
+  addEventListener('pagehide', () => { if (staying) store.set('move', pack()); else if (net) net.send({ k: 'bye' }); solo(); closing = true; });
   addEventListener('pageshow', e => { closing = false; if (e.persisted) { fresh(); hi(); } });
 
   async function connect(c) {
@@ -1598,6 +1613,9 @@ const room = (() => {
   const pack = () => ({ at: Date.now(), id: ME, code, left: left(), S: S && (S.m || code) ? S : null });
   return {
     on, isHost, pl, ask, left, hi, pack,
+    /* this page is about to load again: its game waits for it, and the others are not told that somebody left */
+    keep() { staying = true; },
+    get last() { try { return JSON.parse(sessionStorage.getItem('bg.solo')); } catch (e) { return null; } },
     release() { const n = net; net = null; S = null; code = null; offline = true; want = null; resend = null; peers.clear(); if (n) n.close(); },
     async resume(m, cfg) { if (!m.code) { if (m.S && m.S.m) this.restore(m.S); return; } S = m.S; want = m.S ? null : cfg; lastHi = 0; const ok = await connect(m.code); if (m.left) deadline = now() + m.left; if (ok && S) fire('state', S, { fresh: 1 }); return ok; },
     get S() { return S; }, get code() { return code; }, get offline() { return offline; }, get up() { return !!net && net.up; }, get deadline() { return deadline; }, get calm() { return calm; },
@@ -1629,26 +1647,30 @@ const room = (() => {
    8) Sound: everything is synthesised, no files to download
    ============================================================ */
 const sfx = (() => {
-  let ac = null, out = null, wet = null, noise = null, vol = store.get('vol', 0.8);
+  let ac = null, out = null, wet = null, noise = null, vol = store.get('vol', 0.8), until = 0, rest = 0;
+  /* the sound card is let go after a quiet moment, and taken back with the next sound or touch */
+  function hold(t) { until = Math.max(until, t); if (ac.state === 'suspended') ac.resume().catch(() => {}); if (!rest) rest = setTimeout(quiet, 12000); }
+  function quiet() { rest = 0; if (ac.currentTime < until + 8) rest = setTimeout(quiet, 8000); else ac.suspend().catch(() => {}); }
+  addEventListener('pointerdown', () => { if (ac) hold(ac.currentTime); }, { capture: true, passive: true });
   function start() {
-    if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
+    if (ac) { hold(ac.currentTime); return; }
     const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
     ac = new A(); out = ac.createGain(); out.gain.value = vol;
     const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 6; out.connect(lim); lim.connect(ac.destination);
     noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     /* a small wooden room */
     const ir = ac.createBuffer(2, ac.sampleRate * 0.55, ac.sampleRate); for (let c = 0; c < 2; c++) { const b = ir.getChannelData(c); for (let i = 0; i < b.length; i++) b[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / b.length, 3.4); }
-    const cv = ac.createConvolver(); cv.buffer = ir; wet = ac.createGain(); wet.gain.value = 0.2; wet.connect(cv); cv.connect(out);
+    const cv = ac.createConvolver(); cv.buffer = ir; wet = ac.createGain(); wet.gain.value = 0.2; wet.connect(cv); cv.connect(out); hold(0);
   }
   const env = (g, t, a, peak, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(Math.max(peak, 0.0002), t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); };
   const pan = x => { const p = ac.createStereoPanner ? ac.createStereoPanner() : ac.createGain(); if (p.pan) p.pan.value = clamp(x * 0.55, -0.8, 0.8); p.connect(out); p.connect(wet); return p; };
   function tone(f, peak, dec, o = {}) {
     if (!ac) return; const t = ac.currentTime + (o.at || 0), s = ac.createOscillator(), g = ac.createGain(); s.type = o.type || 'sine'; s.frequency.setValueAtTime(f, t); if (o.to) s.frequency.exponentialRampToValueAtTime(o.to, t + (o.sweep || dec));
-    env(g, t, o.a || 0.001, peak, dec); s.connect(g); g.connect(o.out || pan(o.x || 0)); s.start(t); s.stop(t + dec + (o.a || 0) + 0.05);
+    env(g, t, o.a || 0.001, peak, dec); s.connect(g); g.connect(o.out || pan(o.x || 0)); s.start(t); s.stop(t + dec + (o.a || 0) + 0.05); hold(t + dec + (o.a || 0));
   }
   function hiss(type, f, q, peak, dec, o = {}) {
     if (!ac) return; const t = ac.currentTime + (o.at || 0), s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = type; b.frequency.setValueAtTime(f, t); if (o.to) b.frequency.exponentialRampToValueAtTime(o.to, t + dec); b.Q.value = q;
-    env(g, t, o.a || 0.001, peak, dec); s.connect(b); b.connect(g); g.connect(pan(o.x || 0)); s.start(t, Math.random() * 0.8); s.stop(t + dec + (o.a || 0) + 0.05);
+    env(g, t, o.a || 0.001, peak, dec); s.connect(b); b.connect(g); g.connect(pan(o.x || 0)); s.start(t, Math.random() * 0.8); s.stop(t + dec + (o.a || 0) + 0.05); hold(t + dec + (o.a || 0));
   }
   let budget = 0, stamp = 0, dealt = 0;
   const S = {
@@ -3738,9 +3760,10 @@ document.querySelectorAll('.look').forEach(b => b.addEventListener('click', () =
 /* A small window of its own. Chrome and Edge can keep it above every other window, so the game stays in sight while the next
    match loads; elsewhere it is an ordinary small window. The game goes there as it is, in the middle of a round if need be,
    and comes back here when that window is closed. */
+let win = null, revive = null;
 if (!TOUCH && self === top && !FLOAT && !IN_CLAUDE) {
-  let win = null; const url = () => location.href.split('#')[0];
-  const comeBack = () => { if (!win) return; win = null; ui.vis($('away'), false); setTimeout(() => { const m = takeMove(); if (m && (m.code || m.S)) go(m); }, 150); };
+  const url = () => location.href.split('#')[0];
+  const comeBack = () => { if (!win) return; win = null; ui.vis($('away'), false); setTimeout(() => { const m = takeMove(); if (m && (m.code || m.S)) go(m); if (revive) revive(); }, 150); };
   async function open() {
     const v = cleanName($('name').value), pip = window.documentPictureInPicture; if (v) store.set('name', v); sfx.click(); let w = null, f = null;
     if (pip) try { w = await pip.requestWindow({ width: 920, height: 580 }); f = w.document.createElement('iframe'); f.name = 'beyn'; f.allow = 'autoplay; clipboard-write'; f.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0'; w.document.title = 'بين الجيمات'; w.document.body.style.cssText = 'margin:0;background:#070403'; w.addEventListener('pagehide', comeBack); } catch (e) { w = null; }
@@ -3807,7 +3830,16 @@ async function load3D() {
   await Promise.race([Promise.all([document.fonts.load('100px Rakkas', 'بين الجيمات'), document.fonts.load('700 80px Alexandria', '0123456789'), document.fonts.load('700 80px Alexandria', 'الكومي')]), new Promise(r => setTimeout(r, 3500))]).catch(() => {});
   const G = createGfx(THREE, lib, $('c')), q = store.get('q', 'auto'); G.setQuality(q === 'auto' ? (TOUCH ? 1 : 2) : q); hall.G = G;
   addEventListener('resize', () => G.resize());
-  $('c').addEventListener('webglcontextlost', e => { e.preventDefault(); ui.toast('كارت الشاشة قفل العرض. اعمل ريفرش للصفحة.', null, 20000); });
+  /* The graphics card can let go of the page, for instance when a heavy game starts. The page then loads again and goes on with
+     the same game, as soon as somebody looks at it. If that keeps happening it stops trying and asks. */
+  const ask = () => ui.toast('كارت الشاشة قفل العرض.', 'اعمل ريفرش للصفحة، والجيم مستنيك.', 60000);
+  $('c').addEventListener('webglcontextlost', e => { e.preventDefault(); room.keep(); ask(); });
+  $('c').addEventListener('webglcontextrestored', () => {
+    let l = []; try { l = JSON.parse(sessionStorage.getItem('bg.back') || '[]').filter(t => Date.now() - t < 120000); } catch (e) {}
+    if (IN_CLAUDE || l.length > 1) return;
+    revive = () => { if (document.hidden || win) return; try { sessionStorage.setItem('bg.back', JSON.stringify([...l, Date.now()])); } catch (e) { return; } revive = null; location.reload(); };
+    document.addEventListener('visibilitychange', () => { if (revive) revive(); }); revive();
+  });
   hall.update(0.016, 0.016); await G.prepare();
   if (window.HOLD) window.BG = { game, table, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, DT28, GEO, simulate }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
   else { hall.update(0.016, 0.016); G.render(0.016, false); awake = true; loop.wake(); }
@@ -3818,6 +3850,7 @@ function start(saved) {
   const c = codeOf(location.hash || (saved && saved.code)); if (MOVED && (MOVED.code || MOVED.S)) go(MOVED);
   else if (c.length === 5) { linkView(c); if (store.get('name', '')) openRoom(c); }
   else if (saved && saved.S && saved.S.m) room.restore(saved.S);
+  else if (room.last) try { room.restore(room.last); } catch (e) { console.error(e); room.leave(); hall.go('menu'); }
   load3D().catch(e => { console.error(e); let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (x) {} $('load').textContent = gl ? 'الترابيزة ما حمّلتش. اتأكد من النت واعمل ريفرش.' : 'الـ3D مقفول في المتصفح ده. شغّل Hardware acceleration من إعداداته، أو افتح اللينك في Chrome.'; });
 }
 const hotR = window.claude && window.claude.hot;
