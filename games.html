@@ -64,7 +64,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .games [aria-pressed=true]{background:#7c2014;color:var(--ivory);box-shadow:inset 0 0 0 2.5px var(--ivory)}
 .small button{padding:6px 2px;font-size:14px}.small svg{width:34px;height:34px}
 .joining #pickMode,.joining #joinF,.joining .solo,.joining .look{display:none}
-.last .alt{padding-inline:12px;font-size:14.5px;white-space:nowrap}.last .look{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.last .pop{flex:0 0 auto}
+.last .alt{padding-inline:12px;font-size:14.5px;white-space:nowrap}.last .look{flex:1 1 auto;overflow:hidden;text-overflow:ellipsis}.last .pop,.last .pin{flex:0 0 auto}.alt[aria-pressed=true]{background:#7c2014;box-shadow:inset 0 0 0 2px var(--ivory)}.tool[aria-pressed=true]{background:var(--ivory);color:var(--ink)}
 #away p{margin:0;color:var(--dim)}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #picks{display:grid;gap:14px}
@@ -86,7 +86,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .tm.t1{--tc:var(--blue)}
 .tm h2{margin:0;font-size:16px;font-weight:800;color:var(--tc)}
 .tm ul{list-style:none;margin:0;padding:0;flex:1}
-.tm li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.tm li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;white-space:nowrap;font-weight:600}.tm li>span{overflow:hidden;text-overflow:ellipsis}
+.way{flex:none;font-size:12.5px;font-weight:500;color:var(--dim)}.way:empty{display:none}#ways p{margin:0;white-space:pre-line;font-size:15px}
 .tm li.me{color:var(--tc)}
 .tm button{min-height:44px;border-radius:12px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tc) 60%,transparent);font-weight:700;font-size:15px}
 .chairs{display:flex;flex-wrap:wrap;gap:8px}
@@ -265,7 +266,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <button id="mk" class="go" type="button">افتح أوضة</button>
   <form id="joinF" class="row"><input id="code" class="field" maxlength="5" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" aria-label="كود الأوضة" placeholder="معاك كود؟"><button class="alt" style="flex:none">ادخل</button></form>
   <div class="row solo"><button id="vsBot" class="alt" type="button">ضد الكمبيوتر</button><button id="vsTwo" class="alt" type="button">اتنين على جهاز واحد</button><div id="many" class="seg num" data-k="n" role="group" aria-label="عدد اللعيبة"></div></div>
-  <div class="row last"><button class="alt look" type="button"></button><button class="alt pop" type="button" hidden>شباك صغير</button></div>
+  <div class="row last"><button class="alt look" type="button"></button><button class="alt pop" type="button" hidden>شباك صغير</button><button class="alt pin" type="button" aria-pressed="false" hidden>فوق الشبابيك</button></div>
   <p id="menuMsg" class="net bad" role="status" hidden></p>
 </main>
 
@@ -282,7 +283,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <p id="spec" class="net"></p>
   <div class="seg" data-k="mode"><button data-v="classic" type="button">عادي</button><button data-v="power" type="button">بالقدرات</button></div>
   <div class="row"><div class="seg" data-k="len" style="flex:1.1"><button data-v="q" type="button"></button><button data-v="f" type="button"></button></div><div class="seg" data-k="clock" style="flex:1" role="group" aria-label="وقت كل دور"><button data-v="30" type="button">30 ث</button><button data-v="60" type="button">60 ث</button><button data-v="0" type="button">مفتوح</button></div></div>
-  <div class="row last"><button class="alt look" type="button"></button><button class="alt pop" type="button" hidden>شباك صغير</button></div>
+  <div class="row last"><button class="alt look" type="button"></button><button class="alt pop" type="button" hidden>شباك صغير</button><button class="alt pin" type="button" aria-pressed="false" hidden>فوق الشبابيك</button></div>
   <button id="st" class="go" type="button">ابدأ الجيم</button>
   <button id="out" class="alt" type="button">اخرج من الأوضة</button>
 </section>
@@ -311,7 +312,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 </div>
 <div id="common" hidden>
   <div id="hint" role="status"></div>
-  <div id="tools"><button id="bCam" class="tool" type="button" aria-label="غيّر الكاميرا"><svg viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button><button id="bSet" class="tool" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button><button class="tool pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button></div>
+  <div id="tools"><button id="bCam" class="tool" type="button" aria-label="غيّر الكاميرا"><svg viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button><button id="bSet" class="tool" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button><button class="tool pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="tool pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button></div>
   <div id="tip" hidden></div>
   <div id="cards"></div>
 </div>
@@ -325,6 +326,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <h2 id="shT">الإعدادات</h2>
   <label><span class="lab">الصوت</span><input id="vol" type="range" min="0" max="1" step="0.05"></label>
   <div><span class="lab">الجرافيكس</span><div class="seg" data-k="q"><button data-v="auto" type="button">تلقائي</button><button data-v="2" type="button">عالي</button><button data-v="1" type="button">متوسط</button><button data-v="0" type="button">خفيف</button></div></div>
+  <div id="ways" hidden><span class="lab">الاتصال</span><p></p></div>
   <div id="cueRow"><span class="lab">عصايتك</span><div class="chips" data-k="cue"></div></div>
   <div><span class="lab" id="keysT">إزاي تلعب</span><dl class="keys" id="keys"></dl></div>
   <button id="shX" class="go" type="button">كمّل لعب</button>
@@ -1264,12 +1266,17 @@ function botCard(S) {
 
 /* ============================================================
    5) Network
-   Two ways to reach friends, same messages on both:
-   - on any normal website: free public MQTT brokers over secure
-     WebSockets. Every message goes to all of them, so one being
-     down does not matter. To use your own broker, change BROKERS.
+   The room lives on the device of whoever opened it (see 6). Three
+   ways to reach it, same messages on all of them:
+   - straight lines between the players' own devices (WebRTC);
+   - free public MQTT brokers over secure WebSockets. Two players find
+     each other there, and when a router allows no straight line they
+     carry the messages too. Every message goes to all of them, so one
+     being down does not matter. To use your own, change BROKERS.
    - inside a Claude artifact: the page's own live room.
-   Nothing here is private: only nicknames and shots are sent.
+   Only nicknames and moves are sent. The one private thing, what a
+   device says about its own address, is locked with a key that only
+   the two devices know, because the brokers are public.
    ============================================================ */
 const BROKERS = window.BROKERS || [
   'wss://broker.emqx.io:8084/mqtt',
@@ -1344,18 +1351,89 @@ function mqttLink(url, sub, onMsg, onChange) {
   };
 }
 function brokerNet(code, onMsg, onChange) {
-  const topic = 'beyn-elgeimat-v1/' + code, seen = new Set();
-  const recv = m => {
-    if (m.z === NONCE || typeof m.f !== 'string') return;
+  const topic = 'beyn-elgeimat-v1/' + code, links = BROKERS.map(u => mqttLink(u, topic + '/+', onMsg, onChange));
+  return { get up() { return links.some(l => l.up); }, send(t) { for (const l of links) l.pub(topic + '/' + NONCE, t); }, close() { links.forEach(l => l.close()); } };
+}
+
+/* ---- straight lines ---- */
+const STUN = window.STUN || ['stun:stun.l.google.com:19302', 'stun:stun.cloudflare.com:3478'];
+/* on a Mac or an iPhone the system would ask about the local network first, so those stay with the brokers */
+const LINES = !!window.RTCPeerConnection && !!(window.crypto && crypto.subtle) && !/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+const b64 = a => btoa(String.fromCharCode(...new Uint8Array(a))), raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const KEYS = LINES ? crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveKey']).then(async k => ({ k: k.privateKey, pub: b64(await crypto.subtle.exportKey('raw', k.publicKey)) })).catch(() => null) : Promise.resolve(null);
+
+/* which of the other device's addresses to try. Those inside a home are only tried when both are in the same home (one shared
+   address outside): from anywhere else they lead nowhere, and a browser may ask before it looks around the home network */
+function routes(mine, theirs) {
+  const outer = l => l.filter(c => / typ srflx/.test(c)).map(c => c.split(' ')[4]), a = outer(mine), b = outer(theirs), home = !a.length || !b.length || a.some(x => b.includes(x));
+  return theirs.filter(c => home || !/ typ host/.test(c));
+}
+
+function webNet(code, onMsg, onChange, inRoom) {
+  const now = () => performance.now(), who = new Map(), seen = new Set(); let keys = null, shut = false;     // who: the other pages in this room, by the number each gave itself
+  const relay = brokerNet(code, m => recv(m, null), () => { if (!shut) onChange(); });
+  KEYS.then(k => { keys = k; });
+  const good = l => !!l && l.up && l.ch.readyState === 'open' && now() - l.at < 7000;
+
+  function recv(m, l) {
+    if (shut || m.z === NONCE || typeof m.z !== 'string' || typeof m.f !== 'string') return;
     const k = m.z + ':' + m.i; if (seen.has(k)) return; seen.add(k);
     if (seen.size > 900) { let n = 300; for (const x of seen) { seen.delete(x); if (!--n) break; } }
-    onMsg(m);
-  };
-  const links = BROKERS.map(u => mqttLink(u, topic + '/+', recv, () => onChange()));
+    let p = who.get(m.z); if (!p) { if (who.size > 40) return; who.set(m.z, p = { z: m.z, f: m.f, at: 0, pk: '', key: null, line: null, tries: 0, next: 0 }); }
+    p.at = now(); p.f = m.f; if (typeof m.pk === 'string' && m.pk !== p.pk) { p.pk = m.pk; p.key = null; }
+    if (m.k === 'line') { if (m.to === NONCE) answer(p, m).catch(() => {}); return; }
+    onMsg(m); if (m.k === 'bye') { cut(p, p.line); who.delete(p.z); } else meet(p);
+  }
+
+  /* what is said while a line is being made, readable only for that one page */
+  async function lock(p) { if (!p.key) p.key = crypto.subtle.importKey('raw', raw(p.pk), { name: 'ECDH', namedCurve: 'P-256' }, false, []).then(q => crypto.subtle.deriveKey({ name: 'ECDH', public: q }, keys.k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt'])); return p.key; }
+  async function whisper(p, d) {
+    const iv = crypto.getRandomValues(new Uint8Array(12)), c = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await lock(p), new TextEncoder().encode(JSON.stringify(d)));
+    if (!shut) relay.send(JSON.stringify({ k: 'line', to: p.z, pk: keys.pub, v: b64(iv), s: b64(c), f: ME, z: NONCE, i: ++sent }));
+  }
+
+  /* the page with the smaller number calls, the other one answers */
+  function meet(p) { if (keys && !p.line && p.pk && NONCE < p.z && p.tries < 5 && now() > p.next && inRoom(p.f)) call(p); }
+  function line(p, n) {
+    const pc = new RTCPeerConnection({ iceServers: STUN.length ? [{ urls: STUN }] : [] }), l = { pc, n, ch: pc.createDataChannel('g', { negotiated: true, id: 0 }), up: false, at: 0, dead: false };
+    l.ch.onopen = () => { l.up = true; l.at = now(); p.tries = 0; onChange(); };
+    l.ch.onclose = () => cut(p, l);
+    l.ch.onmessage = e => { l.at = now(); let m = null; try { m = JSON.parse(e.data); } catch (x) {} if (m && m.z === p.z) recv(m, l); };
+    pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') cut(p, l); };
+    setTimeout(() => { if (!l.up) cut(p, l); }, 14000); return p.line = l;
+  }
+  function cut(p, l) { if (!l || l.dead) return; l.dead = true; l.up = false; try { l.pc.close(); } catch (e) {} if (p.line === l) p.line = null; p.next = Math.max(p.next, now() + 3000); if (!shut) onChange(); }
+  /* everything this device knows about how it can be reached: a moment after the first answer from outside, or a second and a half */
+  const ready = pc => new Promise(r => { setTimeout(r, 1500); const f = () => { if (pc.iceGatheringState === 'complete') r(); }; pc.addEventListener('icegatheringstatechange', f); pc.addEventListener('icecandidate', e => { if (e.candidate && / typ srflx/.test(e.candidate.candidate)) setTimeout(r, 250); }); f(); });
+  const CAND = /^a=(candidate:.*)\r?\n/gm, bare = s => s.replace(CAND, ''), ways = s => [...s.matchAll(CAND)].map(m => m[1]);
+  function reach(l, theirs) { for (const c of routes(ways(l.pc.localDescription.sdp), theirs)) l.pc.addIceCandidate({ candidate: c, sdpMid: '0', sdpMLineIndex: 0 }).catch(() => {}); }
+  async function call(p) {
+    p.tries++; p.next = now() + 9000 * p.tries; const l = line(p, rid(6));
+    try { await l.pc.setLocalDescription(await l.pc.createOffer()); await ready(l.pc); const s = l.pc.localDescription.sdp; if (!l.dead) await whisper(p, { n: l.n, o: bare(s), c: ways(s) }); } catch (e) { cut(p, l); }
+  }
+  async function answer(p, m) {
+    if (!keys || inRoom(p.f) === false) return;
+    const d = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw(m.v) }, await lock(p), raw(m.s)))); if (shut || !Array.isArray(d.c)) return;
+    if (d.a) { const l = p.line; if (l && l.n === d.n && l.pc.signalingState === 'have-local-offer') { await l.pc.setRemoteDescription({ type: 'answer', sdp: d.a }); reach(l, d.c); } return; }
+    if (!d.o || NONCE < p.z) return; cut(p, p.line); const l = line(p, d.n);
+    try { await l.pc.setRemoteDescription({ type: 'offer', sdp: d.o }); await l.pc.setLocalDescription(await l.pc.createAnswer()); await ready(l.pc); const s = l.pc.localDescription.sdp; if (l.dead) return; reach(l, d.c); await whisper(p, { n: l.n, a: bare(s), c: ways(s) }); } catch (e) { cut(p, l); }
+  }
+  const beat = () => { const t = now(); for (const p of [...who.values()]) { if (t - p.at > 30000) { cut(p, p.line); who.delete(p.z); } else if (p.line && p.line.up && t - p.line.at > 12000) cut(p, p.line); else meet(p); } };
+  ticker.add(beat);
   return {
-    kind: 'web', get up() { return links.some(l => l.up); },
-    send(m) { const t = JSON.stringify({ ...m, f: ME, z: NONCE, i: ++sent }); for (const l of links) l.pub(topic + '/' + NONCE, t); },
-    close() { links.forEach(l => l.close()); },
+    kind: 'web', get up() { return relay.up || [...who.values()].some(p => good(p.line)); },
+    /* on the straight lines where there is one, and through the brokers as long as anybody in the room needs them */
+    send(m) {
+      const t = JSON.stringify({ ...m, ...((m.k === 'hi' || m.k === 'st') && keys ? { pk: keys.pub } : null), f: ME, z: NONCE, i: ++sent }); let any = false, all = true;
+      for (const p of who.values()) { if (now() - p.at > 12000) continue; any = true; if (good(p.line)) try { p.line.ch.send(t); continue; } catch (e) {} all = false; }
+      if (!any || !all || m.k === 'bye') relay.send(t);
+    },
+    /* how a player is reached: null when through the brokers, otherwise the milliseconds there and back */
+    async way(f) {
+      const p = [...who.values()].find(q => q.f === f && good(q.line)); if (!p) return null; let ms = 0;
+      try { (await p.line.pc.getStats()).forEach(s => { if (s.type === 'candidate-pair' && s.nominated && s.currentRoundTripTime !== undefined) ms = Math.max(1, Math.round(s.currentRoundTripTime * 1000)); }); } catch (e) {} return ms;
+    },
+    close() { shut = true; ticker.delete(beat); for (const p of who.values()) cut(p, p.line); relay.close(); },
   };
 }
 /* Claude's live room carries the newest message of each kind as presence, which every invited player may send */
@@ -1400,6 +1478,8 @@ const store = {
 const FLOAT = window.name === 'beyn', takeMove = () => { const m = store.get('move', null); if (!m) return null; try { localStorage.removeItem('bg.move'); } catch (e) {} return Date.now() - m.at < 20000 ? m : null; }, MOVED = takeMove();
 const ME = (() => { try { if (MOVED && MOVED.id) sessionStorage.setItem('bg.id', MOVED.id); let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 14);
+/* goes up when the rules or the messages change. A page is always the newest one, an installed program may not be */
+const VERSION = 2;
 const TEAM_MAX = 4;
 const BOTS = ['عم سيد', 'أم حسن', 'حمادة', 'الكابتن', 'زيزو', 'نانا'];
 
@@ -1419,7 +1499,7 @@ const CUE_IDS = ['classic', 'royal', 'neon', 'fire', 'ice', 'pharaoh', 'pencil',
 const cleanCue = q => CUE_IDS.includes(q) ? q : 'classic';
 
 const room = (() => {
-  let net = null, S = null, code = null, closing = false, offline = true, deadline = 0, joinedAt = 0, lastHi = 0, lastSt = 0, awayAt = 0, want = null, resend = null, calm = 0, botAt = 0, botKey = '';
+  let net = null, S = null, code = null, closing = false, offline = true, deadline = 0, joinedAt = 0, lastHi = 0, lastSt = 0, awayAt = 0, want = null, resend = null, calm = 0, botAt = 0, botKey = '', told = false, ways = {};
   const peers = new Map(), on = {};
   const fire = (k, ...a) => on[k] && on[k](...a);
   const now = () => performance.now();
@@ -1534,6 +1614,7 @@ const room = (() => {
       if (!pl(ME) || !pl(ME).on) hi();
       fire('state', S, { a: m.a, by: m.by, u: m.u, fresh: m.fresh, gone: m.gone, prev });
     } else if (m.k === 'hi') {
+      if (m.v > VERSION && !told) { told = true; fire('old'); }
       if (isHost()) { if (seat(f, m.n, m.q)) push(); else if (!(m.r >= S.rev) && now() - lastSt > 350) send(); }
       else if (S && f === S.host) { if (m.r > S.rev) ask({ op: 'sync' }); else if (m.r === S.rev && m.l) deadline = now() + m.l; }
     } else if (m.k === 'do') { if (isHost()) wish(f, m); }
@@ -1554,7 +1635,7 @@ const room = (() => {
     push({ gone: old && old.n });
   }
   const myCue = () => cleanCue(store.get('cue', 'classic'));
-  function hi() { lastHi = now(); if (net && !closing) net.send({ k: 'hi', n: store.get('name', ''), q: myCue(), r: S ? S.rev : -1, l: isHost() ? left() : 0 }); }
+  function hi() { lastHi = now(); if (net && !closing) net.send({ k: 'hi', v: VERSION, n: store.get('name', ''), q: myCue(), r: S ? S.rev : -1, l: isHost() ? left() : 0 }); }
   function ask(w) { if (!S) return; if (isHost()) wish(ME, w); else if (net) net.send({ k: 'do', ...w }); }
 
   /* the computer's moves, forgotten turns and pauses between rounds; runs even when the tab is hidden */
@@ -1603,7 +1684,7 @@ const room = (() => {
     /* a room that was just left can still be talking for a moment: it may not touch the next game */
     const chg = () => fire('conn', net ? net.up : false), hear = m => { if (code === c) onMsg(m); };
     if (window.claude && window.claude.use) net = await claudeNet(c, hear, () => { if (net && net.up) { fresh(); hi(); } chg(); });
-    else net = brokerNet(c, hear, () => { if (net && net.up) { fresh(); if (!S) joinedAt = now(); hi(); } chg(); });
+    else net = webNet(c, hear, () => { if (net && net.up) { fresh(); if (!S) joinedAt = now(); hi(); } chg(); }, f => S ? S.pl.some(p => p.id === f && p.on) : null);
     if (code !== c) { if (net) net.close(); return false; }
     if (!net) { offline = true; code = null; S = null; return false; }
     if (net.up) hi(); if (isHost()) send(); chg();
@@ -1619,7 +1700,9 @@ const room = (() => {
     release() { const n = net; net = null; S = null; code = null; offline = true; want = null; resend = null; peers.clear(); if (n) n.close(); },
     async resume(m, cfg) { if (!m.code) { if (m.S && m.S.m) this.restore(m.S); return; } S = m.S; want = m.S ? null : cfg; lastHi = 0; const ok = await connect(m.code); if (m.left) deadline = now() + m.left; if (ok && S) fire('state', S, { fresh: 1 }); return ok; },
     get S() { return S; }, get code() { return code; }, get offline() { return offline; }, get up() { return !!net && net.up; }, get deadline() { return deadline; }, get calm() { return calm; },
-    get kind() { return net ? net.kind : null; },
+    get kind() { return net ? net.kind : null; }, way: async id => net && net.way ? net.way(id) : null, get ways() { return ways; },
+    /* how each friend is reached now: milliseconds over a straight line, null through the brokers, and nothing yet while the line is being made */
+    async look() { const o = {}, l = S && net && net.way ? S.pl.filter(p => p.id !== ME && p.on && !p.bot) : []; for (const p of l) { const P = peers.get(p.id), ms = await net.way(p.id); if (P && !P.met) P.met = now(); if (ms !== null || (P && now() - P.met > 15000)) o[p.id] = ms; } ways = o; },
     mine: id => id === ME || !!(offline && pl(id) && pl(id).loc),
     async create(cfg) { const c = rid(5); S = blank(cfg); seat(ME, store.get('name', ''), myCue()); lastHi = 0; const ok = await connect(c); if (ok) fire('state', S, {}); return ok; },
     async join(c, cfg) { S = null; want = cfg; lastHi = 0; return connect(c); },
@@ -2854,6 +2937,8 @@ const pip = (n, off) => { const e = h('i', 'b' + (n > 8 ? ' s' : '') + (off ? ' 
 const TNAME = ['الأحمر', 'الأزرق'];
 const TOUCH = matchMedia('(pointer: coarse)').matches;
 const IN_CLAUDE = !!(window.claude && window.claude.use);
+/* the installed program puts this on its page; see app/Shell.cs */
+const APP = window.BEYN || null;
 const FOUL = { scratch: 'فاول: البيضا وقعت', nohit: 'فاول: البيضا ما لمستش حاجة', wrong: 'فاول: لمس كورة غلط الأول', norail: 'فاول: مفيش كورة لمست الباند', time: 'الوقت خلص' };
 /* the same choices in fewer words, for the lobby's narrow row */
 const LENS2 = { pool: ['9 كور', '15 كورة'], basra: ['دور واحد', 'لحد 101'], last: ['جولة', '3 جولات'], domino: ['جولة', 'لحد 101'] };
@@ -2891,8 +2976,15 @@ const ui = (() => {
   const swatch = k => { const e = h('i', 'sw'); e.style.background = SKINS[k].cloth; e.style.borderColor = SKINS[k].rail; e.style.boxShadow = '0 0 0 2px ' + SKINS[k].metal; return e; };
   const tileArt = k => { const [a, b] = TILE_LOOK[k]; return svg(`<rect x="13" y="4" width="22" height="40" rx="4" fill="${a}" stroke="none"/><g fill="${b}" stroke="none"><rect x="16" y="23.2" width="16" height="1.6"/><circle cx="19" cy="9.5" r="2"/><circle cx="29" cy="9.5" r="2"/><circle cx="19" cy="18.6" r="2"/><circle cx="29" cy="18.6" r="2"/><circle cx="20" cy="30" r="2"/><circle cx="24" cy="34" r="2"/><circle cx="28" cy="38" r="2"/></g>`, '0 0 48 48'); };
   const sect = (k, title, list, cls) => { const g = h('div', 'chips ' + (cls || '')); g.dataset.k = k; g.append(...list); return h('div', '', h('span', 'lab', title), g); };
+  /* whose device keeps the room, and how each friend is reached */
+  const wayOf = (id, full) => { const S = room.S, l = []; if (!S || room.offline) return ''; if (id === S.host) l.push('الهوست'); const w = room.ways[id]; if (w !== undefined) l.push(w === null ? 'عن طريق سيرفر' : full ? `مباشر ${w}ms` : 'مباشر'); return l.join('، '); };
+  const label = p => { const e = h('small', 'way', wayOf(p.id)); e.dataset.way = p.id; return e; };
   const api = {
     vis, segs, onSegs,
+    ways() {
+      document.querySelectorAll('[data-way]').forEach(e => setTxt(e, wayOf(e.dataset.way))); const l = room.S && !room.offline ? room.S.pl.filter(p => p.on && !p.bot) : [];
+      vis($('ways'), l.length > 1); if (l.length > 1) setTxt($('ways').querySelector('p'), l.map(p => [p.n, wayOf(p.id, true)].filter(Boolean).join(': ')).join('\n'));
+    },
     screen(s) { for (const k of ['menu', 'lobby', 'style']) vis($(k), s === k); if (s !== 'game') { api.end(null); api.closeTip(); api.hint(''); vis($('round'), false); $('fx').dataset.k = ''; $('fx').replaceChildren(); } },
     gameKind(k) { vis($('hud'), k === 'pool'); vis($('tb'), k === 'cards'); vis($('common'), !!k); document.body.classList.toggle('cardgame', k === 'cards'); },
     tiles() { document.querySelectorAll('.games').forEach(g => g.replaceChildren(...Object.keys(GNAME).map(k => { const b = h('button', '', svg(GAME_ART[k], '0 0 48 48'), h('span', '', GNAME[k])); b.type = 'button'; b.dataset.v = k; return b; }))); $('cols').replaceChildren(...LCOL.map((c, i) => { const b = h('button', '', LNAME[i]); b.type = 'button'; b.style.background = c; return b; })); },
@@ -2903,18 +2995,18 @@ const ui = (() => {
     lobby(S) {
       const me = room.pl(ME), c = S.cfg, pool = c.game === 'pool'; setTxt($('rc'), room.code || ''); segs($('lobby'), c); lens($('lobby'), c, LENS2); $('lobby').querySelectorAll('.look').forEach(b => setTxt(b, lookName(c))); vis($('teams'), pool); vis($('chairs'), !pool); const seated = S.pl.filter(p => p.t >= 0);
       if (pool) for (const t of [0, 1]) {
-        const box = $('lobby').querySelector('.tm.t' + t), l = teamList(S, t), ul = box.querySelector('ul'); ul.replaceChildren(...l.map(p => h('li', p.id === ME ? 'me' : '', p.n + (p.on ? '' : ' (النت قاطع)')))); if (!l.length) { const e = h('li', '', 'لسه فاضي'); e.style.opacity = 0.55; ul.append(e); }
+        const box = $('lobby').querySelector('.tm.t' + t), l = teamList(S, t), ul = box.querySelector('ul'); ul.replaceChildren(...l.map(p => h('li', p.id === ME ? 'me' : '', h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), label(p)))); if (!l.length) { const e = h('li', '', 'لسه فاضي'); e.style.opacity = 0.55; ul.append(e); }
         const b = box.querySelector('button'), mine = me && me.t === t; b.disabled = mine || l.length >= TEAM_MAX; setTxt(b, mine ? 'انت هنا' : l.length >= TEAM_MAX ? 'الفريق كامل' : 'انزل مع ' + TNAME[t]);
       } else {
         const duo = c.duo && c.game !== 'last' && seated.length === 4 && teamList(S, 0).length === 2, box = $('chairs'), max = SEATS[c.game], act = (t, w, cls) => { const b = h('button', 'chair ' + (cls || 'plus'), t); b.type = 'button'; b.addEventListener('click', () => { sfx.start(); sfx.click(); room.ask(w); }); return b; };
-        box.replaceChildren(...seated.map((p, i) => { const e = h('div', 'chair' + (p.id === ME ? ' me' : ''), h('span', '', p.n + (p.on ? '' : ' (النت قاطع)'))); e.style.setProperty('--sc', SEATCOL[duo ? p.t : i]); if (p.bot) { const x = act('شيله', { op: 'bot', id: p.id }, 'x'); e.append(x); } return e; }), seated.length < max ? act('+ كمبيوتر', { op: 'bot' }) : '', me && me.t < 0 ? (seated.length < max ? act('اقعد العب', { op: 'team', t: teamList(S, 0).length <= teamList(S, 1).length ? 0 : 1 }) : '') : act('اتفرج بس', { op: 'team', t: -1 }));
+        box.replaceChildren(...seated.map((p, i) => { const e = h('div', 'chair' + (p.id === ME ? ' me' : ''), h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), p.bot ? null : label(p)); e.style.setProperty('--sc', SEATCOL[duo ? p.t : i]); if (p.bot) { const x = act('شيله', { op: 'bot', id: p.id }, 'x'); e.append(x); } return e; }), seated.length < max ? act('+ كمبيوتر', { op: 'bot' }) : '', me && me.t < 0 ? (seated.length < max ? act('اقعد العب', { op: 'team', t: teamList(S, 0).length <= teamList(S, 1).length ? 0 : 1 }) : '') : act('اتفرج بس', { op: 'team', t: -1 }));
         if (c.game !== 'last' && seated.length === 4) { box.append(act(c.duo ? 'شركاء: 2 ضد 2' : 'كل واحد لوحده', { op: 'cfg', c: { duo: c.duo ? 0 : 1 } }, 'plus' + (c.duo ? ' yes' : ''))); if (c.duo) box.append(act('لخبط الشركاء', { op: 'mix' })); }
       }
       const sp = S.pl.filter(p => p.t < 0).map(p => p.n); setTxt($('spec'), sp.length ? 'بيتفرجوا: ' + sp.join('، ') : ''); vis($('spec'), sp.length > 0);
       if (pool) { const miss = [0, 1].find(t => !teamList(S, t).some(p => p.on)); $('st').disabled = miss !== undefined; setTxt($('st'), miss === undefined ? 'ابدأ الجيم' : 'مستنيين حد ينزل مع ' + TNAME[miss]); }
       else { const ok = seated.filter(p => p.on).length >= 2; $('st').disabled = !ok; setTxt($('st'), ok ? 'ابدأ الجيم' : 'مستنيين لاعب كمان، أو ضيف كمبيوتر'); }
     },
-    net(up, kind, late) { const e = $('how'); e.classList.toggle('bad', !up); setTxt(e, !up ? (late ? 'السيرفرات المجانية مش بترد من النت ده. بيحاول تاني، ولو طوّلت جرّب نت الموبايل.' : 'بيوصّل بالسيرفر…') : kind === 'claude' ? 'صحابك يفتحوا نفس الصفحة ويكتبوا الكود. لازم تكون عازمهم عليها.' : 'ابعت اللينك في الديسكورد. اللي يفتحه يدخل على طول، ونفس اللينك ينفع كل يوم.'); },
+    net(up, kind, late) { const e = $('how'); e.classList.toggle('bad', !up); setTxt(e, !up ? (late ? 'السيرفرات المجانية مش بترد من النت ده. بيحاول تاني، ولو طوّلت جرّب نت الموبايل.' : 'بيوصّل بالسيرفر…') : kind === 'claude' ? 'صحابك يفتحوا نفس الصفحة ويكتبوا الكود. لازم تكون عازمهم عليها.' : APP ? 'ابعت الكود لصحابك يكتبوه في البرنامج. واللي مش مسطّبه يفتح اللينك ويدخل معاكم.' : 'ابعت اللينك في الديسكورد. اللي يفتحه يدخل على طول، ونفس اللينك ينفع كل يوم.'); },
     /* place, table and cue or card design; the choice shows behind the panel at once */
     style(c, tab) {
       const pool = c.game === 'pool', tabs = [['pc', 'المكان'], ['sh', 'الترابيزة'], ['cue', pool ? 'العصاية' : c.game === 'domino' ? 'الأحجار' : 'ضهر الورق']]; $('tabs').replaceChildren(...tabs.map(([v, n]) => { const b = h('button', '', n); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', String(v === tab)); return b; }));
@@ -2965,7 +3057,7 @@ const ui = (() => {
     reveal(u, name) { const c = h('div', 'card ' + AB[u.id].k, h('small', '', name), svg(u.id), h('span', '', AB[u.id].n)); $('reveal').replaceChildren(c); setTimeout(() => { if (c.isConnected) c.remove(); }, 1750); },
     end(o) { const e = $('end'); vis(e, !!o); if (!o) return; e.style.setProperty('--tc', o.c); setTxt(e.querySelector('h2'), o.title); setTxt(e.querySelector('p'), o.sub); setTxt($('back'), o.back); },
     keys(g) { setTxt($('keysT'), 'إزاي تلعب ' + GNAME[g]); $('keys').replaceChildren(...HOWTO[g].flatMap(([a, b]) => [h('dt', '', a), h('dd', '', b)])); },
-    sheet(v) { vis($('sheet'), v); if (v) { api.keys(room.S ? room.S.cfg.game : 'pool'); api.cueRow(); $('vol').value = sfx.vol; segs($('sheet'), { q: store.get('q', 'auto') }); $('shX').focus(); } },
+    sheet(v) { vis($('sheet'), v); if (v) { api.ways(); api.keys(room.S ? room.S.cfg.game : 'pool'); api.cueRow(); $('vol').value = sfx.vol; segs($('sheet'), { q: store.get('q', 'auto') }); $('shX').focus(); } },
     msg(t, good) { const e = $('menuMsg'); setTxt(e, t || ''); vis(e, !!t); e.classList.toggle('bad', !good); },
     pads(power) {
       const w = innerWidth, hh = innerHeight, short = hh <= 620 && w >= 440; if (short) return [54, TOUCH ? 62 : 16, power ? 92 : 46, 16];
@@ -3712,6 +3804,9 @@ const hall = (() => {
   room.on.aim = m => { loop.wake(); if (active === game) game.aim(m); };
   /* after ten seconds without any server, say so and what to try */
   let lateT = 0; room.on.conn = up => { clearTimeout(lateT); ui.net(up, room.kind); if (!up) lateT = setTimeout(() => { if (room.S && !room.offline && !room.up) ui.net(false, room.kind, true); }, 10000); };
+  room.on.old = () => ui.toast('صاحبك معاه نسخة أحدث من اللعبة', APP ? 'سطّب الملف الجديد عشان اللعب يبقى مظبوط بينكم.' : 'اعمل ريفرش للصفحة عشان اللعب يبقى مظبوط بينكم.', 9000);
+  /* how each friend is reached is only looked up while it can be read */
+  let tick = 0; ticker.add(() => { if (++tick % 4 || room.offline || !room.S || document.hidden || (screen !== 'lobby' && $('sheet').hidden)) return; room.look().then(ui.ways); });
   function set(k, v) { if (room.S && back === 'lobby' && screen !== 'menu') { room.ask({ op: 'cfg', c: { [k]: v } }); return; } cfg = cleanCfg({ [k]: v }, cfg); store.set('cfg', cfg); scenery(); if (screen === 'style') ui.style(cfg, tab); else ui.menu(cfg); }
   function style(open, t) { if (open) { back = screen; tab = t || tab; go('style'); ui.style(room.S ? room.S.cfg : cfg, tab); } else { go(back); if (back === 'menu') ui.menu(cfg); } }
   function setTab(t) { tab = t; scenery(); ui.style(room.S ? room.S.cfg : cfg, tab); }
@@ -3729,7 +3824,9 @@ const hall = (() => {
    11) Start: buttons, link handling, loading the 3D library
    ============================================================ */
 const codeOf = s => String(s || '').toLowerCase().replace(/^.*#/, '').replace(/[^a-z0-9]/g, '').slice(0, 5);
-const linkOf = c => location.origin + location.pathname + location.search + '#' + c;
+/* the program has no address of its own: whoever does not have it opens the same room on the page */
+const SITE = 'https://abohamada15423.github.io/gym-log/games.html';
+const linkOf = c => (APP ? SITE : location.origin + location.pathname + location.search) + '#' + c;
 const setHash = c => { try { history.replaceState(null, '', c ? '#' + c : location.pathname + location.search); } catch (e) { location.hash = c || ''; } };
 
 function nameReady() {
@@ -3762,7 +3859,7 @@ document.querySelectorAll('.look').forEach(b => b.addEventListener('click', () =
    match loads; elsewhere it is an ordinary small window. The game goes there as it is, in the middle of a round if need be,
    and comes back here when that window is closed. */
 let win = null, revive = null;
-if (!TOUCH && self === top && !FLOAT && !IN_CLAUDE) {
+if (!TOUCH && self === top && !FLOAT && !IN_CLAUDE && !APP) {
   const url = () => location.href.split('#')[0];
   const comeBack = () => { if (!win) return; win = null; ui.vis($('away'), false); setTimeout(() => { const m = takeMove(); if (m && (m.code || m.S)) go(m); if (revive) revive(); }, 150); };
   async function open() {
@@ -3773,6 +3870,13 @@ if (!TOUCH && self === top && !FLOAT && !IN_CLAUDE) {
     if (f) { f.src = url() + hash; w.document.body.append(f); f.focus(); } else { w.location.replace(url() + hash); const t = setInterval(() => { if (win !== w) clearInterval(t); else if (w.closed) { clearInterval(t); comeBack(); } }, 700); }
   }
   document.querySelectorAll('.pop').forEach(b => { b.hidden = false; b.addEventListener('click', open); }); $('away').querySelector('button').addEventListener('click', () => { if (win) win.close(); });
+}
+/* the installed program: its own window can stay above every other one, and F11 fills the screen */
+if (APP && window.chrome && chrome.webview) {
+  const say = m => chrome.webview.postMessage(m), pins = document.querySelectorAll('.pin'); let top = false;
+  chrome.webview.addEventListener('message', e => { if (typeof e.data !== 'string' || !e.data.startsWith('top:')) return; top = e.data === 'top:1'; pins.forEach(b => b.setAttribute('aria-pressed', String(top))); });
+  pins.forEach(b => { b.hidden = false; b.addEventListener('click', () => { sfx.start(); sfx.click(); say(top ? 'top:0' : 'top:1'); }); });
+  addEventListener('keydown', e => { if (e.key === 'F11') { e.preventDefault(); say('full'); } }); addEventListener('contextmenu', e => { if (!e.target.closest('input')) e.preventDefault(); }); say('hello');
 }
 /* picks up a game that was going on in the other window */
 async function go(m) { if (m.code) { setHash(m.code); linkView(''); $('rc').textContent = m.code; if (!m.S) hall.go('lobby'); } await room.resume(m, { ...hall.cfg }); }
