@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وبصرة وآخر كارت ودومنة ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202612231948 1 0.170.0">
+<meta name="beyn" content="202612232035 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1225,7 +1225,7 @@ function chessCore() {
   for (let t = 1; t < 7; t++) for (let r = 0; r < 8; r++) for (let f = 0; f < 8; f++) {
     const cf = Math.abs(f - 3.5), cr = Math.abs(r - 3.5), mid = cf < 1; let m = 0, e = 0;
     if (t === 1) { m = [0, 0, 2, 8, 20, 45, 80, 0][r] + (mid ? [0, -16, 8, 26, 24, 14, 0, 0][r] : cf < 2 ? [0, -2, 2, 8, 6, 0, 0, 0][r] : -2 * cf); e = [0, 4, 10, 24, 46, 82, 130, 0][r]; }
-    if (t === 2) { m = 34 - 11 * (cf + cr) + (r > 3 && r < 6 && cf < 3 ? 12 : 0) - (r === 0 ? 8 : 0); e = 20 - 8 * (cf + cr); }
+    if (t === 2) { m = 34 - 11 * (cf + cr) + (r > 3 && r < 6 && cf < 3 ? 12 : 0) - (r === 0 ? 8 : 0) - (cf > 3 ? 14 : 0); e = 20 - 8 * (cf + cr); }
     if (t === 3) { m = 18 - 5 * (cf + cr) + (r === 1 && cf > 2 && cf < 3 ? 8 : 0) - (r === 0 ? 12 : 0); e = 12 - 4 * (cf + cr); }
     if (t === 4) { m = (r === 6 ? 20 : r === 7 ? 8 : 0) + (r === 0 ? 8 - 3 * cf : 0); e = r === 6 ? 16 : 0; }
     if (t === 5) { m = 6 - 2 * (cf + cr) - (r > 1 && r < 5 ? 5 : 0); e = 26 - 7 * (cf + cr); }
@@ -1452,7 +1452,7 @@ const CHESS = {
   },
 };
 ENG.chess = CHESS;
-const chSkill = (m, lv = 2, ms = 0) => { const o = [{ ms: 150, deep: 2, loose: 90, blind: 0.28 }, { ms: 300, deep: 4, loose: 22, blind: 0.03 }, { ms: 600, deep: 40, loose: m.ply < 8 ? 16 : 0, blind: 0 }][lv - 1] || {}; return { ...o, ms: ms ? Math.min(o.ms, ms) : o.ms, seed: (m.seed ^ Math.imul(m.seq + 7, 2654435761)) >>> 0 }; };
+const chSkill = (m, lv = 2, ms = 0) => { const o = [{ ms: 150, deep: 2, loose: 90, blind: 0.28 }, { ms: 300, deep: 4, loose: 15, blind: 0.03 }, { ms: 600, deep: 40, loose: m.ply < 8 ? 16 : 0, blind: 0 }][lv - 1] || {}; return { ...o, ms: ms ? Math.min(o.ms, ms) : o.ms, seed: (m.seed ^ Math.imul(m.seq + 7, 2654435761)) >>> 0 }; };
 
 /* The computer thinks in a worker. Where a page may not have one it thinks right here, in small helpings. */
 const brain = (() => {
