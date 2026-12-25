@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وسلم وثعبان وبوكر وبصرة وآخر كارت ودومنة وفركش ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202612251944 1 0.170.0">
+<meta name="beyn" content="202612252316 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -292,6 +292,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .sheet h2{margin:0;font:400 38px/1.15 Rakkas,serif;text-shadow:2px 2.5px 0 #b3281a}
 .sheet input[type=range]{width:100%;height:32px;accent-color:var(--ivory)}
 #sheet>div{width:min(760px,100%)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px 26px;align-items:start}.two>div{display:grid;gap:14px}
+@media(min-width:861px){#sheet.broad>div{width:min(900px,100%)}#sheet.broad .two{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;font-size:14.5px;line-height:1.45}
 .keys dt{font-weight:800}.keys dd{margin:0;color:var(--dim)}
 /* while the table is being set: in the middle of the place where it will stand */
@@ -396,11 +397,17 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 #fks{position:fixed;inset:0;pointer-events:none}
 #fka{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:9px;align-items:stretch;min-width:150px}
 #fka .act{white-space:nowrap}
-.fkB #fka{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row;justify-content:center;gap:7px;min-width:0}.fkB #fka .act{flex:1 1 0;max-width:230px;min-height:46px;padding:3px 8px 8px;font-size:16px}
-.fkT #fka .act{min-height:56px;font-size:17px}
+.fkB #fka{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));flex-direction:row;justify-content:center;gap:7px;min-width:0}/* the longer a word, the more of the row it gets */.fkB #fka .act{flex:1 1 auto;max-width:230px;min-height:46px;padding:3px 6px 8px;font-size:16px}
+.fkT #fka .act{min-height:56px;font-size:17px}.fkU #fka .act{font-size:15px}
 .fkB.farkgame #tools{bottom:calc(62px + env(safe-area-inset-bottom));left:6px;flex-direction:column;gap:5px}.fkB.farkgame .tool{width:34px;height:34px;border-radius:10px}.fkB.farkgame .tool svg{width:18px;height:18px}.fkT.farkgame #tools{flex-direction:row;bottom:auto;top:calc(8px + env(safe-area-inset-top));left:10px;gap:8px}.fkT.farkgame .tool{width:42px;height:42px}
 #fkn{position:fixed;transform:translateX(-50%);pointer-events:none;text-align:center;padding:5px 16px 7px;border-radius:12px;background:rgba(12,6,4,.88);box-shadow:inset 0 0 0 1px var(--line),inset 0 3px 0 var(--fc,#b3281a);line-height:1.3;white-space:nowrap;animation:say .26s cubic-bezier(.2,1.5,.4,1)}
 #fkn b{display:block;font-weight:800;font-size:16px}#fkn span{display:block;font-size:13.5px;opacity:.86}
+/* it stands right over this player's own row, where the words of advice would be */
+#fkw{position:fixed;left:50%;bottom:var(--fkh,190px);transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);padding:8px 16px 10px;border-radius:20px;background:rgba(14,8,6,.92);box-shadow:inset 0 0 0 1px var(--line),0 18px 50px rgba(0,0,0,.6);--w:clamp(50px,8.4vw,104px)}
+#fkw b{display:block;margin-bottom:7px;text-align:center;font-weight:800;font-size:17px;line-height:1.35}#fkw div{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#fkw button{width:var(--w);display:grid;gap:5px;justify-items:center;font-weight:800;font-size:clamp(11.5px,calc(var(--w)*.165),16px);line-height:1.3;white-space:nowrap;color:var(--ivory);animation:fkpick .34s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*38ms)}@keyframes fkpick{from{opacity:0;transform:translateY(40px) rotate(9deg)}}
+#fkw canvas{display:block;width:100%;height:auto;border-radius:calc(var(--w)*.075);box-shadow:0 4px 12px rgba(0,0,0,.5);transition:transform .16s,box-shadow .16s}#fkw button:not(:disabled):hover canvas,#fkw button:focus-visible canvas{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd76a,0 10px 20px rgba(0,0,0,.5)}#fkw button:disabled{opacity:.28}
+.fkT #fkw{--w:18.4vw;padding:6px 10px 9px}.fkT #fkw div{gap:8px;width:calc(73.6vw + 25px)}.fkB:not(.fkT) #fkw,.fkC:not(.fkT) #fkw{padding:4px 10px 7px}.fkB:not(.fkT) #fkw div,.fkC:not(.fkT) #fkw div{gap:12px}.fkC #fkw b{font-size:15px;margin-bottom:4px}
 #fkp b{position:fixed;translate:-50% -50%;font-size:26px;font-weight:800;direction:ltr;color:#ffe7a8;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 14px rgba(0,0,0,.6);pointer-events:none;opacity:0;animation:pop .85s ease-out}#fkp .bad{color:#ff8468;font-size:34px}#fkp .good{color:#8bf0a8;font-size:32px}
 .fkt{position:fixed;left:0;top:0;min-width:46px;padding:0 13px 3px;border-radius:12px;text-align:center;font:400 30px/1.35 Rakkas,serif;color:var(--ivory);background:rgba(14,8,6,.86);box-shadow:inset 0 0 0 1px var(--line);pointer-events:none;direction:ltr;white-space:nowrap}
 .fkt.set{background:var(--ivory);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.5)}.fkt.low{background:#0f7a45;color:#fff6df;box-shadow:0 0 0 3px #ffd76a,0 6px 20px rgba(0,0,0,.5);font-size:36px}.fkt.bad{background:#b3281a;color:#fff6df;box-shadow:0 0 0 3px #ff9a80,0 6px 20px rgba(0,0,0,.5)}
@@ -414,7 +421,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 /* the last round: the edges of the window glow red; and the view through a camera while this player looks at a card */
 #fk::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(190,24,10,.5) 120%)}.fkend #fk::before{opacity:1}
 #fk::after{content:"";position:fixed;inset:clamp(12px,4vmin,40px);pointer-events:none;opacity:0;transition:opacity .16s;--w:clamp(24px,7vmin,56px);background:linear-gradient(#fff4d8,#fff4d8) 0 0/var(--w) 3px,linear-gradient(#fff4d8,#fff4d8) 0 0/3px var(--w),linear-gradient(#fff4d8,#fff4d8) 100% 0/var(--w) 3px,linear-gradient(#fff4d8,#fff4d8) 100% 0/3px var(--w),linear-gradient(#fff4d8,#fff4d8) 0 100%/var(--w) 3px,linear-gradient(#fff4d8,#fff4d8) 0 100%/3px var(--w),linear-gradient(#fff4d8,#fff4d8) 100% 100%/var(--w) 3px,linear-gradient(#fff4d8,#fff4d8) 100% 100%/3px var(--w);background-repeat:no-repeat}.fkcam #fk::after{opacity:.9}
-.seat.lock{box-shadow:inset -5px 0 0 var(--sc),0 0 0 2px #ff4a30,0 6px 18px rgba(0,0,0,.45)}
+.seat.said:not(.pick){box-shadow:inset -5px 0 0 var(--sc),0 0 0 2px #ff4a30,0 6px 18px rgba(0,0,0,.45)}
 .fkC #fks .seat{padding:3px 13px 4px 10px;border-radius:10px}.fkC #fks .seat b{font-size:14px;line-height:1.2}.fkC #fks .seat span{font-size:11.5px;line-height:1.25}.fkC #fks .say{font-size:14px;padding:2px 11px 3px}.fkU #fks .seat{padding:1px 10px 2px 7px}.fkU #fks .seat b{font-size:12px}.fkU #fks .seat span{display:none}
 .farkgame #hint,.farkgame.power #hint{bottom:var(--fkh,190px);left:12px;right:12px}
 .farkgame #cards{left:18px;transform:none;bottom:calc(84px + env(safe-area-inset-bottom))}.farkgame #cards .card{width:70px;height:94px;font-size:13px;padding:9px 3px 7px;border-radius:10px}.farkgame #cards .card svg{width:32px;height:32px}
@@ -527,6 +534,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <div id="fkp" aria-hidden="true"></div>
   <div id="fkc" aria-hidden="true" hidden></div>
   <div id="fkn" aria-live="polite" hidden></div>
+  <div id="fkw" role="group" aria-label="اختار الحركة" hidden></div>
   <div id="fka"></div>
 </div>
 <div id="common" hidden>
@@ -1238,16 +1246,20 @@ const BASRA = {
   },
 };
 
-/* ---------- Last Card: 108 cards, four colours ---------- */
-const LC = (() => { const l = []; for (let c = 0; c < 4; c++) { l.push([c, 0]); for (let k = 1; k <= 12; k++) l.push([c, k], [c, k]); } for (let i = 0; i < 4; i++) l.push([4, 13]); for (let i = 0; i < 4; i++) l.push([4, 14]); return l; })();
+/* ---------- Last Card: a hundred cards in four colours, four that choose a colour, and eight that add four ---------- */
+const LC = (() => { const l = []; for (let c = 0; c < 4; c++) { l.push([c, 0]); for (let k = 1; k <= 12; k++) l.push([c, k], [c, k]); } for (let i = 0; i < 4; i++) l.push([4, 13]); for (let i = 0; i < 8; i++) l.push([4, 14]); return l; })();
 const SKIP = 10, REV = 11, TWO = 12, WILD = 13, FOUR = 14;
 const lastTop = m => m.ds[m.ds.length - 1];
 function lastOk(m, c) { const [col, k] = LC[c], [, tk] = LC[lastTop(m)]; if (m.pend) return k === FOUR || (k === TWO && tk === TWO); return k >= WILD || col === m.col || (tk < WILD && k === tk); }
 function lastDraw(m, pid, n, rnd) {
   const got = []; for (let i = 0; i < n; i++) { if (!m.dk.length) { if (m.ds.length < 2) break; const top = m.ds.pop(); m.dk = shuffle(m.ds, rnd); m.ds = [top]; } got.push(m.dk.pop()); } m.h[pid].push(...got); if (m.one && m.one.id === pid) m.one = null; return got;
 }
+/* the colour somebody has most of */
+const lastCol = h => { const n = [0, 0, 0, 0]; h.forEach(c => { if (LC[c][0] < 4) n[LC[c][0]]++; }); return n.indexOf(Math.max(...n)); };
+/* how quickly the cards come when somebody draws until he can play, in seconds each: the more of them, the quicker */
+const HUNT = n => Math.min(0.21, 2.4 / n);
 function lastRound(S, m, rnd) {
-  m.dk = shuffle(range(108), rnd); m.dir = 1; m.pend = 0; m.one = null; m.drew = null; m.stop = 0; m.res = null; m.fx = {}; m.act = null; for (const p of m.order) m.h[p] = m.dk.splice(-7);
+  m.dk = shuffle(range(LC.length), rnd); m.dir = 1; m.pend = 0; m.one = null; m.drew = null; m.stop = 0; m.res = null; m.fx = {}; m.act = null; for (const p of m.order) m.h[p] = m.dk.splice(-7);
   let i = m.dk.length - 1; while (LC[m.dk[i]][1] > 9) i--; m.ds = m.dk.splice(i, 1); m.col = LC[m.ds[0]][0]; m.who = m.order[(m.rd - 1) % m.order.length]; return { k: 'deal', first: true };
 }
 const LAST = {
@@ -1259,13 +1271,15 @@ const LAST = {
     if (a.t === 'catch') { if (!m.one || m.one.ok || m.one.id === pid) return null; const v = m.one.id; m.one = null; return [{ k: 'caught', by: pid, of: v, cards: lastDraw(m, v, 2, rnd) }]; }
     if (m.who !== pid) return null; const ev = [];
     const hit = (id, what) => { if (m.sh && m.sh[id]) { m.sh[id] = 0; ev.push({ k: 'shield', of: id }); return false; } return true; };
-    if (a.t === 'draw') {
-      if (m.drew !== null) return null; m.one = null;
-      if (m.pend) { const n = m.pend; m.pend = 0; if (hit(pid)) { ev.push({ k: 'draw', by: pid, cards: lastDraw(m, pid, n, rnd), forced: 1 }); const g = giveAb(S, m, pid, rnd); if (g) ev.push({ k: 'gift', by: pid }); } m.who = nextOf(m, pid); }
-      else { const got = lastDraw(m, pid, 1, rnd); ev.push({ k: 'draw', by: pid, cards: got }); if (got.length && lastOk(m, got[0])) m.drew = got[0]; else m.who = nextOf(m, pid); }
-      m.arm = 0; return ev;
+    if (a.t === 'draw' || a.t === 'idle') {
+      if (m.drew !== null) return null; m.one = null; m.arm = 0;
+      if (m.pend) { const n = m.pend; m.pend = 0; if (hit(pid)) { ev.push({ k: 'draw', by: pid, cards: lastDraw(m, pid, n, rnd), forced: 1 }); const g = giveAb(S, m, pid, rnd); if (g) ev.push({ k: 'gift', by: pid }); } m.who = nextOf(m, pid); return ev; }
+      /* nothing to play: he goes on drawing until something comes that fits, and that one he has to play */
+      const got = []; for (;;) { const [c] = lastDraw(m, pid, 1, rnd); if (c === undefined) break; got.push(c); if (lastOk(m, c)) { m.drew = c; break; } }
+      if (got.length) ev.push({ k: 'draw', by: pid, cards: got, hunt: 1 }); if (m.drew === null) { ev.push({ k: 'pass', by: pid }); m.who = nextOf(m, pid); return ev; }
+      /* his time ran out: it is played for him */
+      if (a.t === 'draw') return ev; a = { t: 'play', c: m.drew, col: lastCol(h) };
     }
-    if (a.t === 'pass') { if (m.drew === null) return null; m.drew = null; m.who = nextOf(m, pid); m.arm = 0; return [{ k: 'pass', by: pid }]; }
     const i = h.indexOf(a.c); if (a.t !== 'play' || i < 0 || !lastOk(m, a.c) || (m.drew !== null && m.drew !== a.c)) return null;
     const [col, k] = LC[a.c]; if (k >= WILD && !(a.col >= 0 && a.col < 4)) return null;
     h.splice(i, 1); m.ds.push(a.c); if (m.ds.length > 14) m.dk.unshift(...shuffle(m.ds.splice(0, 6), rnd)); m.col = k >= WILD ? a.col : col; m.drew = null; m.one = null; ev.push({ k: 'play', by: pid, c: a.c, col: m.col });
@@ -1276,12 +1290,12 @@ const LAST = {
     let n = nextOf(m, pid); if (k === SKIP || (k === REV && m.order.length === 2)) { if (hit(n)) { ev.push({ k: 'skip', of: n }); n = nextOf(m, n); } }
     if (k === TWO) m.pend += 2; if (k === FOUR) m.pend += 4; m.who = n; return ev;
   },
-  auto(S, m, pid) { return m.drew !== null ? { t: 'pass' } : { t: 'draw' }; },
+  auto(S, m, pid) { return m.drew !== null ? { t: 'play', c: m.drew, col: lastCol(m.h[pid]) } : { t: 'idle' }; },
   bot(S, m, pid) {
-    const h = m.h[pid], ok = h.filter(c => lastOk(m, c) && (m.drew === null || m.drew === c)); if (!ok.length) return m.drew !== null ? { t: 'pass' } : { t: 'draw' };
+    const h = m.h[pid], ok = h.filter(c => lastOk(m, c) && (m.drew === null || m.drew === c)); if (!ok.length) return { t: 'draw' };
     const cnt = [0, 0, 0, 0]; h.forEach(c => { if (LC[c][0] < 4) cnt[LC[c][0]]++; }); const foe = m.h[nextOf(m, pid)].length;
     const s = c => { const [col, k] = LC[c]; return (k === FOUR ? (foe < 4 ? 9 : -4) : k === WILD ? -2 : k >= 10 ? (foe < 4 ? 8 : 3) : 4) + (col < 4 ? cnt[col] * 0.6 : 0) + Math.random(); };
-    const c = ok.sort((a, b) => s(b) - s(a))[0]; return { t: 'play', c, col: LC[c][1] >= WILD ? cnt.indexOf(Math.max(...cnt)) : undefined, call: h.length === 2 };
+    const c = ok.sort((a, b) => s(b) - s(a))[0]; return { t: 'play', c, col: LC[c][1] >= WILD ? lastCol(h) : undefined, call: h.length === 2 };
   },
   power(S, m, pid, id, p, rnd, ev) {
     const foes = m.order.filter(q => q !== pid && m.h[q].length);
@@ -1423,6 +1437,7 @@ function autoPower(S, pid) {
 /* how long each thing takes on the table, in milliseconds: the players' pictures and the keeper's clock share it */
 const SNK_HOP = 160, SNK_DIE = 860;      // one square; from the hand until the die lies still
 const EVT = {
+  last: { draw: e => { const n = e.cards.length; return e.hunt ? Math.round(1000 * (0.34 + HUNT(n) * n)) + (n > 1 ? 260 : 0) : 260 + 130 * n; } },
   domino: { round: (e, m) => { const c = domCountMs(m); return c ? (e.shut ? CNT.shut : CNT.out) + c : 2300; } },
   chess: { mv: e => 380 + (e.boom ? 650 : 0), sw: 700, back: 600, crown: 600, betray: 700, over: 700, offer: 0, no: 0 },
   poker: { deal: 1300, bet: e => e.v ? 620 : 460, fold: 480, pot: 480, open: 1000, board: e => 420 + 230 * e.c.length + (e.slow ? 1100 : 250), show: 1300, win: 1700, out: 900, redraw: 900, redo: 1100, tax: 850, round: e => e.win >= 0 ? 1300 : 500 },
@@ -1957,7 +1972,7 @@ const SNAKES = {
 ENG.snakes = SNAKES;
 
 /* ============================================================
-   3g) Farkash: sixty cards, four face down in front of everybody, and the lowest hand wins
+   3g) Farkash: seventy cards, four face down in front of everybody, and the lowest hand wins
    Nobody sees his own cards, except two of them at the start and whatever he looks at later. The shared state holds every face;
    kn says which faces a player has seen, so that the computer plays only with what it could really know.
    m.h[p] are places in a row: a place stays where it is when its card is gone (null), because the game is about remembering.
@@ -1971,21 +1986,28 @@ Object.assign(AB, {
   retake: { n: 'نعيد المشهد',  k: 'now', d: 'مش عاجباك الورقة اللي سحبتها؟ ترجع مكانها وتسحب غيرها.' },
 });
 ABG.fark = ['zoom', 'cam', 'mix', 'guest', 'guard', 'retake'];
-/* what each of the sixty cards is. Numbers stand for themselves; 11 goes round the table, 12 gives and takes, 13 throws one away */
-const FKC = [[-1, 2], [0, 2], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4], [10, 4], [11, 2], [12, 4], [13, 4], [20, 4], [25, 2]].flatMap(([k, n]) => range(n).map(() => k));
+/* what each of the cards is. Numbers stand for themselves; 11 goes round the table, 12 gives and takes, 13 throws one away, 14 only
+   gives, 15 looks at a card and may change it, 16 is whichever of these its owner likes */
+const FKC = [[-1, 2], [0, 2], [1, 4], [2, 4], [3, 4], [4, 4], [5, 4], [6, 4], [7, 4], [8, 4], [9, 4], [10, 4], [11, 2], [12, 4], [13, 4], [14, 4], [15, 4], [16, 2], [20, 4], [25, 2]].flatMap(([k, n]) => range(n).map(() => k));
 const FK_ALL = FKC.length, FK_FROM = 3, FK_MAX = 8, FK_SCENES = 5;       // turns before anybody may call, cards one can hold, scenes in a long match
-const fkVal = c => { const k = FKC[c]; return k > 10 && k < 14 ? 10 : k; }, fkPow = c => ({ 7: 'mine', 8: 'mine', 9: 'foe', 10: 'foe', 11: 'round', 12: 'cross', 13: 'drop' })[FKC[c]] || null;
+const fkVal = c => { const k = FKC[c]; return k > 10 && k < 17 ? 10 : k; }, fkPow = c => ({ 7: 'mine', 8: 'mine', 9: 'foe', 10: 'foe', 11: 'round', 12: 'cross', 13: 'drop', 14: 'give', 15: 'peep', 16: 'any' })[FKC[c]] || null;
+const FK_ANY = ['mine', 'foe', 'round', 'cross', 'peep', 'give', 'drop'];
 const fkLeft = h => h.reduce((n, c) => n + (c === null ? 0 : 1), 0), fkSum = h => h.reduce((t, c) => t + (c === null ? 0 : fkVal(c)), 0), fkTop = m => m.gd[m.gd.length - 1];
-/* whose cards may be touched: not the one who has called, not one who is guarded */
-const fkOpen = (m, by) => m.order.filter(p => p !== by && p !== m.call && !m.gu[p] && fkLeft(m.h[p]) > 0);
+/* whose cards may be touched: everybody's, also of the one who has called, but not of one who is guarded. And who can be given one more */
+const fkOpen = (m, by) => m.order.filter(p => p !== by && !m.gu[p] && fkLeft(m.h[p]) > 0), fkRoom = (m, by) => m.order.filter(p => p !== by && !m.gu[p] && fkLeft(m.h[p]) < FK_MAX);
 const fkRow = (m, p) => m.h[p].map((c, i) => c === null ? null : [p, i]).filter(Boolean);
 /* the cards a power may be pointed at now, as [player, place]; giving and taking needs one of each kind */
 function fkAim(m, pid, w = m.pw) {
-  if (!w) return []; const own = () => fkRow(m, pid), all = l => l.flatMap(p => fkRow(m, p)); if (w.k === 'mine' || w.k === 'drop') return own(); if (w.k === 'foe') return all(fkOpen(m, pid));
-  if (w.k === 'cross') { const f = all(fkOpen(m, pid)), o = own(); return f.length && o.length ? [...o, ...f] : []; }
-  /* round the table: one card of everybody else, or two of one's own */
-  const d = w.did || []; if (!d.length) return [...own(), ...all(fkOpen(m, pid))]; if (d[0][0] === pid) return d.length < 2 ? own().filter(q => q[1] !== d[0][1]) : []; return all(fkOpen(m, pid).filter(p => !d.some(q => q[0] === p)));
+  if (!w) return []; const own = () => fkRow(m, pid), all = l => l.flatMap(p => fkRow(m, p)), both = f => { const o = own(); return f.length && o.length ? [...o, ...f] : []; }, d = w.did || [];
+  if (w.k === 'mine' || w.k === 'drop') return own(); if (w.k === 'foe') return all(fkOpen(m, pid)); if (w.k === 'cross') return both(all(fkOpen(m, pid)));
+  /* somebody without cards can be given one too: his first place stands for him */
+  if (w.k === 'give') return both(fkRoom(m, pid).flatMap(p => fkLeft(m.h[p]) ? fkRow(m, p) : [[p, 0]]));
+  /* first one of theirs is looked at; then it may change places with one of mine, or with one of a third player */
+  if (w.k === 'peep') return d.length ? [...own(), ...all(fkOpen(m, pid).filter(p => p !== d[0][0]))] : all(fkOpen(m, pid));
+  /* round the table: one card of everybody, mine included */
+  if (w.k === 'round') return [...(d.some(q => q[0] === pid) ? [] : own()), ...all(fkOpen(m, pid).filter(p => !d.some(q => q[0] === p)))]; return [];
 }
+const fkCan = (m, pid, k) => k === 'any' ? FK_ANY.some(x => fkCan(m, pid, x)) : fkAim(m, pid, { k, did: [] }).length > 0;
 function fkRound(S, m, rnd) {
   m.dk = shuffle(range(FK_ALL), rnd); m.dr = null; m.pw = null; m.call = null; m.n = {}; m.kn = {}; m.gu = {}; m.stop = 0; m.res = null; m.fx = {}; m.act = null;
   /* the two on the right are shown to whoever they belong to */
@@ -2016,12 +2038,19 @@ const FARK = {
       if (!fkLeft(h) && !m.call) { m.call = pid; ev.push({ k: 'call', by: pid, out: 1 }); } const n = nextOf(m, pid); if (n === m.call) { fkEnd(S, m, ev); return ev; } m.who = n; delete m.gu[n]; return ev;
     };
     /* a power works when its card is thrown straight from the pile, and only if there is somebody to use it on */
-    const toss = plain => { const c = m.dr, k = plain ? null : fkPow(c); m.dr = null; m.gd.push(c); const w = k ? { k, did: [] } : null; if (w && fkAim(m, pid, w).length) { m.pw = w; ev.push({ k: 'toss', by: pid, c, w: k }); return ev; } ev.push({ k: 'toss', by: pid, c }); return pass(); };
+    const toss = plain => { const c = m.dr, k = plain ? null : fkPow(c); m.dr = null; m.gd.push(c); if (k && fkCan(m, pid, k)) { m.pw = { k, did: [] }; ev.push({ k: 'toss', by: pid, c, w: k }); return ev; } ev.push({ k: 'toss', by: pid, c }); return pass(); };
     if (m.pw) {
-      const w = m.pw; if (a.t === 'skip') { ev.push({ k: 'skip', by: pid }); return pass(); } const ok = (p, i) => fkAim(m, pid).some(q => q[0] === p && q[1] === i);
-      if (a.t === 'look' && ['mine', 'foe', 'round'].includes(w.k) && ok(a.p, a.i)) { const c = at(a.p, a.i); fkKnow(m, pid, c); w.did.push([a.p, a.i]); ev.push({ k: 'look', by: pid, of: a.p, i: a.i, c, q: quick }); return w.k === 'round' && fkAim(m, pid).length ? ev : pass(); }
+      const w = m.pw, ok = (p, i) => fkAim(m, pid).some(q => q[0] === p && q[1] === i), gift = p => { if (p !== pid && giveAb(S, m, p, rnd)) ev.push({ k: 'gift', by: p }); };
+      if (a.t === 'skip') { ev.push({ k: 'skip', by: pid, w: w.k, did: w.did.length }); return pass(); }
+      if (a.t === 'pick' && w.k === 'any') { if (!FK_ANY.includes(a.w) || !fkCan(m, pid, a.w)) return null; m.pw = { k: a.w, did: [] }; ev.push({ k: 'pick', by: pid, w: a.w }); return ev; }
+      if (a.t === 'look' && ['mine', 'foe', 'round', 'peep'].includes(w.k) && ok(a.p, a.i) && !(w.k === 'peep' && w.did.length)) {
+        const c = at(a.p, a.i), e = { k: 'look', by: pid, of: a.p, i: a.i, c, q: quick }; fkKnow(m, pid, c); w.did.push([a.p, a.i]); if (w.k === 'peep') e.keep = 1; if (w.k === 'round') e.r = 1; ev.push(e); return (w.k === 'round' || w.k === 'peep') && fkAim(m, pid).length ? ev : pass();
+      }
+      /* the card that was seen goes to that place, and the one from there takes its own */
+      if (a.t === 'swap' && w.k === 'peep' && w.did.length && ok(a.p, a.i)) { const [of, j] = w.did[0], c = m.h[of][j], o = m.h[a.p][a.i]; m.h[of][j] = o; m.h[a.p][a.i] = c; ev.push({ k: 'swap', by: pid, of, j, c, p: a.p, i: a.i, o }); gift(of); gift(a.p); return pass(); }
       if (a.t === 'drop' && w.k === 'drop' && ok(pid, a.i)) { const c = h[a.i]; h[a.i] = null; m.gd.push(c); ev.push({ k: 'drop', by: pid, i: a.i, c }); return pass(); }
-      if (a.t === 'cross' && w.k === 'cross' && a.p !== pid && ok(pid, a.i) && ok(a.p, a.j)) { const x = h[a.i], y = m.h[a.p][a.j]; h[a.i] = y; m.h[a.p][a.j] = x; ev.push({ k: 'cross', by: pid, i: a.i, of: a.p, j: a.j, a: x, b: y }); if (giveAb(S, m, a.p, rnd)) ev.push({ k: 'gift', by: a.p }); return pass(); }
+      if (a.t === 'cross' && w.k === 'cross' && a.p !== pid && ok(pid, a.i) && ok(a.p, a.j)) { const x = h[a.i], y = m.h[a.p][a.j]; h[a.i] = y; m.h[a.p][a.j] = x; ev.push({ k: 'cross', by: pid, i: a.i, of: a.p, j: a.j, a: x, b: y }); gift(a.p); return pass(); }
+      if (a.t === 'give' && w.k === 'give' && ok(pid, a.i) && fkRoom(m, pid).includes(a.p)) { const c = h[a.i]; h[a.i] = null; ev.push({ k: 'give', by: pid, i: a.i, of: a.p, j: fkPut(m.h[a.p], c), c }); gift(a.p); return pass(); }
       return null;
     }
     if (m.dr !== null) {
@@ -2044,15 +2073,26 @@ const FARK = {
   bot(S, m, pid) {
     const K = fkMind(m, pid), own = K.own, worst = own.slice().sort((a, b) => K.est(b) - K.est(a) || (a.v === null ? -1 : 1))[0], blind = own.filter(q => q.v === null), any = l => l[Math.floor(Math.random() * l.length)], top = fkTop(m);
     if (m.pw) {
-      const k = m.pw.k, l = fkAim(m, pid), can = (p, i) => l.some(q => q[0] === p && q[1] === i), look = q => ({ t: 'look', p: q[0], i: q[1] }), far = l.filter(q => q[0] !== pid), news = far.filter(([p, i]) => !K.known.has(m.h[p][i]));
+      const k = m.pw.k, l = fkAim(m, pid), can = (p, i) => l.some(q => q[0] === p && q[1] === i), look = q => ({ t: 'look', p: q[0], i: q[1] }), far = l.filter(q => q[0] !== pid), his = far.filter(q => q[0] === m.call), fresh = q => q.filter(([p, i]) => !K.known.has(m.h[p][i])), bad = worst ? K.est(worst) : 0;
+      if (k === 'any') {
+        /* the best of them for the hand it has: a bad card is best given to somebody, two unknown ones are worth a look */
+        const w = [bad > 5 && fkCan(m, pid, 'give') && Math.random() < 0.6 && 'give', bad > 6 && Math.random() < 0.6 && 'drop', blind.length > 1 && !m.call && Math.random() < 0.5 && 'round', 'peep', 'drop', 'mine'].find(x => x && fkCan(m, pid, x)); return w ? { t: 'pick', w } : { t: 'skip' };
+      }
       if (k === 'mine' || k === 'round') { const b = blind.filter(q => can(pid, q.i)); if (b.length) return look([pid, any(b).i]); if (k === 'mine') return own.length ? look([pid, any(own).i]) : { t: 'skip' }; }
-      if (k === 'foe' || k === 'round') return news.length ? look(any(news)) : l.length ? look(any(l)) : { t: 'skip' }; if (k === 'drop') return { t: 'drop', i: worst.i };
+      if (k === 'foe' || k === 'round') { const n = fresh(far); return n.length ? look(any(n)) : k === 'foe' && l.length ? look(any(l)) : { t: 'skip' }; } if (k === 'drop') return { t: 'drop', i: worst.i };
+      if (k === 'peep') {
+        /* whoever has called has low cards: there it looks first. Then it keeps what is better than its own worst */
+        if (!m.pw.did.length) { const n = fresh(his).length ? fresh(his) : fresh(far); return look(any(n.length ? n : far)); } const [p, i] = m.pw.did[0]; return worst && bad - fkVal(m.h[p][i]) > 0.5 ? { t: 'swap', p: pid, i: worst.i } : { t: 'skip' };
+      }
+      if (!worst) return { t: 'skip' };
+      /* its worst card goes to the one who has called, or to whoever seems to have the least */
+      if (k === 'give') { const r = fkRoom(m, pid), t = r.includes(m.call) ? m.call : r.sort((a, b) => K.hand(a) - K.hand(b))[0]; return bad > 0.5 && t ? { t: 'give', i: worst.i, p: t } : { t: 'skip' }; }
       /* give and take: a card it knows to be low, or a leap in the dark when its own is bad enough */
-      const best = far.map(([p, i]) => ({ p, i, v: K.known.has(m.h[p][i]) ? fkVal(m.h[p][i]) : null })).sort((a, b) => K.est(a) - K.est(b))[0]; if (!worst || !best || K.est(best) > K.est(worst) - 1.5) return { t: 'skip' }; return { t: 'cross', i: worst.i, p: best.p, j: best.i };
+      const best = far.map(([p, i]) => ({ p, i, e: K.of(p, m.h[p][i]) })).sort((a, b) => a.e - b.e)[0]; return best && best.e < bad - 1.5 ? { t: 'cross', i: worst.i, p: best.p, j: best.i } : { t: 'skip' };
     }
     if (m.dr !== null) { const v = fkVal(m.dr), gain = worst ? K.est(worst) - v : -9; if (worst && ((v < 7 && gain > (worst.v === null ? 1.5 : 0)) || (gain >= 10 && (!fkPow(m.dr) || FKC[m.dr] < 11)))) return { t: 'put', i: worst.i }; return { t: 'toss' }; }
     /* the longer a scene goes on, the sooner somebody dares to end it */
-    if (!m.call && m.n[pid] >= FK_FROM && fkChance(m, pid, K) > 0.68 - 0.02 * Math.max(0, m.n[pid] - 5)) return { t: 'fin' };
+    if (!m.call && m.n[pid] >= FK_FROM && fkChance(m, pid, K) > 0.6 - 0.03 * Math.max(0, m.n[pid] - 4)) return { t: 'fin' };
     /* it does not always notice a card like the one on the ground, and once in a while it is sure of one it has never seen */
     if (top !== undefined) { const twin = own.filter(q => q.v !== null && q.v > 0 && FKC[q.c] === FKC[top])[0]; if (twin && Math.random() < 0.75) return { t: 'match', i: twin.i }; if (blind.length && m.n[pid] > 1 && Math.random() < 0.02) return { t: 'match', i: any(blind).i }; const v = fkVal(top); if (worst && v < 5 && K.est(worst) - v > (m.call ? 1 : 2.5)) return { t: 'take', i: worst.i }; } return { t: 'draw' };
   },
@@ -2060,7 +2100,7 @@ const FARK = {
   wise(S, pid) {
     const m = S.m, l = m.cards[pid] || []; if (!l.length || m.act || m.pw) return null; const has = x => l.includes(x), K = fkMind(m, pid); if (m.dr !== null) return has('retake') && fkVal(m.dr) > 9 && !fkPow(m.dr) ? { id: 'retake' } : null; if (Math.random() < 0.5) return null;
     const open = fkOpen(m, pid), blind = K.own.filter(q => q.v === null), any = q => q[Math.floor(Math.random() * q.length)]; if (has('zoom') && blind.length) return { id: 'zoom', p: any(blind).i }; if (m.n[pid] < 2 || !open.length) return null;
-    if (has('guard') && !blind.length && K.own.reduce((t, q) => t + q.v, 0) < 10) return { id: 'guard' }; const f = any(open); if (has('guest') && fkLeft(m.h[f]) < FK_MAX) return { id: 'guest', p: f }; if (has('mix') && fkLeft(m.h[f]) > 2) return { id: 'mix', p: f };
+    if (has('guard') && !blind.length && K.own.reduce((t, q) => t + q.v, 0) < 10) return { id: 'guard' }; const f = open.includes(m.call) ? m.call : any(open); if (has('guest') && fkLeft(m.h[f]) < FK_MAX) return { id: 'guest', p: f }; if (has('mix') && fkLeft(m.h[f]) > 2) return { id: 'mix', p: f };
     if (has('cam')) { const q = open.flatMap(p => fkRow(m, p)).filter(([p, i]) => !K.known.has(m.h[p][i])); if (q.length) return { id: 'cam', p: any(q) }; } return null;
   },
   power(S, m, pid, id, p, rnd, ev) {
@@ -2084,14 +2124,19 @@ ENG.fark = FARK;
 const fkSlip = (m, pid, c) => rng((m.seed ^ Math.imul(c + 11, 2654435761) ^ Math.imul(m.rd * 7 + m.order.indexOf(pid) + 1, 40503)) >>> 0)() < 0.1;
 function fkMind(m, pid) {
   const known = new Set((m.kn[pid] || []).filter(c => !fkSlip(m, pid, c))), out = new Set([...known, ...m.gd]); if (m.dr !== null) out.add(m.dr); const hid = range(FK_ALL).filter(c => !out.has(c)), avg = hid.length ? hid.reduce((t, c) => t + fkVal(c), 0) / hid.length : 7;
-  return { known, hid, avg, est: q => q.v ?? avg, own: fkRow(m, pid).map(([, i]) => ({ i, c: m.h[pid][i], v: known.has(m.h[pid][i]) ? fkVal(m.h[pid][i]) : null })) };
+  /* what a card is worth to its eyes; the hidden ones of somebody who has called are low, or he would not have */
+  const of = (p, c) => known.has(c) ? fkVal(c) : p === m.call ? Math.min(3, avg) : avg; return { known, hid, avg, of, hand: p => m.h[p].reduce((t, c) => c === null ? t : t + of(p, c), 0), est: q => q.v ?? avg, own: fkRow(m, pid).map(([, i]) => ({ i, c: m.h[pid][i], v: known.has(m.h[pid][i]) ? fkVal(m.h[pid][i]) : null })) };
 }
 /* how likely its hand is to be the lowest after everybody's last turn: the hidden cards are dealt a hundred times over. The others have
-   been getting rid of their bad ones, and each will better his worst card once more */
+   been getting rid of their bad ones, each will better his worst card once more, and whoever draws the right card turns it against
+   the one who has called */
 function fkChance(m, pid, K) {
-  let w = 0; const N = 100; for (let t = 0; t < N; t++) {
-    const r = shuffle(K.hid, Math.random); let k = 0; const next = () => fkVal(r[k++ % r.length]), val = (p, c) => K.known.has(c) ? fkVal(c) : p !== pid && m.n[p] > 1 ? Math.min(next(), next()) : next(), hand = p => m.h[p].filter(c => c !== null).map(c => val(p, c)), me = hand(pid).reduce((a, b) => a + b, 0);
-    if (m.order.every(p => { if (p === pid) return true; const l = hand(p).sort((a, b) => b - a), s = l.reduce((a, b) => a + b, 0), d = next(); return me <= (l.length && d < l[0] ? s - l[0] + d : s); })) w++;
+  let w = 0; const N = 100, foes = m.order.filter(p => p !== pid), low = l => l.sort((a, b) => b - a), sum = l => l.reduce((a, b) => a + b, 0); for (let t = 0; t < N; t++) {
+    const r = shuffle(K.hid, Math.random); let n = 0; const next = () => r[n++ % r.length], val = (p, c) => K.known.has(c) ? fkVal(c) : p !== pid && m.n[p] > 1 ? Math.min(fkVal(next()), fkVal(next())) : fkVal(next()), hand = p => m.h[p].filter(c => c !== null).map(c => val(p, c)), me = hand(pid), all = foes.map(p => low(hand(p)));
+    for (const l of all) {
+      const c = next(), d = fkVal(c), k = m.gu[pid] ? null : fkPow(c), j = Math.floor(Math.random() * me.length); if (!l.length) continue;
+      if (k === 'give' || k === 'any') { me.push(l.shift()); } else if (me.length && (k === 'cross' ? l[0] > 4 : k === 'peep' && me[j] < l[0])) { const x = me[j]; me[j] = l[0]; l[0] = x; low(l); } else if (fkPow(c) === 'drop') l.shift(); else if (d < l[0]) { l[0] = d; low(l); }
+    } const s = sum(me); if (all.every(l => s <= sum(l))) w++;
   } return w / N;
 }
 
@@ -2107,7 +2152,7 @@ function fkPlan(m) {
   l.forEach(p => hand(p, beat)); t += 0.5; out.push({ k: 'hush', p: m.call, t: t - 0.45 }); hand(m.call, 0.42); t += 0.22; out.push({ k: 'end', t }); t += m.res.ok ? 2 : 3; return { l: out, ms: Math.round(t * 1000) };
 }
 EVT.fark = {
-  deal: (e, m) => Math.round((fkDealt(m) + FKT.see) * 1000), stack: 700, draw: 620, retake: 950, put: 880, take: 920, toss: e => e.w ? 1150 : 680, match: e => e.ok ? 2000 : 2700, look: e => e.q ? 1350 : 2500, cross: 1400, drop: 980, skip: 320,
+  deal: (e, m) => Math.round((fkDealt(m) + FKT.see) * 1000), stack: 700, draw: 620, retake: 950, put: 880, take: 920, toss: e => e.w === 'any' ? 1420 : e.w ? 1150 : 680, match: e => e.ok ? 2000 : 2700, look: e => e.keep ? (e.q ? 1050 : 620) : e.q ? (e.r ? 850 : 1350) : 2500, cross: 1400, drop: 980, skip: e => e.did ? 620 : 320, give: 1250, swap: 1400, pick: 900,
   call: e => e.out ? 2300 : 2550, mix: e => 450 + 340 * e.sw.length, guest: 950, guard: 850, gift: 480, round: (e, m) => fkPlan(m).ms,
 };
 
@@ -2433,7 +2478,7 @@ const FLOAT = window.name === 'beyn', takeMove = () => { const m = store.get('mo
 const ME = (() => { try { if (MOVED && MOVED.id) sessionStorage.setItem('bg.id', MOVED.id); let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 14);
 /* goes up when the rules or the messages change. A page is always the newest one, an installed program may not be */
-const VERSION = 8;
+const VERSION = 9;
 const TEAM_MAX = 4;
 const BOTS = ['عم سيد', 'أم حسن', 'حمادة', 'الكابتن', 'زيزو', 'نانا'];
 
@@ -3877,7 +3922,7 @@ function buildPieces(THREE, tex, sharp) {
   }
   /* one kind of piece: its shape, the big picture, and what every copy needs to know */
   function kit(kind) {
-    const dom = kind === 'domino', few = kind === 'fark', cols = 10, cw = dom ? 144 : sharp ? (few ? 320 : 256) : 204, ch = dom ? 288 : Math.round(cw * PH / PW), cell = new Map(), list = [], key = id => dom ? id : kind === 'last' ? LC[id].join() : few ? FKC[id] : id;
+    const dom = kind === 'domino', few = kind === 'fark', cols = few ? 11 : 10, cw = dom ? 144 : sharp ? (few ? 320 : 256) : 204, ch = dom ? 288 : Math.round(cw * PH / PW), cell = new Map(), list = [], key = id => dom ? id : kind === 'last' ? LC[id].join() : few ? FKC[id] : id;
     for (const id of range(dom ? 28 : kind === 'last' ? LC.length : few ? FK_ALL : 52)) if (!cell.has(key(id))) { cell.set(key(id), list.length); list.push(id); } const n = list.length + 2, rows = Math.ceil(n / cols), W = cols * cw, H = rows * ch, [cv, g] = makeCanvas(W, H), [one, og] = makeCanvas(PW, PH); g.imageSmoothingQuality = 'high'; const map = tex(cv); map.anisotropy = Math.min(4, map.anisotropy);
     const at = i => [(i % cols) / cols, 1 - (Math.floor(i / cols) + 1) / rows], put = (i, c) => { const x = (i % cols) * cw, y = Math.floor(i / cols) * ch; g.save(); g.beginPath(); g.rect(x, y, cw, ch); g.clip(); if (dom) { g.translate(x, y); g.scale(cw / 152, ch / 304); drawTile(g, c, k.look); } else g.drawImage(c, x, y, cw, ch); g.restore(); }, plain = q => { const i = n - 1, x = (i % cols) * cw, y = Math.floor(i / cols) * ch; g.fillStyle = q; g.fillRect(x, y, cw, ch); };
     const geo = dom ? tileShape() : cardShape(), mats = new Float32Array(MAX * 16), cells = new Float32Array(MAX * 4), glow = new Float32Array(MAX), inst = (nm, a, s) => { const b = new THREE.InstancedBufferAttribute(a, s); b.setUsage(THREE.DynamicDrawUsage); geo.setAttribute(nm, b); }; inst('mx', mats, 16); inst('cell', cells, 4); inst('glow', glow, 1);
@@ -4336,10 +4381,12 @@ const dieArt = v => svg(`<rect x="3" y="3" width="18" height="18" rx="4" fill="#
    Everything is drawn here. The colder the colour of a number, the better the card.
    ============================================================ */
 const FBACKS = { clap: 'كلاكيت', reel: 'بوبينة', curtain: 'ستارة', ticket: 'تذكرة' };
-const FKTONE = { '-1': '#dc9a16', 0: '#159455', 1: '#0f8f9c', 2: '#1a7dbd', 3: '#2f62c6', 4: '#4c4cc4', 5: '#6a3fbf', 6: '#8a35b0', 7: '#ad2f92', 8: '#c42f6c', 9: '#d43a43', 10: '#d9541f', 11: '#0b7f78', 12: '#6b2fb4', 13: '#d07d08', 20: '#7d2114', 25: '#df1f14' };
-const FKNAME = { 0: 'أكشن', 11: 'كعب داير', 12: 'خد وهات', 13: 'بصرة', 25: 'ستوب' };
+const FKTONE = { '-1': '#dc9a16', 0: '#159455', 1: '#0f8f9c', 2: '#1a7dbd', 3: '#2f62c6', 4: '#4c4cc4', 5: '#6a3fbf', 6: '#8a35b0', 7: '#ad2f92', 8: '#c42f6c', 9: '#d43a43', 10: '#d9541f', 11: '#0b7f78', 12: '#6b2fb4', 13: '#d07d08', 14: '#4d6680', 15: '#3d6fd6', 16: '#e8b02a', 20: '#7d2114', 25: '#df1f14' };
+const FKNAME = { 0: 'أكشن', 11: 'كعب داير', 12: 'خد وهات', 13: 'بصرة', 14: 'خد بس', 15: 'شوف وبدل', 16: 'على كيفك', 25: 'ستوب' };
 /* what a card does when it is thrown straight from the pile, in a few words */
-const FKWHAT = { mine: 'بص على ورقة من عندك', foe: 'بص على ورقة من عند حد تاني', round: 'واحدة من كل لاعب، أو اتنين من عندك', cross: 'بدّل ورقة من عندك بورقة حد', drop: 'ارمي أي ورقة من عندك' };
+const FKWHAT = { mine: 'بص على ورقة من عندك', foe: 'بص على ورقة من عند حد تاني', round: 'بص على ورقة من كل لاعب، وانت معاهم', cross: 'بدّل ورقة من عندك بورقة حد', drop: 'ارمي أي ورقة من عندك', give: 'ادّي ورقة من عندك لأي حد', peep: 'بص على ورقة حد، ولو عجبتك بدّلها', any: 'اختار أي حركة تعجبك' };
+/* the same by their names, when one of them is chosen for «على كيفك», and the card that shows each */
+const FKPICK = { mine: ['ورقك', 8], foe: ['ورق غيرك', 10], round: ['كعب داير', 11], cross: ['خد وهات', 12], peep: ['شوف وبدل', 15], give: ['خد بس', 14], drop: ['بصرة', 13] };
 const FILM = '#17100d', CELL = '#f7ecd2';
 /* a strip of film: dark, with the holes down both sides */
 function filmStrip(g, tone) {
@@ -4352,7 +4399,7 @@ function poster(g, t, x, y, px, back, face = '#fff7e2', font = 'Rakkas, serif', 
 function filmReel(g, x, y, r, body, hole) { g.save(); g.translate(x, y); g.fillStyle = body; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); g.fillStyle = hole; for (let i = 0; i < 5; i++) { const a = i * TAU / 5 - Math.PI / 2; g.beginPath(); g.arc(Math.cos(a) * r * 0.57, Math.sin(a) * r * 0.57, r * 0.235, 0, 7); g.fill(); } g.beginPath(); g.arc(0, 0, r * 0.11, 0, 7); g.fill(); g.restore(); }
 const stripesOf = (g, x, y, w, hh, n, a, b, slant = 0.7) => { g.save(); g.beginPath(); g.rect(x, y, w, hh); g.clip(); g.fillStyle = a; g.fillRect(x, y, w, hh); g.fillStyle = b; const s = w / n; for (let i = -2; i < n + 2; i += 2) { g.beginPath(); g.moveTo(x + i * s, y + hh); g.lineTo(x + (i + 1) * s, y + hh); g.lineTo(x + (i + 1) * s + hh * slant, y); g.lineTo(x + i * s + hh * slant, y); g.fill(); } g.restore(); };
 function texFark(id, [cv, g] = makeCanvas(PW, PH)) {
-  const k = FKC[id], tone = FKTONE[k], cx = PW / 2, dark = 'rgba(16,8,5,.62)'; filmStrip(g, tone); g.save(); rrect(g, 45, 13, PW - 90, PH - 26, 15); g.clip(); const label = String(k).replace('-', '−'), band = (t, eye) => { g.fillStyle = 'rgba(12,6,4,.62)'; g.fillRect(45, PH - 105, PW - 90, 92); g.fillStyle = '#fff4d8'; g.textAlign = 'center'; g.textBaseline = 'middle'; if (eye) { eyeOf(g, cx, PH - 78, 25, '#fff4d8'); g.font = '800 27px Alexandria, Arial'; g.fillText(t, cx, PH - 37); } else { g.font = '800 40px Alexandria, Arial'; g.fillText(t, cx, PH - 56); } };
+  const k = FKC[id], tone = FKTONE[k], cx = PW / 2, dark = 'rgba(16,8,5,.62)'; filmStrip(g, tone); g.save(); rrect(g, 45, 13, PW - 90, PH - 26, 15); g.clip(); const label = String(k).replace('-', '−'), band = (t, eye) => { g.fillStyle = 'rgba(12,6,4,.62)'; g.fillRect(45, PH - 105, PW - 90, 92); g.fillStyle = '#fff4d8'; g.textAlign = 'center'; g.textBaseline = 'middle'; if (eye) { eyeOf(g, cx, PH - 78, 25, '#fff4d8'); g.font = '800 27px Alexandria, Arial'; g.fillText(t, cx, PH - 37); } else { g.font = '800 40px Alexandria, Arial'; const w = g.measureText(t).width; if (w > 200) g.font = `800 ${Math.floor(40 * 200 / w)}px Alexandria, Arial`; g.fillText(t, cx, PH - 56); } };
   if (k === 11) { /* the camera goes round on its rails */
     g.lineCap = 'round'; g.strokeStyle = 'rgba(255,244,216,.32)'; g.lineWidth = 5; for (let i = 0; i < 26; i++) { const a = i * TAU / 26; g.beginPath(); g.moveTo(cx + Math.cos(a) * 71, 178 + Math.sin(a) * 71); g.lineTo(cx + Math.cos(a) * 95, 178 + Math.sin(a) * 95); g.stroke(); }
     g.strokeStyle = '#fff4d8'; g.lineWidth = 11; for (const s of [0, Math.PI]) { g.beginPath(); g.arc(cx, 178, 83, s + 0.36, s + 2.72); g.stroke(); const a = s + 2.86, x = cx + Math.cos(a) * 83, y = 178 + Math.sin(a) * 83; g.save(); g.translate(x, y); g.rotate(a + Math.PI / 2); g.fillStyle = '#fff4d8'; g.beginPath(); g.moveTo(24, 0); g.lineTo(-12, -21); g.lineTo(-12, 21); g.fill(); g.restore(); } eyeOf(g, cx, 178, 43, '#fff4d8'); band(FKNAME[11]);
@@ -4362,13 +4409,24 @@ function texFark(id, [cv, g] = makeCanvas(PW, PH)) {
   } else if (k === 13) { /* down it goes */
     g.save(); g.translate(cx, 176); g.fillStyle = 'rgba(255,244,216,.24)'; for (let i = 0; i < 14; i++) { const a = i * TAU / 14 + 0.1, r = i % 2 ? 190 : 150; g.beginPath(); g.moveTo(Math.cos(a - 0.09) * 46, Math.sin(a - 0.09) * 46); g.lineTo(Math.cos(a) * r, Math.sin(a) * r); g.lineTo(Math.cos(a + 0.09) * 46, Math.sin(a + 0.09) * 46); g.fill(); }
     g.fillStyle = '#7a2b06'; g.beginPath(); for (let i = 0; i < 22; i++) { const a = i * TAU / 22, r = i % 2 ? 74 : 104; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.fill(); g.rotate(0.2); g.fillStyle = 'rgba(0,0,0,.35)'; rrect(g, -35, -51, 82, 116, 12); g.fill(); g.fillStyle = '#fff4d8'; rrect(g, -41, -58, 82, 116, 12); g.fill(); g.fillStyle = tone; g.beginPath(); g.moveTo(0, 38); g.lineTo(-27, 4); g.lineTo(-11, 4); g.lineTo(-11, -38); g.lineTo(11, -38); g.lineTo(11, 4); g.lineTo(27, 4); g.fill(); g.restore(); band(FKNAME[13]);
+  } else if (k === 14) { /* one card goes away, and nothing comes back */
+    g.save(); g.translate(cx - 32, 224); g.rotate(-0.26); g.strokeStyle = 'rgba(255,244,216,.5)'; g.lineWidth = 7; g.lineCap = 'round'; for (const [x, l] of [[-28, 34], [0, 52], [28, 34]]) { g.beginPath(); g.moveTo(x, 78); g.lineTo(x, 78 + l); g.stroke(); } g.fillStyle = 'rgba(0,0,0,.34)'; rrect(g, -41, -58, 92, 128, 13); g.fill(); g.fillStyle = '#ffce52'; rrect(g, -46, -64, 92, 128, 13); g.fill(); g.fillStyle = tone; rrect(g, -33, -51, 66, 102, 7); g.fill(); g.fillStyle = '#ffce52'; g.beginPath(); g.arc(0, 0, 17, 0, 7); g.fill(); g.restore();
+    g.strokeStyle = g.fillStyle = '#fff4d8'; g.lineWidth = 19; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 18, 118); g.quadraticCurveTo(cx + 2, 78, cx + 44, 78); g.stroke(); g.beginPath(); g.moveTo(cx + 104, 78); g.lineTo(cx + 44, 34); g.lineTo(cx + 44, 122); g.fill(); band(FKNAME[14]);
+  } else if (k === 15) { /* first a look, then perhaps a trade */
+    g.fillStyle = '#6b2fb4'; g.beginPath(); g.moveTo(PW, 120); g.lineTo(PW, PH); g.lineTo(0, PH); g.lineTo(0, 262); g.fill(); g.fillStyle = 'rgba(255,244,216,.3)'; g.beginPath(); g.moveTo(PW, 114); g.lineTo(PW, 122); g.lineTo(0, 264); g.lineTo(0, 256); g.fill(); eyeOf(g, cx - 8, 98, 58, '#fff4d8');
+    for (const [x, y, a, q] of [[cx - 42, 246, -0.16, '#ffce52'], [cx + 42, 262, 0.16, '#fff4d8']]) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = 'rgba(0,0,0,.32)'; rrect(g, -27, -40, 62, 88, 9); g.fill(); g.fillStyle = q; rrect(g, -31, -44, 62, 88, 9); g.fill(); g.fillStyle = '#6b2fb4'; rrect(g, -22, -35, 44, 70, 5); g.fill(); g.fillStyle = q; g.beginPath(); g.arc(0, 0, 11, 0, 7); g.fill(); g.restore(); }
+    g.strokeStyle = g.fillStyle = '#fff4d8'; g.lineWidth = 9; g.lineCap = 'round'; g.beginPath(); g.moveTo(cx - 20, 190); g.quadraticCurveTo(cx + 26, 166, cx + 52, 188); g.stroke(); g.beginPath(); g.moveTo(cx + 70, 208); g.lineTo(cx + 62, 172); g.lineTo(cx + 36, 200); g.fill(); band(FKNAME[15]);
+  } else if (k === 16) { /* every colour at once, and the voice that decides */
+    [11, 12, 13, 14, 2, 10, 0].forEach((c, i) => { g.fillStyle = FKTONE[c]; g.fillRect(45 + i * 33, 0, 34, PH); }); const q = g.createLinearGradient(0, 0, 0, PH); q.addColorStop(0, 'rgba(255,255,255,.14)'); q.addColorStop(0.5, 'rgba(0,0,0,.1)'); q.addColorStop(1, 'rgba(0,0,0,.45)'); g.fillStyle = q; g.fillRect(0, 0, PW, PH);
+    g.save(); g.translate(cx - 10, 176); g.rotate(-0.3); g.lineJoin = g.lineCap = 'round'; const horn = () => { g.beginPath(); g.moveTo(-60, -21); g.lineTo(46, -74); g.lineTo(46, 74); g.lineTo(-60, 21); g.closePath(); }; g.lineWidth = 26; g.strokeStyle = g.fillStyle = 'rgba(16,8,5,.8)'; horn(); g.stroke(); g.fill(); g.beginPath(); g.ellipse(46, 0, 22, 76, 0, 0, 7); g.stroke(); rrect(g, -88, -16, 30, 32, 8); g.stroke(); rrect(g, -34, 14, 26, 66, 9); g.stroke();
+    g.fillStyle = '#d7a33c'; rrect(g, -34, 14, 26, 66, 9); g.fill(); rrect(g, -88, -16, 30, 32, 8); g.fill(); g.fillStyle = '#fff4d8'; horn(); g.fill(); g.fillStyle = '#c12a1a'; g.beginPath(); g.moveTo(-22, -40); g.lineTo(4, -53); g.lineTo(4, 53); g.lineTo(-22, 40); g.fill(); g.fillStyle = '#fff4d8'; g.beginPath(); g.ellipse(46, 0, 22, 76, 0, 0, 7); g.fill(); g.fillStyle = '#4a130c'; g.beginPath(); g.ellipse(46, 0, 13, 60, 0, 0, 7); g.fill(); g.restore(); band(FKNAME[16]);
   } else if (k === 20) { filmReel(g, cx, PH / 2, 104, 'rgba(255,240,210,.2)', tone); g.fillStyle = 'rgba(12,4,2,.4)'; g.beginPath(); g.arc(cx, PH / 2, 104, 0, 7); g.lineWidth = 9; g.strokeStyle = 'rgba(255,240,210,.45)'; g.stroke(); poster(g, label, cx, PH / 2 + 4, 176, '#2a0805');
   } else if (k === 25) { g.save(); g.translate(cx, 196); g.fillStyle = '#8f0d06'; g.beginPath(); for (let i = 0; i < 8; i++) { const a = (i + 0.5) * TAU / 8; g.lineTo(Math.cos(a) * 112, Math.sin(a) * 112); } g.closePath(); g.fill(); g.lineWidth = 8; g.strokeStyle = '#fff4d8'; g.stroke(); g.restore(); poster(g, label, cx, 200, 158, '#3f0502'); band(FKNAME[25]);
   } else if (k === 0) { g.fillStyle = 'rgba(255,255,255,.16)'; g.beginPath(); g.moveTo(cx - 66, 78); g.lineTo(cx + 104, 186); g.lineTo(cx - 66, 294); g.fill(); poster(g, label, cx, 196, 226, '#053d20'); band(FKNAME[0]);
   } else if (k === -1) { g.save(); g.translate(cx, PH / 2); g.rotate(-0.16); g.fillStyle = 'rgba(0,0,0,.22)'; g.fillRect(-92, -58, 196, 138); g.fillStyle = '#fff1c4'; g.beginPath(); g.rect(-98, -68, 196, 136); g.fill(); g.fillStyle = tone; for (const x of [-98, 98]) for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(x, -54 + i * 27, 8, 0, 7); g.fill(); } g.restore(); poster(g, label, cx - 6, PH / 2 + 2, 168, '#ffcf5a', '#7a3b04', undefined, 0.03);
   } else { const see = k > 6; if (!see) { g.strokeStyle = 'rgba(255,255,255,.17)'; g.lineWidth = 9; g.beginPath(); g.arc(cx, PH / 2, 92, 0, 7); g.stroke(); } poster(g, label, k === 10 ? cx - 4 : cx, see ? 194 : PH / 2 + 4, k === 10 ? 214 : 258, dark); if (see) band(k < 9 ? 'ورقك' : 'غيرك', true); }
   /* the number again in two corners, for whoever sees only a piece of the card */
-  if (k < 11 || k > 13) for (const f of [0, 1]) { if (f && (k > 6 && k < 11 || k === 25 || k === 0)) continue; g.save(); if (f) { g.translate(PW, PH); g.rotate(Math.PI); } g.fillStyle = 'rgba(255,247,226,.92)'; g.font = '800 34px Alexandria, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, k > 9 || k < 0 ? 78 : 70, 41); g.restore(); }
+  if (k < 11 || k > 16) for (const f of [0, 1]) { if (f && (k > 6 && k < 11 || k === 25 || k === 0)) continue; g.save(); if (f) { g.translate(PW, PH); g.rotate(Math.PI); } g.fillStyle = 'rgba(255,247,226,.92)'; g.font = '800 34px Alexandria, Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, k > 9 || k < 0 ? 78 : 70, 41); g.restore(); }
   g.restore(); edge(g); return cv;
 }
 function texFarkBack(id, [cv, g] = makeCanvas(PW, PH)) {
@@ -4549,14 +4607,14 @@ const DEAL = { 2: 'اتنين: 7 ورق لكل واحد، والباقي أرض.
 const FOURS = { 2: 'اتنين', 3: 'تلاتي', 4: 'رباعي', t: 'تيمات' };
 const ARRANGE = ['ترتيب الورق', 'اسحب الورقة يمين أو شمال وسيبها في المكان اللي تحبه. لو سحبتها للترابيزة تتلعب'];
 const HOWTO = {
-  fark: [['الفكرة', 'قدامك 4 ورقات مقلوبة، وبتشوف 2 منهم في الأول بس. أقل مجموع يكسب'], ['دورك', 'اسحب وبدّلها بورقة من عندك أو ارميها، أو خد اللي على الأرض'], ['زيها؟', 'عندك ورقة زي اللي على الأرض؟ ارميها. لو غلط بترجع ومعاها واحدة'], ['الحركات', 'لما ترمي اللي سحبتها: 7 و8 تبص على ورقك، 9 و10 على غيرك، كعب داير واحدة من كل لاعب أو اتنين من عندك، خد وهات تبدّل، بصرة ترمي ورقة'], ['النقط', 'كل ورقة برقمها، واللي من غير رقم بـ10'], ['فركش', 'من رابع دور ليك، وكل واحد يلعب مرة كمان. الأقل ياخد صفر، ولو ماطلعتش الأقل نقطك الضعف'], ['5 مشاهد', 'أقل نقط في الآخر يكسب، والخامس بالدبل'], ...(TOUCH ? [] : [['الكيبورد', 'مسافة تسحب وترمي، 1 لـ 4 ورقك، F فركش']])],
+  fark: [['الفكرة', 'قدامك 4 ورقات مقلوبة، وبتشوف 2 في الأول بس. أقل مجموع يكسب'], ['دورك', 'اسحب وبدّلها بورقة من عندك، أو ارميها وحركتها تشتغل، أو خد اللي على الأرض'], ['زيها؟', 'عندك ورقة زي اللي على الأرض؟ ارميها. لو غلط بترجع ومعاها واحدة'], ['بص', '7 و8 على ورقة من عندك، 9 و10 من عند غيرك، كعب داير ورقة من كل لاعب وانت معاهم'], ['بدّل', 'خد وهات ورقة مع حد، وشوف وبدل تبص على ورقته الأول'], ['خفّف', 'بصرة ترمي ورقة من عندك، وخد بس تدّيها لحد'], ['على كيفك', 'اختار أي حركة من دول'], ['النقط', 'كل ورقة برقمها، واللي من غير رقم بـ10'], ['فركش', 'من رابع دور ليك. كل واحد يلعب مرة كمان، وورقك مفتوح ليهم. الأقل ياخد صفر، ولو ماطلعتش الأقل نقطك الضعف'], ['5 مشاهد', 'أقل نقط في الآخر يكسب، والخامس بالدبل'], ...(TOUCH ? [] : [['الكيبورد', 'مسافة تسحب وترمي، 1 لـ 4 ورقك، F فركش']])],
   poker: [['الفكرة', 'معاك ورقتين لوحدك، وعلى الترابيزة 5 للكل. أحسن 5 من السبعة ياخدوا البوت'], ['دورك', 'تشيك لو مفيش رهان، كول تكمّل، ريز تعلّي، وفولد تنسحب'], ['الأقوى', 'رويال فلوش، ستريت فلوش، أربعة، فول هاوس، فلوش، ستريت، تلاتة، زوجين، زوج'], ['البلايندز', 'اتنين بيحطوا قبل التوزيع، والمبلغ بيزيد كل كام دور'], ['المكسب', 'السريع: الأغنى بعد 6 أدوار. والتاني: لحد ما واحد ياخد كل الفيش. كله فيش وهمي'], ...(TOUCH ? [] : [['الكيبورد', 'F فولد، C تشيك أو كول، R ريز، والأسهم تغيّر المبلغ']])],
   snakes: [['اللعب', 'ارمي الزهر وامشي. تحت السلم تطلع عليه، وعلى راس الثعبان يبلعك لحد ديله'], ['الستة', 'بترمي تاني، لحد 3 مرات ورا بعض'], ['المكسب', 'أول واحد يقف على آخر خانة بالظبط. لو الرقم زاد بترجع بالباقي'], ['بالقدرات', 'النجمة بتديك كارت، واللي يبلعه ثعبان ياخد كارت يعوّضه']],
   pool: TOUCH ? [['التنشين', 'المس المكان اللي عايز تنشّن عليه، أو اسحب بصباعك'], ['الضرب', 'اسحب الشريط اللي على اليمين لتحت وسيب'], ['السبين', 'حرّك النقطة الحمرا على البيضا اللي تحت'], ['الكاميرا', 'الزرار، أو بصباعين']] :
     [['التنشين', 'حرّك الماوس، أو السهمين يمين وشمال للدقة'], ['الضرب', 'دوس واسحب لورا وسيب، أو دوس مسافة وسيب'], ['السبين', 'حرّك النقطة الحمرا على البيضا اللي تحت'], ['الكاميرا', 'كليك يمين واسحب، والعجلة للزوم، وC تغيّر المنظر'], ['إلغاء الضربة', 'كليك يمين أو Esc وانت ساحب']],
   basra: [['اللمّ', 'الورقة بتلمّ اللي زيها، أو أي ورق مجموعه قيمتها'], ['الولد والكومي', 'الولد و7 الديناري بيقشوا الترابيزة كلها'], ['البصرة', 'لو لمّيت كل اللي على الترابيزة بورقة عادية: 10 نقط'], ['الحساب', 'الأكتر ورق 30، والآس والولد 1، و2 السباتي 2، و10 الديناري 3'], ARRANGE],
   chess: [['اللعب', 'دوس على القطعة وبعدها على الخانة، أو اسحبها. الترقية بتختارها'], ['الوقت', 'لكل لاعب وقته، وكل دور بيزوّد ثانيتين. اللي وقته يخلص يخسر'], ['بالقدرات', 'مفيش كش مات: اللي ياكل الملك يكسب. قدرة واحدة في الدور، ودورها ما ينفعش ياكل الملك. اللي يخسر قطعة كبيرة ياخد كارت'], ['التعادل', 'باتفاقكم، أو مفيش نقلة، أو نفس الوضع 3 مرات، أو 50 نقلة من غير أكل'], ['الكاميرا', 'الزرار بيغيّر المنظر، ومنه رسم مسطح من فوق للشباك الصغير']],
-  last: [['اللعب', 'نفس اللون أو نفس الرقم أو ورقة لون'], ['اسحب 2 و4', 'بيتراكموا: رد بزيها أو اسحب المجموع كله'], ['آخر كارت', 'دوس الزرار لما يفضل معاك اتنين، قبل ما حد يمسكك وتسحب 2'], ['المكسب', 'أول واحد يخلّص ورقه'], ARRANGE],
+  last: [['اللعب', 'نفس اللون أو نفس الرقم أو ورقة لون'], ['مفيش؟', 'بتفضل تسحب لحد ما تيجي ورقة تتلعب، وتلعبها'], ['اسحب 2 و4', 'بيتراكموا: رد بزيها أو اسحب المجموع كله ودورك يعدّي'], ['آخر كارت', 'دوس الزرار لما يفضل معاك اتنين، قبل ما حد يمسكك وتسحب 2'], ['المكسب', 'أول واحد يخلّص ورقه'], ARRANGE],
   domino: [['اللعب', 'ركّب حجر على أي طرف. ماعكش؟ اسحب من الأرض، ولو مفيش أرض بتمرّر'], ['اتنين', '7 ورق لكل واحد، والباقي أرض'], ['تلاتي', 'من غير البلاطة، و9 ورق لكل واحد'], ['رباعي', '7 ورق لكل واحد، تيمات أو كل واحد لوحده'], ['التوزيع', 'بيتعاد لوحده لو حد نزله 6 من نفس النوع أو 5 بفات'], ['القفلة', 'مفيش حجر يركب على أي طرف؟ الأقل نقط يكسب، وفي التيمات بأقل إيد لوحدها'], ['الحساب', 'اللي يكسب ياخد نقط الباقيين، وفي التيمات ورق الاتنين التانيين'], ['التيمات', 'اللي يكسبوا الجولة، أي حد فيهم يبدأ اللي بعدها'], ['ترتيب الأحجار', 'اسحب الحجر يمين أو شمال، ولو سحبته للترابيزة يتلعب']],
 };
 
@@ -4679,7 +4737,7 @@ const ui = (() => {
     closeTip() { tipFor = null; vis($('tip'), false); vis($('hint'), true); document.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel')); },
     reveal(u, name) { const c = h('div', 'card ' + AB[u.id].k, h('small', '', name), svg(u.id), h('span', '', AB[u.id].n)); $('reveal').replaceChildren(c); setTimeout(() => { if (c.isConnected) c.remove(); }, 1750); },
     end(o) { const e = $('end'); vis(e, !!o); if (!o) return; e.style.setProperty('--tc', o.c); setTxt(e.querySelector('h2'), o.title); setTxt(e.querySelector('p'), o.sub); e.querySelector('.rank').replaceChildren(...(o.rows || []).map(([n, v, c]) => { const l = h('li', '', h('b', '', n), h('span', '', v)); l.style.setProperty('--sc', c); return l; })); setTxt($('back'), o.back); vis($('next'), !!o.next); setTxt($('next'), o.next || ''); },
-    keys(g) { setTxt($('keysT'), 'إزاي تلعب ' + GNAME[g]); $('keys').replaceChildren(...HOWTO[g].flatMap(([a, b]) => [h('dt', '', a), h('dd', '', b)])); },
+    keys(g) { $('sheet').classList.toggle('broad', g === 'fark'); setTxt($('keysT'), 'إزاي تلعب ' + GNAME[g]); $('keys').replaceChildren(...HOWTO[g].flatMap(([a, b]) => [h('dt', '', a), h('dd', '', b)])); },
     sheet(v) {
       vis($('sheet'), v); const play = hall.screen === 'game'; vis($('quit'), play); setTxt($('shX'), play ? 'كمّل لعب' : 'تمام'); if (v) { api.ways(); api.keys((room.S ? room.S.cfg : hall.cfg).game); api.cueRow(); $('vol').value = sfx.vol; setTxt($('ver'), 'النسخة ' + STAMP + (APP ? '، والبرنامج ' + APP.v : '')); segs($('sheet'), { q: store.get('q', 'auto') }); $('shX').focus({ preventScroll: true }); $('sheet').firstElementChild.scrollTop = 0; } },
     msg(t, good) { const e = $('menuMsg'); api.turns++; setTxt(e, t || ''); vis(e, !!t); e.classList.toggle('bad', !good); },
@@ -5312,8 +5370,9 @@ const table = (() => {
   /* where card i of n is held, in pixels from the middle of the window */
   function slot(i, n, topRow) {
     const [W, H] = G.size, dom = isDom(), k0 = dom ? TW / TL : CW / CH, T = tall();
-    const rows = topRow ? 1 : dom ? (n > (T ? 8 : 14) ? 2 : 1) : T && n > 9 ? 2 : 1, per = Math.ceil(n / rows), row = Math.floor(i / per), cnt = row === rows - 1 ? n - per * row : per, room = W - (T ? 24 : Math.min(560, W * 0.42));
-    let hp = short() ? clamp(H * 0.27, 104, 160) : T ? clamp(H * 0.175, 104, 158) : clamp(H * 0.25, 120, 215); if (dom) hp = Math.min(hp * (rows > 1 ? 0.62 : 0.86), room / per / k0 / 1.09); else if (rows > 1) hp *= 0.8; if (topRow) hp *= 0.62;
+    const room = W - (T ? 24 : Math.min(560, W * 0.42)), thin = [1, 0.8, 0.68]; let hp = short() ? clamp(H * 0.27, 104, 160) : T ? clamp(H * 0.175, 104, 158) : clamp(H * 0.25, 120, 215);
+    /* a big hand of cards stands in two or three rows, so that every corner can still be read */
+    let rows = topRow ? 1 : dom ? (n > (T ? 8 : 14) ? 2 : 1) : T && n > 9 ? 2 : 1; if (!dom && !topRow) while (rows < 3 && (room - hp * thin[rows - 1] * k0) / (Math.ceil(n / rows) - 1) < 25) rows++; const per = Math.ceil(n / rows), row = Math.floor(i / per), cnt = row === rows - 1 ? n - per * row : per; if (dom) hp = Math.min(hp * (rows > 1 ? 0.62 : 0.86), room / per / k0 / 1.09); else hp *= thin[rows - 1]; if (topRow) hp *= 0.62;
     const wp = hp * k0, up1 = dom ? 1.05 : 0.6, gap = cnt > 1 ? Math.min(wp * (dom ? 1.09 : 0.8), (room - wp) / (cnt - 1)) : 0, t = i - per * row - (cnt - 1) / 2, fan = dom || topRow ? 0 : Math.min(0.052, 0.34 / cnt);
     return { x: t * gap, y: topRow ? H / 2 - hp * 0.5 - 66 : lift() - H / 2 + hp * (dom ? 0.56 : 0.45) + (rows - 1 - row) * hp * up1 - (t * fan) ** 2 * hp * 2.2, r: -t * fan, hp, full: hp * (1 + (rows - 1) * up1), top: lift() - H / 2 + hp * (dom ? 0.56 : 0.45) + (rows - 1) * hp * up1 };
   }
@@ -5364,7 +5423,15 @@ const table = (() => {
     take(e) { const own = [e.c, ...e.cards]; hot = new Set(own); layout(); later(e.basra ? 0.62 : 0.44, () => { hot = new Set(); D.tb = D.tb.filter(c => !own.includes(c)); D.cap[e.sd].push(...own); sfx.sweep(); layout({ dur: 0.5 }); }); if (e.basra) { D.bs[e.sd]++; ui.banner('بصرة!', col(e.by)); sfx.win(); G.burst(0, 0, 0.05, '#ffd76a', 110, 1.1, { life: 1.3, g: 1.6 }); G.light(0, 0, '#ffd76a', 5); G.wave(0, 0, 0.6, '#ffd76a'); say(e.by, 'بصرة!'); } else if (e.cards.length > 2) say(e.by, rankOf(e.c) === JACK ? 'الولد بيقش' : 'لمّهم'); },
     deal(e) { const m = cur.S.m; summary(false); D.h = clone(m.h); D.dk = (m.dk || []).slice(); if (m.st) D.st = m.st.slice(); const n = order().length; if (e.first) { Object.assign(D, clone(m)); slots.clear(); for (const p of P.values()) { p.zone = ''; const [x, y] = deckAt(); if (!isDom()) { p.o.position.set(x, 0.03, -y); p.o.quaternion.copy(flatQ(0, false)); } } D.reveal = false; if (isDom() && n === 3) { D.out = 1; const k = store.get('seen.three', 0); if (k < 3) { store.set('seen.three', k + 1); ui.toast('تلاتي', 'من غير البلاطة، و9 ورق لكل واحد.'); } } } const at = new Map(); order().forEach((p, i) => (D.h[p] || []).forEach((c, k) => at.set(c, (k * n + i) * (e.first ? 0.045 : 0.055)))); (D.tb || []).forEach((c, k) => { if (typeof c === 'number' && e.first) at.set(c, 0.5 + k * 0.1); }); layout({ deal: c => at.get(c) || 0 }); },
     last(e) { D.tb = []; D.cap[e.sd].push(...e.cards); sfx.sweep(); layout({ dur: 0.6 }); ui.toast('الباقي راح لآخر واحد لمّ', null, 1600); },
-    draw(e) { const h = D.h[e.by]; if (kind === 'last') D.dk.splice(-e.cards.length); else D.st = D.st.filter(c => !e.cards.includes(c)); h.push(...e.cards); const at = new Map(e.cards.map((c, i) => [c, i * 0.12])); if (kind === 'last' && e.forced && e.cards.length > 1) { D.pend = 0; say(e.by, 'سحب ' + e.cards.length); } layout({ deal: c => at.get(c) || 0 }); },
+    draw(e) {
+      const h = D.h[e.by], n = e.cards.length, st = e.hunt ? HUNT(n) : 0.12, at = new Map(e.cards.map((c, i) => [c, i * st])); if (kind === 'last') D.dk.splice(-n); else D.st = D.st.filter(c => !e.cards.includes(c)); h.push(...e.cards); if (kind === 'last' && e.forced && n > 1) { D.pend = 0; say(e.by, 'سحب ' + n); }
+      /* drawing until something fits: everybody counts along, higher and higher, and the one that fits lights up */
+      if (e.hunt) {
+        const m = cur.S.m, fits = m.drew !== null || m.who !== e.by && m.ds[m.ds.length - 1] === e.cards[n - 1], [x, y] = deckAt(); if (n > 1) e.cards.forEach((c, i) => later(i * st + 0.05, () => { say(e.by, 'سحب ' + (i + 1), 1900); sfx.count(Math.min(9, i), 0); }));
+        later((n - 1) * st + 0.4, () => { if (n > 5) { say(e.by, 'سحب ' + n + '!', 2600); sfx.hit(); G.st.shake = 0.022; } if (!fits) return; sfx.good(); G.light(x, y, '#ffd76a', 4); G.wave(x, y, 0.3, '#ffd76a'); const p = P.get(e.cards[n - 1]); if (p && p.zone === 'me') p.hop = 1; });
+      }
+      layout({ deal: c => at.get(c) || 0 });
+    },
     pass(e) { say(e.by, isDom() ? 'مرّر' : 'عدّى'); sfx.knock(); }, lead(e) { say(e.by, 'ابدأ إنت'); sfx.deal(); }, skip(e) { say(e.of, 'اقعد!'); sfx.foul(); }, rev() { D.dir = cur.S.m.dir; sfx.swap(); }, call(e) { say(e.by, 'آخر كارت!', 2600); sfx.turn(); }, shield(e) { say(e.of, 'درع!'); sfx.lock(0); },
     caught(e) { D.dk.splice(-e.cards.length); D.h[e.of].push(...e.cards); say(e.by, 'امسك!'); say(e.of, 'اتمسك', 2200); sfx.foul(); ui.toast(nameOf(e.by) + ' مسك ' + nameOf(e.of), 'ما قالش آخر كارت، فسحب ورقتين'); layout({ deal: c => e.cards.indexOf(c) * 0.12 }); },
     gift(e) { say(e.by, 'كسب كارت'); sfx.orb(); }, dump(e) { D.h[e.by] = D.h[e.by].filter(c => !e.cards.includes(c)); D.ds.splice(D.ds.length - 1, 0, ...e.cards); say(e.by, 'رمى ' + (e.cards.length + 1)); layout(); },
@@ -5399,7 +5466,8 @@ const table = (() => {
     const old = V, m = S.m; V = S; soon = []; uncount(); if (m.one && m.one.ok && !(old && old.m && old.m.one && old.m.one.ok && old.m.one.id === m.one.id) && !says.has(m.one.id)) say(m.one.id, 'آخر كارت!', 2600); const look = D.look; D = clone(m); shownM = JSON.stringify(m); D.look = look; D.reveal = (!!m.stop || m.win >= 0) && m.game !== 'basra'; if (isPk()) PK.settle(m); hot = new Set(); sel = null; layout(); hand(); passAt = 0; const me = room.pl(ME) && iPlay();
     summary(m.stop && m.win < 0 && !isPk() && !queue.length);      /* somebody may have gone on already */
     if (m.win >= 0) { if (!endAt && !hall.ended) finish(); return; }
-    const k = m.seq + m.who; if (k !== lastTurn) { lastTurn = k; if (!m.stop) { const i = m.order.indexOf(m.who); G.turn(SEATCOL[m.duo ? i % 2 : i]); if (asked(m, ME) && me) { sfx.turn(); document.title = room.offline ? 'بين الجيمات' : '● دورك، بين الجيمات'; const n = store.get('seen.' + kind, 0); if (m.mate) ui.hint('مين يبدأ، إنت ولا صاحبك؟'); else if (n < 3) { store.set('seen.' + kind, n + 1); ui.hint({ basra: TOUCH ? 'دوسة على الورقة بتوريك هتلمّ إيه، والتانية بتلعبها.' : 'دوس على الورقة تلعبها. اللي هتلمّه بينوّر على الترابيزة.', last: TOUCH ? 'دوسة بترفع الورقة والتانية بتلعبها. مفيش؟ اسحب.' : 'العب نفس اللون أو نفس الرقم، أو اسحب من الكومة.', domino: 'دوس على الحجر اللي يركب على طرف من الطرفين.', poker: 'ورقتينك ليك لوحدك، واللي في النص للكل.' }[kind]); } else { const q = store.get('seen.sort', 0); if (q < 3 && !isPk() && m.h[ME].length > 2) { store.set('seen.sort', q + 1); ui.hint(isDom() ? 'رتّب إيدك: اسحب الحجر يمين أو شمال.' : 'رتّب إيدك: اسحب الورقة يمين أو شمال.'); } else ui.hint(''); } } else { document.title = 'بين الجيمات'; ui.hint(''); } } }
+    const k = m.seq + m.who; if (k !== lastTurn) { lastTurn = k; if (!m.stop) { const i = m.order.indexOf(m.who); G.turn(SEATCOL[m.duo ? i % 2 : i]); if (asked(m, ME) && me) { sfx.turn(); document.title = room.offline ? 'بين الجيمات' : '● دورك، بين الجيمات'; const n = store.get('seen.' + kind, 0); if (m.mate) ui.hint('مين يبدأ، إنت ولا صاحبك؟'); else if (n < 3) { store.set('seen.' + kind, n + 1); ui.hint({ basra: TOUCH ? 'دوسة على الورقة بتوريك هتلمّ إيه، والتانية بتلعبها.' : 'دوس على الورقة تلعبها. اللي هتلمّه بينوّر على الترابيزة.', last: 'نفس اللون أو الرقم. مفيش؟ اسحب لحد ما تلعب.', domino: 'دوس على الحجر اللي يركب على طرف من الطرفين.', poker: 'ورقتينك ليك لوحدك، واللي في النص للكل.' }[kind]); } else { const q = store.get('seen.sort', 0); if (q < 3 && !isPk() && m.h[ME].length > 2) { store.set('seen.sort', q + 1); ui.hint(isDom() ? 'رتّب إيدك: اسحب الحجر يمين أو شمال.' : 'رتّب إيدك: اسحب الورقة يمين أو شمال.'); } else ui.hint(''); } } else { document.title = 'بين الجيمات'; ui.hint(''); } } }
+    if (kind === 'last' && m.drew !== null && m.who === ME && me) { sel = m.drew; ui.hint('جت ورقة تتلعب، العبها'); }
     acts(); if (m.who === ME && me && !m.stop && kind === 'domino' && domStuck(m, ME)) { if (helps(m)) ui.hint('مفيش حجر يركب: استخدم كارت أو عدّي'); else passAt = performance.now() + 1100; }
   }
   function clear() { uncount(); P.clear(); slots.clear(); deckB = null; capB = []; extra = []; hot = new Set(); sel = over = null; }
@@ -5489,7 +5557,7 @@ const table = (() => {
   $('cols').addEventListener('click', e => { const i = [...$('cols').children].indexOf(e.target.closest('button')); if (i >= 0 && mode && mode.k === 'color') { sfx.click(); send({ t: 'play', c: mode.c, col: i }); } });
   function acts() {
     const m = V && V.m, l = []; if (m && isPk()) { if (m.stop && m.win < 0 && iPlay()) l.push(['الدور الجاي', () => room.ask({ op: 'act', a: { t: 'next' } })]); } else if (m && m.win < 0 && !m.stop && iPlay()) {
-      const h = m.h[ME] || [], t = myTurn(); if (t && canDraw()) l.push(['اسحب' + (m.pend ? ' ' + m.pend : ''), draw, m.pend ? 'hot' : '']); if (t && (kind === 'last' ? m.drew !== null : isDom() && domStuck(m, ME) && helps(m))) l.push(['عدّي', () => send({ t: 'pass' })]); if (t && m.mate) l.push(['صاحبك يبدأ', () => { sfx.click(); send({ t: 'give' }); }, 'mate']);
+      const h = m.h[ME] || [], t = myTurn(); if (t && canDraw()) l.push(['اسحب' + (m.pend ? ' ' + m.pend : ''), draw, m.pend || kind === 'last' && !playable().size ? 'hot' : '']); if (t && kind === 'last' && m.drew !== null) l.push(['العبها', () => { sel = m.drew; tap(m.drew); }, 'gold']); if (t && isDom() && domStuck(m, ME) && helps(m)) l.push(['عدّي', () => send({ t: 'pass' })]); if (t && m.mate) l.push(['صاحبك يبدأ', () => { sfx.click(); send({ t: 'give' }); }, 'mate']);
       if (kind === 'last') { if ((m.who === ME && h.length === 2 && !m.arm && h.some(c => lastOk(m, c))) || (m.one && m.one.id === ME && !m.one.ok)) l.push(['آخر كارت!', () => { room.ask({ op: 'act', a: { t: 'call' } }); sfx.click(); }, 'gold']); if (m.one && !m.one.ok && m.one.id !== ME) l.push(['امسك ' + nameOf(m.one.id) + '!', () => { room.ask({ op: 'act', a: { t: 'catch' } }); }, 'hot']); }
     }
     const k = l.map(q => q[0]).join(); if ($('acts').dataset.k === k && !k) return; $('acts').dataset.k = k; $('acts').replaceChildren(...l.map(([t, f, c]) => { const b = h_btn(t, c); b.addEventListener('click', f); return b; }));
@@ -6052,10 +6120,12 @@ const fark = (() => {
   const size = () => G ? G.size : [innerWidth, innerHeight], px = (x, y, hh = 0) => { const [W, H] = size(), [a, b] = G.project(x, y, hh); return [a - W / 2, H / 2 - b]; };
   /* the card somebody has drawn: big in front of its owner, over his row for everybody else */
   function heldPose(id) {
-    if (mine(id)) { const [W, H] = size(), hp = clamp(H * (tall() ? 0.235 : 0.33), 118, 270), w = hp * CW / CH, [x, y] = px(...deckAt()); /* between it and my own row there is room for the advice, and for its own name */ return near(clamp(x - w * 0.42, -W / 2 + w * 0.56, 0), Math.max(y + hp * 0.06, px(0, topOf(id))[1] + hp / 2 + (slim() ? 30 : 98)), hp, { r: 0.045 }); }
+    if (mine(id)) { const [W, H] = size(), /* between it and my own rows there is room for the advice and for its own name; over it, the edge of the window */ low = px(0, topOf(id))[1] + (slim() ? 30 : H > 760 ? 107 : 98), hp = Math.max(84, Math.min(clamp(H * (tall() ? 0.235 : 0.33), 118, 270), H / 2 - 7 - low)), w = hp * CW / CH, [x, y] = px(...deckAt()); return near(clamp(x - w * 0.42, -W / 2 + w * 0.56, 0), Math.max(y + hp * 0.06, low + hp / 2), hp, { r: 0.045 }); }
     const q = seat(id), l = len2(q.x, q.y - 0.05) || 1, dx = -q.x / l, dy = (0.05 - q.y) / l; return tilt(q.x + dx * 0.11, q.y + dy * 0.11, 0.1, 0.72, q.s * 1.12, { sec: true });
   }
-  function lookPose(L) { const [W, H] = size(); if (mine(L.by)) return near(0, H * 0.05, clamp(H * 0.44, 170, 380)); const [x, y, s] = spot(L.of, L.i), up = rel(L.by) === 0 ? 0 : 1; return tilt(x, y + (up ? 0.02 : 0), 0.085, up ? 0.62 : -0.5, s * 1.2, { sec: true }); }
+  /* a card somebody has looked at and may change: it stays up until he has decided */
+  const seenOf = () => { const w = D && D.pw; if (!w || w.k !== 'peep' || !w.did || !w.did.length) return null; const [of, i] = w.did[0]; return { by: D.who, of, i, c: D.h[of][i], keep: 1 }; };
+  function lookPose(L) { const [W, H] = size(); if (mine(L.by)) return L.keep ? heldPose(L.by) : near(0, H * 0.05, clamp(H * 0.44, 170, 380)); const [x, y, s] = spot(L.of, L.i), up = rel(L.by) === 0 ? 0 : 1; return tilt(x, y + (up ? 0.02 : 0), 0.085, up ? 0.62 : -0.5, s * 1.2, { sec: true }); }
   const peekAt = () => { const [W, H] = size(), hp = Math.min(clamp(H * 0.35, 126, 380), (W - 40) / 2.3 / CW * CH); return { hp, y: -H * 0.07 }; };
   function slotPose(p, i, c) {
     const [x, y, s] = spot(p, i), open = D.open && D.open.has(c);
@@ -6063,7 +6133,7 @@ const fark = (() => {
     return flat(x, y, open ? 0.006 : 0.0016, rough(c), open, s, { sec: !open, em: open ? 0.16 : 0 });
   }
   function where(id) {
-    if (D.look && D.look.c === id) return lookPose(D.look); if (D.dr === id) return heldPose(D.who); if (D.up && D.up.c === id) return D.up.g;
+    if (D.look && D.look.c === id) return lookPose(D.look); const z = seenOf(); if (z && z.c === id) return lookPose(z); if (D.dr === id) return heldPose(D.who); if (D.up && D.up.c === id) return D.up.g;
     for (const p of order()) { const i = D.h[p].indexOf(id); if (i >= 0) return slotPose(p, i, id); } const j = D.gd.lastIndexOf(id); return j >= 0 ? gndPose(j) : null;
   }
 
@@ -6113,9 +6183,9 @@ const fark = (() => {
   }
 
   /* ---------- the story ---------- */
-  /* nobody looks any more: at one card, or at any */
-  const blink = c => { eyes = eyes.filter(z => { if (c !== undefined && z.c !== c) return true; if (z.e) z.e.remove(); return false; }); };
-  const secs = e => evMs(cur.S.m, [e]) / 1000, out0 = (id, i) => { const [x, y, s] = spot(id, i); return flat(x, y, 0.15, 0, false, s, { sec: true }); }, tag = c => String(fkVal(c)).replace('-', '−'), gapOf = c => { const k = FKC[c]; return k > 10 && k < 14 || k === 25 ? '«' + FKNAME[k] + '»' : 'الـ' + String(k).replace('-', '−'); };
+  /* nobody looks any more: at one card, or at any but one */
+  const blink = (c, but) => { eyes = eyes.filter(z => { if (c !== undefined && z.c !== c || but !== undefined && z.c === but) return true; if (z.e) z.e.remove(); return false; }); };
+  const secs = e => evMs(cur.S.m, [e]) / 1000, out0 = (id, i) => { const [x, y, s] = spot(id, i); return flat(x, y, 0.15, 0, false, s, { sec: true }); }, tag = c => String(fkVal(c)).replace('-', '−'), gapOf = c => { const k = FKC[c]; return k > 10 && k < 17 || k === 25 ? '«' + FKNAME[k] + '»' : 'الـ' + String(k).replace('-', '−'); };
   /* what is said when a card leaves a hand: joy over a bad one, regret over a good one */
   const remark = (id, c, t = 0.5) => { const v = fkVal(c), l = v > 19 ? ['مع السلامة!', 'خلصت منها', 'روحي بعيد'] : v < 1 ? ['يا خسارة!', 'إيه ده؟!', 'لااا!'] : null; if (l) later(t, () => { say(id, l[(c + (V ? V.m.seq : 0)) % 3], 2000); if (v < 1) sfx.lose2(); }); };
   /* from a row up, over and down onto the ground */
@@ -6154,15 +6224,31 @@ const fark = (() => {
       });
     },
     look(e) {
-      const T = secs(e) - 0.42, me = mine(e.by), t0 = performance.now(); D.look = { by: e.by, of: e.of, i: e.i, c: e.c }; piece(e.c); fly(e.c, [{ dur: me ? 0.36 : 0.3, ease: 'back', arc: 0.03, go: () => { me ? sfx.shutter() : sfx.whoosh(spot(e.of, e.i)[0], 0.35); } }]); const [x, y] = spot(e.of, e.i), q = seat(e.by); eyes.push({ from: e.by, x: q.x, y: q.y, tx: x, ty: y, c: e.c, t: 0, me }); if (!me) say(e.by, e.of === e.by ? 'بيبص على ورقه' : 'بيبص على ورقة ' + (mine(e.of) ? 'من عندك' : nameOf(e.of)), T * 1000 + 300); if (me) finder(true); dirty = true;
+      const T = secs(e) - 0.42, me = mine(e.by), t0 = performance.now(); D.look = { by: e.by, of: e.of, i: e.i, c: e.c, keep: e.keep }; piece(e.c); fly(e.c, [{ dur: me ? 0.36 : 0.3, ease: 'back', arc: 0.03, go: () => { me ? sfx.shutter() : sfx.whoosh(spot(e.of, e.i)[0], 0.35); } }]); const [x, y] = spot(e.of, e.i), q = seat(e.by); eyes.push({ from: e.by, x: q.x, y: q.y, tx: x, ty: y, c: e.c, t: 0, me }); if (!me) say(e.by, e.of === e.by ? 'بيبص على ورقه' : 'بيبص على ورقة ' + (mine(e.of) ? 'من عندك' : nameOf(e.of)), T * 1000 + 300); if (me) finder(true); dirty = true; if (e.keep) { if (me) later(0.5, () => finder(false)); return; }
       const end = () => { if (shut !== end) return false; shut = null; blink(e.c); D.look = null; if (me) finder(false); fly(e.c, [{ dur: 0.32, arc: 0.03, land: () => sfx.slap(x) }]); dirty = true; if (cur) cur.w = Math.min(cur.w, 0.42); return true; }; end.me = me; end.t = t0; shut = end; later(T, end);
     },
     /* two cards rise, circle each other and come down in each other's place */
     cross(e) {
       const A = spot(e.by, e.i), B = spot(e.of, e.j), dx = B[0] - A[0], dy = B[1] - A[1], l = len2(dx, dy) || 1, k = Math.min(0.2, l * 0.34), nx = -dy / l * k, ny = dx / l * k; D.h[e.by][e.i] = e.b; D.h[e.of][e.j] = e.a; shine(0.55, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 0.3 + l * 0.5); say(e.by, 'خد وهات!'); say(e.of, 'إيه ده!', 2000); sfx.swap(); const go = (c, from, s, tone, hit) => { const p = piece(c); p.sec = true; fly(c, [{ g: { ...out0(from[2], from[3]), p: new TH.Vector3(from[0], 0.11, -from[1]) }, dur: 0.26, ease: 'out' }, { dur: 0.72, arc: 0.12, ease: 'io', side: [nx * s, ny * s], spin: [0, 0, 1, s], trail: tone, land: () => { sfx.slam(from[0], 0.4); if (hit) { G.st.shake = 0.012; mood(); } } }]); }; go(e.a, [A[0], A[1], e.by, e.i], 1, col(e.by)); go(e.b, [B[0], B[1], e.of, e.j], -1, col(e.of), 1);
     },
+    /* the card that was seen goes to its new place, and the one from there takes its own */
+    swap(e) {
+      const A = spot(e.p, e.i), B = spot(e.of, e.j), dx = B[0] - A[0], dy = B[1] - A[1], l = len2(dx, dy) || 1, me = mine(e.by), /* the one that leaves my row goes round the right side, away from the one that is held up */ k = Math.min(0.2, l * 0.34) * (me && dy > 0 ? -1 : 1), nx = -dy / l * k, ny = dx / l * k, hit = () => { sfx.slam(A[0], 0.45); G.st.shake = 0.012; mood(); }; D.pw = null; D.look = null; blink(); D.h[e.of][e.j] = e.o; D.h[e.p][e.i] = e.c; shine(0.55, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2, 0.3 + l * 0.5); sfx.swap(); say(e.by, e.p === e.by ? 'عجبتني!' : 'خدها إنت!'); say(e.of, 'ورقتي!', 2000); if (e.p !== e.by) say(e.p, 'إيه ده!', 2000);
+      piece(e.o).sec = true; fly(e.o, [{ g: { ...out0(e.p, e.i), p: new TH.Vector3(A[0], 0.11, -A[1]) }, dur: 0.26, ease: 'out' }, { dur: 0.72, arc: 0.12, ease: 'io', side: [nx, ny], spin: [0, 0, 1, 1], trail: col(e.p), land: () => sfx.slam(B[0], 0.4) }]);
+      if (me) fly(e.c, [{ dur: 0.74, ease: 'soft', arc: 0.03, trail: '#ffe2a0', land: hit }], 0.3); else { piece(e.c).sec = true; fly(e.c, [{ g: { ...out0(e.of, e.j), p: new TH.Vector3(B[0], 0.13, -B[1]) }, dur: 0.26, ease: 'out' }, { dur: 0.72, arc: 0.12, ease: 'io', side: [-nx, -ny], spin: [0, 0, 1, -1], trail: col(e.of), land: hit }]); }
+    },
+    /* one card leaves for good: up, over the table with a turn in the air, and hard down in front of its new owner */
+    give(e) {
+      D.h[e.by][e.i] = null; D.h[e.of][e.j] = e.c; const [x, y] = spot(e.of, e.j), t = FKTONE[14]; shineOn(e.of, 0.55, 0.42); say(e.by, 'خد!', 1500); piece(e.c).sec = true;
+      fly(e.c, [{ g: out0(e.by, e.i), dur: 0.26, ease: 'out', go: () => sfx.whoosh(seat(e.by).x, 0.7) }, { dur: 0.64, arc: 0.24, ease: 'soft', spin: [0, 0, 1, 2], trail: '#ffce52', land: () => { sfx.slam(x, 0.75); G.st.shake = 0.018; G.wave(x, y, 0.32, t); G.burst(x, y, 0.02, '#ffce52', 30, 0.6, { life: 0.7 }); thump(x, y, 0.018); say(e.of, fkLeft(D.h[e.of]) > 4 ? 'كفاية بقى!' : 'إيه ده؟!', 2000); mood(); } }]);
+    },
+    /* «على كيفك» turns into the card he has chosen */
+    pick(e) { const [n, k] = FKPICK[e.w], t = FKTONE[k], [x, y] = gndAt(), p = P.get(fkTop(D)); if (p && !p.fl) p.hop = { t: 0, dur: 0.42, a: 0.06, r: 0.5 }; G.light(x, y, t, 5); G.wave(x, y, 0.6, t); G.burst(x, y, 0.03, t, 40, 0.8, { life: 0.8 }); sfx.orb(); ui.banner(n, t); if (!mine(e.by)) say(e.by, n + '!', 1800); },
     drop(e) { D.h[e.by][e.i] = null; D.gd.push(e.c); const [x, y, s] = spot(e.by, e.i); fly(e.c, [{ g: { ...flat(x, y + 0.03, 0.26, 0, true, s * 1.5), em: 0.7 }, dur: 0.34, ease: 'out', spin: [0, 1, 0, 1], go: () => sfx.whoosh(x, 0.9) }, { dur: 0.18, ease: 'in', trail: '#ffb52e', land: () => { slam(e.c, 1); PA.throw(gndAt()[0], -gndAt()[1], 0.04, 34, 1.1, 0.55, ['#ffb52e', '#fff1c4', FKTONE[FKC[e.c]]]); ui.banner('بصرة!', '#a35c04'); } }]); remark(e.by, e.c, 0.8); },
-    skip(e) { say(e.by, 'مش عايز', 1300); sfx.knock(); },
+    skip(e) {
+      const z = seenOf(); say(e.by, e.did ? (e.w === 'peep' ? 'خليهالك' : 'كفاية كده') : 'مش عايز', 1300); sfx.knock(); if (!z) return;
+      D.pw = null; blink(); const [x] = spot(z.of, z.i); fly(z.c, [{ dur: 0.44, arc: 0.03, land: () => sfx.slap(x) }]);
+    },
     call(e, m) {
       D.call = e.by; shineOn(e.by, 0.72, 0.5); dirty = true; if (e.out) say(e.by, 'خلّص ورقه!', 2400); clapper({ big: 'فركش!', name: e.out ? nameOf(e.by) + ' خلّص ورقه' : nameOf(e.by) }, e.out ? 0.8 : 1.05, () => { G.st.shake = 0.045; G.light(0, 0.05, '#fff1d0', 9); G.burst(0, 0.1, 0.3, '#ffd76a', 90, 1.5, { life: 0.9, g: 1.8, size: 0.013 }); G.wave(0, 0.05, 0.8, col(e.by)); thump(0, 0.05, 0.03); sfx.gong(); }); later(CLAP + (e.out ? 1.1 : 1.35), () => { D.last = 1; G.turn('#ff3326'); mood(); dirty = true; document.body.classList.add('fkend'); });
     },
@@ -6181,7 +6267,7 @@ const fark = (() => {
   };
   let shut = null;
   /* a thrown card that does something: its name for everybody, and what it asks for */
-  function spell(e, c) { const k = FKC[c], [x, y] = gndAt(); G.light(x, y, FKTONE[k], 5); G.wave(x, y, 0.7, FKTONE[k]); G.burst(x, y, 0.03, FKTONE[k], 44, 0.8, { life: 0.8 }); sfx.orb(); if (k > 10) ui.banner(FKNAME[k], FKTONE[k]); if (!mine(e.by)) say(e.by, { mine: 'هيبص على ورقه', foe: 'هيبص على ورقة حد', round: 'كعب داير!', cross: 'خد وهات!', drop: 'بصرة!' }[e.w], 1900); }
+  function spell(e, c) { const k = FKC[c], [x, y] = gndAt(); G.light(x, y, FKTONE[k], 5); G.wave(x, y, 0.7, FKTONE[k]); G.burst(x, y, 0.03, FKTONE[k], 44, 0.8, { life: 0.8 }); sfx.orb(); if (k > 10) ui.banner(FKNAME[k], FKTONE[k]); if (!mine(e.by)) say(e.by, { mine: 'هيبص على ورقه', foe: 'هيبص على ورقة حد', round: 'كعب داير!', cross: 'خد وهات!', drop: 'بصرة!', give: 'خد بس!', peep: 'هيشوف ويبدّل', any: 'على كيفي!' }[e.w], 1900); }
 
   /* ---------- numbers and signs over the table ---------- */
   const popsE = $('fkp'), leadE = $('fkc');
@@ -6195,13 +6281,13 @@ const fark = (() => {
   /* the leader of a film counts down while the two cards are shown */
   function leader(n) { ui.vis(leadE, n > 0); document.body.classList.toggle('fkpeek', n > 0 && iPlay()); if (!n) return; if (iPlay()) { const [, H] = size(), { hp, y: py } = peekAt(), top = H / 2 - py; leadE.style.top = Math.round(Math.max(6, top - hp * 0.54 - leadE.offsetHeight - 12)) + 'px'; document.documentElement.style.setProperty('--fkw', Math.round(H - top - hp * 0.54 - 40) + 'px'); } leadE.replaceChildren(h('i'), h('b', '', String(n))); sfx.beep(n); }
   const finder = v => document.body.classList.toggle('fkcam', v);
-  /* lines of sight, places that are empty, rows that are closed, and what may be touched now */
+  /* lines of sight, places that are empty, rows that are guarded, and what may be touched now */
   let glowK = 0; function marks(dt) {
     const Dr = G.draw, my = myTurn(), card = (x, y, s, col, k, soft, line = 0.0012) => HA.put(x, y, 0.0011, CW * s / 2 + 0.0015, CH * s / 2 + 0.0015, line, col, k, soft); HA.start(); glowK = Math.abs(glowK - (my ? 1 : 0)) < 0.02 ? (my ? 1 : 0) : lerp(glowK, my ? 1 : 0, 1 - Math.exp(-dt * 9));
     if (!D.gd.length && D.dk.length && order().length && !clap) card(...gndAt(), pileS() * 0.96, '#fff0c8', 0.2, 0.05, 0.0007);
     for (const p of order()) {
-      D.h[p].forEach((c, i) => { if (c === null) { const [x, y, s] = spot(p, i); card(x, y, s * 0.94, '#fff0c8', 0.2, 0.05, 0.0007); } }); if (D.sum || !(D.gu && D.gu[p]) && p !== D.call) continue;
-      const q = seat(p), l = D.h[p].map((_, i) => spot(p, i)); if (!l.length) continue; const x = l.map(z => z[0]), y = l.map(z => z[1]), a = Math.min(...x) - CW * q.s * 0.6, b = Math.max(...x) + CW * q.s * 0.6, c = Math.min(...y) - CH * q.s * 0.58, d = Math.max(...y) + CH * q.s * 0.58; HA.put((a + b) / 2, (c + d) / 2, 0.0011, (b - a) / 2, (d - c) / 2, 0.0022, p === D.call ? '#ff3a22' : '#4ab8ff', 1.5, 0.5);
+      D.h[p].forEach((c, i) => { if (c === null) { const [x, y, s] = spot(p, i); card(x, y, s * 0.94, '#fff0c8', 0.2, 0.05, 0.0007); } }); if (D.sum || !(D.gu && D.gu[p])) continue;
+      const q = seat(p), l = D.h[p].map((_, i) => spot(p, i)); if (!l.length) continue; const x = l.map(z => z[0]), y = l.map(z => z[1]), a = Math.min(...x) - CW * q.s * 0.6, b = Math.max(...x) + CW * q.s * 0.6, c = Math.min(...y) - CH * q.s * 0.58, d = Math.max(...y) + CH * q.s * 0.58; HA.put((a + b) / 2, (c + d) / 2, 0.0011, (b - a) / 2, (d - c) / 2, 0.0022, '#4ab8ff', 1.5, 0.5);
     }
     for (const z of eyes) { if (z.me) continue; const l = len2(z.tx - z.x, z.ty - z.y), p = P.get(z.c); if (l > 0.12) Dr.dash(z.x, z.y + (z.y > 0 ? -0.07 : 0.07), z.tx, z.ty, 0.0018, col(z.from), 0.8, 2); if (!p) continue; if (!z.e) { z.e = h('span', 'fkeye', svg('peek')); z.e.style.setProperty('--sc', col(z.from)); popsE.append(z.e); } const o = p.o.position, [a, b] = G.project(o.x, -o.z, o.y + 0.02), tf = `translate(${Math.round(a)}px,${Math.round(b)}px) translate(-50%,-50%)`; if (tf !== z.tf) z.e.style.transform = z.tf = tf; }
     if (my && glowK > 0) for (const q of targets()) { const hot = q.key === over || q.key === sel || (mode && q.key === mode.i), [x, y, s] = q.k === 'deck' ? [...deckAt(), pileS()] : q.k === 'ground' ? [...gndAt(), pileS()] : spot(q.p, q.i); card(x, y, s, hot ? '#ffc23a' : '#ffe3a4', (hot ? 2.2 : 0.8) * glowK, hot ? 0.9 : 0.42, hot ? 0.0022 : 0.0011); } HA.done();
@@ -6223,7 +6309,7 @@ const fark = (() => {
 
   /* ---------- what may be touched ---------- */
   function targets() {
-    const m = V.m, own = () => fkRow(m, ME).map(([p, i]) => ({ k: 'card', p, i, c: m.h[p][i], key: 'c' + m.h[p][i] })), many = l => l.map(([p, i]) => ({ k: 'card', p, i, c: m.h[p][i], key: 'c' + m.h[p][i] })), deck = { k: 'deck', key: 'deck' }, gnd = m.gd.length ? [{ k: 'ground', key: 'ground' }] : [];
+    const m = V.m, many = l => l.map(([p, i]) => ({ k: 'card', p, i, c: m.h[p][i], key: m.h[p][i] === null ? 'e' + p : 'c' + m.h[p][i] })), own = () => many(fkRow(m, ME)), deck = { k: 'deck', key: 'deck' }, gnd = m.gd.length ? [{ k: 'ground', key: 'ground' }] : [];
     if (mode && mode.id) return mode.k === 'own' ? own() : mode.k === 'other' ? many(fkOpen(m, ME).flatMap(p => fkRow(m, p))) : many(mode.foes.flatMap(p => fkRow(m, p)));
     if (m.pw) { const l = many(fkAim(m, ME)); return l; } if (m.dr !== null) return [...own(), ...gnd]; if (mode && mode.k === 'take') return [...own(), ...gnd]; return [deck, ...gnd, ...own()];
   }
@@ -6238,9 +6324,10 @@ const fark = (() => {
     const m = V.m; if (!q) { drop(); return; } sfx.click(); key = null;
     if (mode && mode.id) { const id = mode.id, k = mode.k; mode = null; ui.hint(''); room.card(id, k === 'own' ? q.i : k === 'other' ? [q.p, q.i] : q.p); dirty = true; acts(); return; }
     if (m.pw) {
-      const k = m.pw.k; if (k === 'drop') return send({ t: 'drop', i: q.i }); if (k !== 'cross') return send({ t: 'look', p: q.p, i: q.i });
-      /* one of mine and one of theirs, in either order */
-      const was = mode && mode.q; if (was && (was.p === ME) !== (q.p === ME)) { const a = q.p === ME ? q : was, b = q.p === ME ? was : q; return send({ t: 'cross', i: a.i, p: b.p, j: b.i }); } mode = { k: 'cross', i: q.key, q }; hint(); acts(); dirty = true; return;
+      const k = m.pw.k; if (k === 'drop') return send({ t: 'drop', i: q.i }); if (k === 'peep' && m.pw.did.length) return send({ t: 'swap', p: q.p, i: q.i }); if (k !== 'cross' && k !== 'give') return send({ t: 'look', p: q.p, i: q.i });
+      /* one of mine and one of theirs, in either order. A gift needs only the name of whoever gets it, and with two players not even that */
+      const was = mode && mode.q, to = k === 'give' ? fkRoom(m, ME) : null, go = (a, b) => send(to ? { t: 'give', i: a.i, p: b.p } : { t: 'cross', i: a.i, p: b.p, j: b.i }); if (was && (was.p === ME) !== (q.p === ME)) return q.p === ME ? go(q, was) : go(was, q); if (to && to.length === 1 && q.p === ME) return go(q, { p: to[0] });
+      mode = { k, i: q.key, q, foes: to && q.p === ME ? to : null }; hint(); acts(); dirty = true; return;
     }
     if (m.dr !== null) return q.k === 'card' ? send({ t: 'put', i: q.i }) : send({ t: 'toss' }); if (q.k === 'deck') return send({ t: 'draw' });
     if (q.k === 'ground') { if (sel !== null) return same1(); if (mode) return void drop(); mode = { k: 'take', i: 'ground' }; hint(); acts(); dirty = true; return; }
@@ -6249,19 +6336,22 @@ const fark = (() => {
   const selI = () => { const m = V.m; return m.h[ME].findIndex(c => c !== null && 'c' + c === sel); }, same1 = () => { const i = selI(); if (i >= 0) send({ t: 'match', i }); };
   function hint() {
     if (!myTurn()) { ui.hint(''); return; } const m = V.m, top = fkTop(m); if (mode && mode.id) return ui.hint({ own: 'اختار ورقة من عندك تشوفها', other: 'اختار ورقة من عند حد', foe: mode.id === 'mix' ? 'تلخبط ورق مين؟' : 'الضيف يروح عند مين؟' }[mode.k]);
-    if (m.pw) return ui.hint(m.pw.k === 'cross' ? (mode && mode.q ? (mode.q.p === ME ? 'ودلوقتي ورقة من عند حد' : 'ودلوقتي ورقة من عندك') : 'اختار ورقة من عندك وورقة من عند حد') : m.pw.k === 'round' && m.pw.did.length ? (m.pw.did[0][0] === ME ? 'كمان واحدة من عندك' : 'واللي بعده') : FKWHAT[m.pw.k]);
+    if (m.pw) {
+      const k = m.pw.k, d = m.pw.did.length, was = mode && mode.q; return ui.hint(k === 'any' ? '' : k === 'cross' ? (was ? (was.p === ME ? 'ودلوقتي ورقة من عند حد' : 'ودلوقتي ورقة من عندك') : 'اختار ورقة من عندك وورقة من عند حد') : k === 'give' ? (was ? (was.p === ME ? 'تدّيها لمين؟' : 'أنهي ورقة من عندك؟') : 'اختار ورقة من عندك تدّيها لحد')
+        : k === 'peep' ? (!d ? 'اختار ورقة من عند حد تشوفها' : fkOpen(m, ME).length > 1 ? (slim() ? 'بدّلها بورقة من عندك، أو لبّسها لحد' : 'عجبتك؟ بدّلها بواحدة من عندك، أو لبّسها لحد تاني') : slim() ? 'عجبتك؟ بدّلها بورقة من عندك' : 'عجبتك؟ دوس على ورقة من عندك تبدّلها بيها') : k === 'round' && d ? 'كمّل: ورقة من كل واحد فاضل' : FKWHAT[k]);
+    }
     if (m.dr !== null) { const w = slim() && fkPow(m.dr); return ui.hint(w ? 'لو رميتها: ' + FKWHAT[w] : 'دوس على ورقة من عندك تبدّلها بيها، أو ارميها'); } if (mode && mode.k === 'take') return ui.hint(`${gapOf(top)} تدخل مكان أنهي ورقة؟`); if (sel !== null) return ui.hint(`متأكد إنها زي ${gapOf(top)}؟ لو غلط هتاخد ورقة زيادة`);
-    const n = store.get('seen.fark', 0); ui.hint(n < 4 ? ['اسحب من الكومة، أو خد اللي على الأرض.', 'ورقة من عندك زي اللي على الأرض؟ دوس عليها وارميها.', 'أقل مجموع هو اللي بيكسب.', 'من رابع دور ليك تقدر تقول فركش.'][n] : '');
+    const n = store.get('seen.fark', 0); if (m.call) { const q = store.get('seen.fark.last', 0); if (q < 3) store.set('seen.fark.last', q + 1); return ui.hint(q < 3 ? `آخر دور ليك. العب مع أي حد، حتى ${nameOf(m.call)}` : ''); } ui.hint(n < 4 ? ['اسحب من الكومة، أو خد اللي على الأرض.', 'ورقة من عندك زي اللي على الأرض؟ دوس عليها وارميها.', 'أقل مجموع هو اللي بيكسب.', 'من رابع دور ليك تقدر تقول فركش.'][n] : '');
   }
   /* the card in the hand may also be carried to its place, or to the ground */
-  let drag = null; const heldAt = (x, y) => { const m = V.m, p = m.dr !== null && P.get(m.dr), [W, H] = size(); if (!p || !p.g || !p.g.n || p.fl) return null; const n = p.g.n, w = n.hp * CW / CH; return Math.abs(x - W / 2 - n.x) < w / 2 && Math.abs(H / 2 - y - n.y) < n.hp / 2 ? p : null; };
+  let drag = null; const inHand = () => { const m = V.m, z = m.pw && m.pw.k === 'peep' && m.pw.did[0]; return m.dr !== null ? m.dr : z ? m.h[z[0]][z[1]] : null; }, heldAt = (x, y) => { const c = inHand(), p = c !== null && P.get(c), [W, H] = size(); if (!p || !p.g || !p.g.n || p.fl) return null; const n = p.g.n, w = n.hp * CW / CH; return Math.abs(x - W / 2 - n.x) < w / 2 && Math.abs(H / 2 - y - n.y) < n.hp / 2 ? p : null; };
   const letGo = back => { const d = drag; drag = null; cv.style.cursor = ''; if (d && back) { const p = P.get(d.c), g = p && where(d.c); if (g) { p.g = g; p.fl = [{ dur: 0.24, ease: 'soft' }]; } } };
   cv.addEventListener('pointermove', e => { if (!on || !G || !D || !V) return; if (drag) { if (e.pointerId !== drag.id) return; const p = P.get(drag.c), [W, H] = size(); if (!p || !p.g || !p.g.n || !myTurn()) { drag = null; return; } if (!drag.on && len2(e.clientX - drag.x, e.clientY - drag.y) > 7) { drag.on = 1; ui.hint(''); } if (drag.on) { p.g = near(clamp(e.clientX - W / 2 + drag.ox, -W / 2, W / 2), clamp(H / 2 - e.clientY + drag.oy, -H / 2, H / 2), p.g.n.hp, { r: 0.045 }); const q = hit(e.clientX, e.clientY, 1); over = q ? q.key : null; } return; } if (e.pointerType === 'touch') return; const q = hit(e.clientX, e.clientY), k = q ? q.key : null; if (k !== over) { over = k; cv.style.cursor = k ? 'pointer' : ''; } if (!k && myTurn()) cv.style.cursor = heldAt(e.clientX, e.clientY) ? 'grab' : ''; });
-  cv.addEventListener('pointerdown', e => { if (!on || !G || !D || !V) return; sfx.start(); if (hurry()) return; if (e.button) { drop(); return; } if (!myTurn() || drag) return; const p = heldAt(e.clientX, e.clientY); if (p) { const [W, H] = size(); drag = { id: e.pointerId, c: V.m.dr, x: e.clientX, y: e.clientY, ox: p.g.n.x - (e.clientX - W / 2), oy: p.g.n.y - (H / 2 - e.clientY), on: 0 }; cv.style.cursor = 'grabbing'; try { cv.setPointerCapture(e.pointerId); } catch (z) {} return; } tap(hit(e.clientX, e.clientY)); over = null; });
+  cv.addEventListener('pointerdown', e => { if (!on || !G || !D || !V) return; sfx.start(); if (hurry()) return; if (e.button) { drop(); return; } if (!myTurn() || drag) return; const p = heldAt(e.clientX, e.clientY); if (p) { const [W, H] = size(); drag = { id: e.pointerId, c: inHand(), x: e.clientX, y: e.clientY, ox: p.g.n.x - (e.clientX - W / 2), oy: p.g.n.y - (H / 2 - e.clientY), on: 0 }; cv.style.cursor = 'grabbing'; try { cv.setPointerCapture(e.pointerId); } catch (z) {} return; } tap(hit(e.clientX, e.clientY)); over = null; });
   cv.addEventListener('pointerup', e => { if (!drag || e.pointerId !== drag.id) return; const d = drag, q = d.on && myTurn() ? hit(e.clientX, e.clientY, 1) : null; over = null; letGo(!q); if (q) tap(q); else hint(); });
   for (const k of ['pointercancel', 'lostpointercapture']) cv.addEventListener(k, e => { if (drag && e.pointerId === drag.id) { over = null; letGo(true); } });
   addEventListener('keydown', e => {
-    if (!on || !V || !D || !$('sheet').hidden || /INPUT|BUTTON/.test(e.target.tagName)) return; const enter = e.key === ' ' || e.key === 'Enter'; if (enter && hurry()) { e.preventDefault(); return; } if (e.key === 'Escape') { drop(); return; } if (!myTurn()) return; const l = targets();
+    if (!on || !V || !D || !$('sheet').hidden || /INPUT|BUTTON/.test(e.target.tagName)) return; const enter = e.key === ' ' || e.key === 'Enter'; if (enter && hurry()) { e.preventDefault(); return; } if (e.key === 'Escape') { drop(); return; } if (!myTurn()) return; const l = targets(), w = V.m.pw && V.m.pw.k === 'any' ? FK_ANY['1234567'.indexOf(e.key)] : null; if (w && fkCan(V.m, ME, w)) { send({ t: 'pick', w }); return; }
     /* the arrows walk over what may be touched; space takes it, or does the usual thing when nothing is chosen */
     if (/^Arrow/.test(e.key) && l.length) { e.preventDefault(); const i = l.findIndex(q => q.key === key), d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1; key = l[i < 0 ? (d > 0 ? 0 : l.length - 1) : (i + d + l.length) % l.length].key; over = key; dirty = true; return; }
     if (enter) { e.preventDefault(); const q = l.find(z => z.key === key); if (q) { over = null; tap(q); } else if (V.m.dr !== null) send({ t: 'toss' }); else if (!V.m.pw && !mode && sel === null) send({ t: 'draw' }); return; }
@@ -6281,16 +6371,25 @@ const fark = (() => {
   function acts() {
     const m = V && V.m, l = [], box = $('fka'); if (m && myTurn()) {
       const top = fkTop(m); if (mode && mode.id) l.push(['إلغاء', drop, 'thin']);
-      else if (m.pw) { l.push(['مش عايز', () => send({ t: 'skip' }), 'thin']); if (mode) l.push(['اختار من الأول', drop, 'thin']); }
-      else if (m.dr !== null) l.push([fkPow(m.dr) && fkAim(m, ME, { k: fkPow(m.dr), did: [] }).length ? 'ارميها واستخدمها' : 'ارميها', () => send({ t: 'toss' }), fkPow(m.dr) ? 'gold' : '']);
-      else if (sel !== null && top !== undefined) l.push([`ارميها على ${gapOf(top)}`, same1, 'gold'], ['لا، سيبها', drop, 'thin']); else if (mode && mode.k === 'take') l.push(['إلغاء', drop, 'thin']);
-      else { l.push(['اسحب', () => send({ t: 'draw' }), '']); if (top !== undefined) l.push([`خد ${gapOf(top)}`, () => tap({ k: 'ground', key: 'ground' }), 'thin']); if (mayCall()) l.push([askAt ? 'متأكد؟ دوس تاني' : 'فركش!', callIt, askAt ? 'hot' : 'gold']); }
+      else if (m.pw) { l.push([m.pw.k === 'peep' && m.pw.did.length ? 'سيبها مكانها' : m.pw.k === 'round' && m.pw.did.length ? 'كفاية' : 'مش عايز', () => send({ t: 'skip' }), 'thin']); if (mode) l.push(['اختار من الأول', drop, 'thin']); }
+      else if (m.dr !== null) l.push([fkPow(m.dr) && fkCan(m, ME, fkPow(m.dr)) ? 'ارميها واستخدمها' : 'ارميها', () => send({ t: 'toss' }), fkPow(m.dr) ? 'gold' : '']);
+      else if (sel !== null && top !== undefined) l.push(['أيوه، ارميها', same1, 'gold'], ['لا، سيبها', drop, 'thin']); else if (mode && mode.k === 'take') l.push(['إلغاء', drop, 'thin']);
+      else { l.push(['اسحب', () => send({ t: 'draw' }), '']); if (top !== undefined) l.push([`خد ${gapOf(top)}`, () => tap({ k: 'ground', key: 'ground' }), 'thin']); if (mayCall()) l.push([askAt ? (innerWidth < 425 ? 'متأكد؟' : 'متأكد؟ دوس تاني') : 'فركش!', callIt, askAt ? 'hot' : 'gold']); }
     }
     const k = l.map(q => q[0]).join('|'); if (k === actK) return; actK = k; box.replaceChildren(...l.map(([t, f, c]) => { const b = h('button', 'act ' + (c || ''), t); b.type = 'button'; b.addEventListener('click', () => { sfx.start(); if (f !== callIt) sfx.click(); f(); }); return b; }));
   }
   /* the name of the card in the hand and what it does */
   function label() {
-    const e = $('fkn'), m = V && V.m, c = D && D.dr, p = c !== null && c !== undefined && mine(D.who) ? P.get(c) : null, onK = !!(p && p.g && p.g.n && on && !slim()); let k = ''; if (onK) { const n = p.g.n, [W, H] = size(), w = fkPow(c); k = [Math.round(W / 2 + n.x), Math.round(H / 2 - n.y + n.hp / 2 + 9), c, w || ''].join(); } if (k === nameK) return; nameK = k; ui.vis(e, onK); if (!onK) return; const [x, y] = k.split(','), w = fkPow(c), v = fkVal(c); e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--fc', FKTONE[FKC[c]]); e.replaceChildren(h('b', '', w ? (FKC[c] > 10 ? FKNAME[FKC[c]] : 'لو رميتها') : v > 19 ? 'تقيلة أوي' : v < 1 ? 'كنز!' : 'رقم عادي'), h('span', '', w ? FKWHAT[w] : v > 19 ? 'ارميها بسرعة' : v < 1 ? 'خليها عندك' : v < 5 ? 'صغيرة وحلوة' : 'بدّلها بحاجة أكبر'));
+    const e = $('fkn'), z = seenOf(), c = D && D.dr !== null && D.dr !== undefined ? D.dr : z ? z.c : null, p = c !== null && mine(D.who) ? P.get(c) : null, onK = !!(p && p.g && p.g.n && on && !slim()); let k = ''; if (onK) { const n = p.g.n, [W, H] = size(); k = [Math.round(W / 2 + n.x), Math.round(H / 2 - n.y + n.hp / 2 + 9), c, z ? 1 : 0].join(); } if (k === nameK) return; nameK = k; ui.vis(e, onK); if (!onK) return; const [x, y] = k.split(','), w = fkPow(c), v = fkVal(c); e.style.left = x + 'px'; e.style.top = y + 'px'; e.style.setProperty('--fc', FKTONE[FKC[c]]);
+    e.replaceChildren(h('b', '', z ? 'ورقة ' + nameOf(z.of) : w ? (FKC[c] > 10 ? FKNAME[FKC[c]] : 'لو رميتها') : v > 19 ? 'تقيلة أوي' : v < 1 ? 'كنز!' : 'رقم عادي'), h('span', '', z ? 'تبدّلها ولا تسيبها؟' : w ? FKWHAT[w] : v > 19 ? 'ارميها بسرعة' : v < 1 ? 'خليها عندك' : v < 5 ? 'صغيرة وحلوة' : 'بدّلها بحاجة أكبر'));
+  }
+
+  /* ---------- «على كيفك»: the seven cards it can stand for, laid out to choose from ---------- */
+  const pickE = $('fkw'); let pickK = '';
+  function picker() {
+    const m = V && V.m, up = !!(m && m.pw && m.pw.k === 'any' && myTurn()), k = up ? FK_ANY.map(w => fkCan(m, ME, w) ? 1 : 0).join('') : ''; if (k === pickK) return; pickK = k; ui.vis(pickE, up); if (!up) return; $('banner').classList.remove('on');
+    if (!pickE.firstChild) { const big = makeCanvas(PW, PH); pickE.append(h('b', '', 'اختار حركة'), h('div', '', ...FK_ANY.map((w, i) => { const [n, face] = FKPICK[w], [cv, g] = makeCanvas(184, Math.round(184 * PH / PW)), b = h('button', '', cv, h('span', '', n)); big[0].width = PW; g.imageSmoothingQuality = 'high'; g.drawImage(texFark(FKC.indexOf(face), big), 0, 0, cv.width, cv.height); b.type = 'button'; b.style.setProperty('--i', i); b.addEventListener('click', () => { sfx.start(); sfx.click(); send({ t: 'pick', w }); }); return b; }))); }
+    [...pickE.querySelectorAll('button')].forEach((b, i) => { b.disabled = k[i] === '0'; }); sfx.whoosh(0, 0.6);
   }
 
   /* ---------- names ---------- */
@@ -6300,7 +6399,7 @@ const fark = (() => {
     const box = $('fks'); if (!V || !on || !D) return; const m = V.m, t = performance.now(), full = V.cfg.len === 'f', [W, H] = size(); for (const [id, s] of says) if (s.until < t) { says.delete(id); dirty = true; }
     if (dirty) {
       dirty = false; box.hidden = m.win >= 0 && !endAt && quiet(); box.replaceChildren(...order().map((id, i) => {
-        const p = (room.S || V).pl.find(q => q.id === id) || {}, foe = mode && mode.k === 'foe' && mode.foes.includes(id), e = h(foe ? 'button' : 'div', 'seat' + (id === ME ? ' me' : '') + (m.who === id && live() && !D.sum ? ' on' : '') + (foe ? ' pick' : '') + (D.call === id && !D.sum ? ' lock' : '')), info = full && slim() ? [] : [CARDW(fkLeft(D.h[id]))]; if (full) info.push(pts(m.sc[i] - (m.stop && !quiet() && m.res ? m.res.pts[i] : 0))); if (D.call === id && !D.sum) info[0] = 'قال فركش'; if (D.gu && D.gu[id]) info.push('عليه حارس'); if (p.on === 0) info.push('النت قاطع');
+        const p = (room.S || V).pl.find(q => q.id === id) || {}, foe = mode && mode.foes && mode.foes.includes(id), e = h(foe ? 'button' : 'div', 'seat' + (id === ME ? ' me' : '') + (m.who === id && live() && !D.sum ? ' on' : '') + (foe ? ' pick' : '') + (D.call === id && !D.sum ? ' said' : '')), info = full && slim() ? [] : [CARDW(fkLeft(D.h[id]))]; if (full) info.push(pts(m.sc[i] - (m.stop && !quiet() && m.res ? m.res.pts[i] : 0))); if (D.call === id && !D.sum) info[0] = 'قال فركش'; if (D.gu && D.gu[id]) info.push('عليه حارس'); if (p.on === 0) info.push('النت قاطع');
         e.style.setProperty('--sc', SEATCOL[i]); e.dataset.id = id; e.append(h('b', '', p.n || 'لاعب'), h('span', '', info.join('، '))); const s = says.get(id); if (s) e.append(h('i', 'say', s.t)); if (foe) { e.type = 'button'; e.addEventListener('click', () => { if (mode && mode.foes) tap({ k: 'card', p: id, i: 0 }); }); } return e;
       }));
     }
@@ -6341,7 +6440,7 @@ const fark = (() => {
   const skinOf = c => PX.use('fark', c.fb);
   function settle(S) {
     /* messages can overtake each other: the picture never goes back to an older table */
-    if (V && V.m && V.m.seed === S.m.seed && V.rev > S.rev) S = V; const m = S.m; V = S; soon = []; shut = null; blink(); finder(false); leader(0); D = clone(m); shown = JSON.stringify(m); D.look = D.up = null; D.peek = 0; if (m.stop) { D.open = new Set(m.order.flatMap(p => m.h[p].filter(c => c !== null))); D.sum = Object.fromEntries(m.order.map((p, i) => [p, m.res.sum[i]])); D.tagged = Object.fromEntries(m.order.map(p => [p, 1])); D.res = m.res; } else { D.open = null; D.sum = null; } tags(); layout(); document.body.classList.toggle('fkend', !!m.call && !m.stop); mood(); hand(); summary(m.stop && m.win < 0 && !queue.length);
+    if (V && V.m && V.m.seed === S.m.seed && V.rev > S.rev) S = V; const m = S.m; V = S; soon = []; shut = null; finder(false); leader(0); D = clone(m); shown = JSON.stringify(m); D.look = D.up = null; const z = seenOf(); blink(undefined, z && !mine(z.by) ? z.c : undefined); if (z && !mine(z.by) && !eyes.length) { const q = seat(z.by), [x, y] = spot(z.of, z.i); eyes.push({ from: z.by, x: q.x, y: q.y, tx: x, ty: y, c: z.c, t: 0 }); } D.peek = 0; if (m.stop) { D.open = new Set(m.order.flatMap(p => m.h[p].filter(c => c !== null))); D.sum = Object.fromEntries(m.order.map((p, i) => [p, m.res.sum[i]])); D.tagged = Object.fromEntries(m.order.map(p => [p, 1])); D.res = m.res; } else { D.open = null; D.sum = null; } tags(); layout(); document.body.classList.toggle('fkend', !!m.call && !m.stop); mood(); hand(); summary(m.stop && m.win < 0 && !queue.length);
     if (m.win >= 0) { if (!endAt && !hall.ended) finish(); return; } const k = m.seq + m.who; if (k !== lastTurn) { const turnK = m.who + m.rd + ':' + m.n[m.who]; lastTurn = k; if (!m.stop) { if (!m.call) G.turn(col(m.who)); else G.turn('#ff3326'); if (mine(m.who)) { if (turnK !== saidK) { saidK = turnK; m.call ? sfx.heart() : sfx.turn(); } document.title = room.offline ? 'بين الجيمات' : '● دورك، بين الجيمات'; } else { document.title = 'بين الجيمات'; if (m.call && turnK !== saidK) { saidK = turnK; sfx.heart(); } } } }
     hint(); acts(); if (mine(m.who) && !m.stop && m.dr === null && !m.pw && turnN !== m.rd + ':' + m.n[ME]) { turnN = m.rd + ':' + m.n[ME]; const n = store.get('seen.fark', 0); if (n < 4) store.set('seen.fark', n + 1); }
   }
@@ -6367,7 +6466,7 @@ const fark = (() => {
     if (!on || (!V && !queue.length)) { if (G) G.draw.clear(); if (D && D.pv) for (const p of P.values()) p.em = 1; return; } if (real > 1.5 && queue.length + (cur ? 1 : 0) > 0) { const l = [cur, ...queue].filter(Boolean), z = l[l.length - 1]; if (z.S0 || z.set) { cur = null; queue = []; if (z.fresh) open(z.S); P.clear(); clap = null; CB.o.visible = false; settle(z.S0 || z.S); } }
     for (const l of soon.splice(0)) { l.t -= dt; if (l.t > 0) soon.push(l); else l.f(); } advance(dt); fit(); refresh(); const lit = myTurn() ? new Set(targets().map(q => q.key)) : null;
     for (const p of [...P.values()]) { p.key = lit && lit.has('c' + p.id) ? 'c' + p.id : null; const eg = p.g ? (p.key && p.key === over ? 0.5 : p.key && p.key === sel ? 0.42 : p.fl && p.fl[0] && p.fl[0].g ? p.fl[0].g.em || 0 : p.g.em || 0) : 0; p.em = Math.abs(p.em - eg) < 0.004 ? eg : lerp(p.em, eg, 1 - Math.exp(-dt * 11)); step(p, dt); }
-    for (const e of eyes) e.t += dt; board(dt); PA.update(dt); TR.update(dt); beam(dt); G.draw.clear(); if (D && !D.pv) marks(dt); seats(); tagRow(); label(); if (endAt && performance.now() > endAt) { endAt = 0; tags(); ui.end(endInfo); } view();
+    for (const e of eyes) e.t += dt; board(dt); PA.update(dt); TR.update(dt); beam(dt); G.draw.clear(); if (D && !D.pv) marks(dt); seats(); tagRow(); label(); picker(); if (endAt && performance.now() > endAt) { endAt = 0; tags(); ui.end(endInfo); } view();
   }
   let camNow = store.get('fcam', 'std');
   function view() {
@@ -6376,7 +6475,7 @@ const fark = (() => {
     if (iPlay() && G.cam.still) { const q = seat(ME), b = Math.round(innerHeight - G.project(0, topOf(ME), 0)[1] + 6); if (b !== hintB) { hintB = b; document.documentElement.style.setProperty('--fkh', b + 'px'); } document.body.classList.toggle('fkN', !bar() && (innerHeight < 470 || G.project(q.x - CW * q.s * 2.2, q.y - CH * q.s * 0.54, 0)[0] < 262)); }
   } let hintB = 0;
   return {
-    set G(g) { init(g); }, get V() { return V; }, get D() { return D; }, get on() { return on; }, set on(v) { on = v; if (!v) { mode = null; over = sel = key = null; cv.style.cursor = ''; $('fks').replaceChildren(); $('fka').replaceChildren(); actK = ''; ui.vis($('fkn'), false); nameK = ''; summary(false); document.body.classList.remove('fkend', 'fkcam', 'fkpeek'); if (G) { G.cam.view = null; shine(0); G.st.spot = 0; G.st.dark = 0; } } fit(); }, state, shot, update, preview,
+    set G(g) { init(g); }, get V() { return V; }, get D() { return D; }, get on() { return on; }, set on(v) { on = v; if (!v) { mode = null; over = sel = key = null; cv.style.cursor = ''; $('fks').replaceChildren(); $('fka').replaceChildren(); actK = ''; ui.vis($('fkn'), false); nameK = ''; ui.vis(pickE, false); pickK = ''; summary(false); document.body.classList.remove('fkend', 'fkcam', 'fkpeek'); if (G) { G.cam.view = null; shine(0); G.st.spot = 0; G.st.dark = 0; } } fit(); }, state, shot, update, preview,
     show(v) { if (!PX) return; PX.group.visible = v; if (!v) { CB.o.visible = PA.o.visible = TR.o.visible = HA.o.visible = false; } }, reset() { queue = []; cur = null; V = null; D = null; wipe(); lastTurn = saidK = turnN = ''; mode = null; summary(false); }, nextCam() { const l = ['std', 'low', 'top']; camNow = l[(l.indexOf(camNow) + 1) % 3]; store.set('fcam', camNow); dirty = true; ui.toast({ std: 'منظر الترابيزة', low: 'منظر المكان', top: 'من فوق' }[camNow], null, 1100); },
     get busy() { if (cur || queue.length || soon.length || clap || (PA && PA.on) || (TR && TR.on)) return true; for (const p of P.values()) if (p.fl || p.hop || p.wait > 0) return true; return false; }, mine: myTurn, targets, tap, hit, send, hurry, spot, seat, where, get queue() { return queue; }, get cur() { return cur; }, get mode() { return mode; }, get sel() { return sel; }, get over() { return over; }, get P() { return P; }, get cam() { return camNow; }, get clap() { return clap; }, get lamp() { return lamp; }, deckAt, gndAt, tagE: () => tagE,
   };
