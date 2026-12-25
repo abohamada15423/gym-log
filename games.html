@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وسلم وثعبان وبوكر وبصرة وآخر كارت ودومنة ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202612240233 1 0.170.0">
+<meta name="beyn" content="202612250204 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,9 +76,9 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .col{grid-area:col;display:flex;flex-direction:column;justify-content:safe center;gap:calc(var(--gap) + 3px);padding:0 var(--pad) 12px 8px;overflow:hidden auto;scrollbar-width:none}
 .col>*{flex:none}
 .head h2{margin:0;font:400 var(--big)/1.16 Rakkas,serif;text-shadow:3px 4px 0 var(--g,#b3281a);white-space:nowrap}
-.head p{text-wrap:balance;margin:3px 0 0;font-size:15px;line-height:1.45;color:rgba(246,239,221,.86)}
+.head p{text-wrap:balance;white-space:pre-line;margin:3px 0 0;font-size:15px;line-height:1.45;color:rgba(246,239,221,.86)}
 .opts,.play,.folk{display:grid;gap:var(--gap)}
-.solo{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) 8px}.solo .alt{padding-inline:8px;font-size:15px;white-space:nowrap}.solo.three #vsTwo{grid-column:1/-1}
+.solo{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) 8px}.solo .alt{padding-inline:8px;font-size:15px;white-space:nowrap}.solo.three #vsTwo{grid-column:1/-1}.solo.pairs{grid-template-columns:minmax(0,.6fr) minmax(0,1fr)}.solo.pairs .seg button{font-size:14px;padding-inline:3px}
 #joinF .field{flex:1.7;text-align:center}
 /* the games, standing on the rail of the table */
 .games{grid-area:games;display:flex;gap:clamp(5px,.95vw,12px);padding:12px var(--pad) calc(13px + env(safe-area-inset-bottom));background:linear-gradient(#34190d,#1f0e07 55%,#140803);box-shadow:inset 0 2px 0 rgba(222,170,84,.62),inset 0 5px 0 rgba(255,214,150,.07),0 -12px 34px rgba(0,0,0,.5)}
@@ -135,7 +135,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .way{flex:none;font-size:12.5px;font-weight:500;color:var(--dim)}.way:empty{display:none}#ways p{margin:0;white-space:pre-line;font-size:15px}
 .tm button{min-height:36px;border-radius:10px;background:rgba(246,239,221,.12);font-weight:700;font-size:14.5px}.tm button:disabled{background:none;color:var(--dim);font-weight:600}
 @media(hover:hover){.tm button:not(:disabled):hover,.chair.plus:hover{background:rgba(246,239,221,.2)}}
-.chairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.chairs.duel>.chair:not(.plus){grid-column:1/-1}
+.chairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 8px}.chairs.duel>.chair:not(.plus),.chairs>.pair,.chairs>.net{grid-column:1/-1}.chairs>.net{text-align:center}
 .chair{--sc:var(--ivory);display:flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 6px;border-radius:11px;font-weight:700;background:linear-gradient(to left,color-mix(in srgb,var(--sc) 42%,#0b0604),color-mix(in srgb,var(--sc) 14%,#0b0604) 78%);box-shadow:inset -5px 0 0 var(--sc);white-space:nowrap;padding-inline-start:15px}
 .chair>span{overflow:hidden;text-overflow:ellipsis}.chair .way{margin-inline-start:auto}
 .chair.plus{padding-inline:8px;justify-content:center;background:rgba(246,239,221,.08);box-shadow:inset 0 0 0 1px var(--line);font-weight:600;font-size:15px}.chair.yes{box-shadow:inset 0 0 0 2px var(--ivory)}
@@ -378,6 +378,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .opts{align-items:start}#lobby .opts{grid-template-columns:1fr 1fr}#lobby [data-k=clock],#lobby [data-k=tc]{grid-column:1/-1}
 @media(max-width:640px) and (min-aspect-ratio:19/20){.deck.tighter{--see:38px;--gap:5px}.tighter .head h2{font-size:28px}#lobby.tighter .opts{grid-template-columns:repeat(3,minmax(0,1fr))}#lobby.tighter [data-k=clock]{grid-column:auto}#lobby.tighter [data-k=tc]{grid-column:span 2}#lobby.tighter .seg button{font-size:11.5px;padding-inline:1px;gap:3px}#lobby.tighter .seg svg{width:12px;height:12px}.tighter .games{padding-block:7px 8px}.tighter .play{padding-bottom:7px}.tighter .chair{height:29px}}
 @media(max-width:360px){.chip{font-size:12.5px}}
+@media(max-width:360px){.solo.pairs .seg button{font-size:12.5px;padding-inline:1px}.solo.pairs .alt{font-size:13px;padding-inline:3px}}
 </style>
 </head>
 <body>
@@ -1082,7 +1083,7 @@ Object.assign(AB, {
   shield: { n: 'درع',        k: 'me',  d: 'أول سحب أو وقفة جاية عليك ما تأثرش فيك.' },
   dump:   { n: 'ارمي اللون', k: 'me',  d: 'ترمي كل ورقك اللي من اللون الحالي مرة واحدة.' },
   joker:  { n: 'جوكر',       k: 'me',  d: 'تنزّل أي حجر على أي طرف حتى لو مش راكب.' },
-  feed:   { n: 'اسحب له',    k: 'opp', d: 'اللي بعدك ياخد حجرين زيادة.' },
+  feed:   { n: 'اسحب له',    k: 'opp', d: 'اللي بعدك ياخد حجرين من الأرض. ولو مفيش أرض، ياخد أتقل حجر معاك.' },
   bolt:   { n: 'قفل طرف',    k: 'opp', d: 'تقفل طرف في وش اللي بعدك دوره الجاي.', pick: 'end' },
 });
 const ABG = { pool: AB_IDS, basra: ['peek', 'trade', 'steal', 'sweep', 'skip'], last: ['peek', 'hands', 'rain', 'shield', 'dump'], domino: ['peek', 'trade', 'joker', 'feed', 'bolt'] };
@@ -1233,9 +1234,13 @@ const LAST = {
   },
 };
 
-/* ---------- Dominoes: 28 tiles ---------- */
+/* ---------- Dominoes: 28 tiles ----------
+   Two players take seven each and draw from the rest. Three leave the double blank out of the game and share all the others,
+   nine each, everyone for himself. Four take seven each, in two teams or everyone for himself. */
 const DT28 = (() => { const l = []; for (let a = 0; a < 7; a++) for (let b = a; b < 7; b++) l.push([a, b]); return l; })();
 const pips = l => l.reduce((s, c) => s + DT28[c][0] + DT28[c][1], 0);
+/* the tiles that are in this game: tile 0 is the double blank */
+const domSet = m => m.order.length === 3 ? range(28).slice(1) : range(28);
 /* which ends take this tile: 0 the start of the line, 1 its end */
 function domEnds(m, c) {
   if (m.must !== null && m.must !== undefined && c !== m.must) return []; if (!m.tb.length) return [1]; const [a, b] = DT28[c], out = [];
@@ -1249,7 +1254,7 @@ const joker = (m, p) => (m.cards[p] || []).includes('joker');
 /* nothing to play and nothing worth drawing: this player can only pass */
 const domStuck = (m, pid) => !domCan(m, pid) && (!m.st.length || domShut(m));
 function domRound(S, m, rnd, starter) {
-  const st = shuffle(range(28), rnd); for (const p of m.order) m.h[p] = st.splice(-7); m.st = st; m.tb = []; m.en = [-1, -1]; m.mid = 0; m.ps = 0; m.lk = -1; m.lkBy = null; m.stop = 0; m.res = null; m.fx = {}; m.act = null; m.must = null;
+  const st = shuffle(domSet(m), rnd), each = m.order.length === 3 ? 9 : 7; for (const p of m.order) m.h[p] = st.splice(-each); m.st = st; m.tb = []; m.en = [-1, -1]; m.mid = 0; m.ps = 0; m.lk = -1; m.lkBy = null; m.stop = 0; m.res = null; m.fx = {}; m.act = null; m.must = null;
   if (starter) m.who = starter; else {
     let bs = -1; for (const p of m.order) for (const c of m.h[p]) { const [a, b] = DT28[c], s = (a === b ? 100 : 0) + a + b + b * 0.01; if (s > bs) { bs = s; m.who = p; m.must = c; } }
   }
@@ -1292,7 +1297,7 @@ const DOMINO = {
   },
   auto(S, m, pid) { const c = m.h[pid].find(q => domEnds(m, q).length); return c !== undefined ? { t: 'play', c, e: domEnds(m, c)[0] } : domStuck(m, pid) ? { t: 'pass' } : { t: 'draw' }; },
   bot(S, m, pid) {
-    let best = -1e9, a = null; const h = m.h[pid], has = v => h.filter(c => DT28[c].includes(v)).length, out = new Set(m.tb.map(q => q[0])), hid = range(28).filter(c => !out.has(c) && !h.includes(c));
+    let best = -1e9, a = null; const h = m.h[pid], has = v => h.filter(c => DT28[c].includes(v)).length, out = new Set(m.tb.map(q => q[0])), hid = domSet(m).filter(c => !out.has(c) && !h.includes(c));
     /* would closing the line pay? It knows its own count, and takes the tiles it cannot see at their average */
     const pays = c => { const avg = pips(hid) / (hid.length || 1), side = m.sc.map((_, s) => m.order.reduce((t, p) => t + (sideOf(m, p) !== s ? 0 : p === pid ? pips(h) - pips([c]) : m.h[p].length * avg), 0)), me = side.splice(sideOf(m, pid), 1)[0]; return me < Math.min(...side); };
     for (const c of h) for (const e of domEnds(m, c)) {
@@ -2195,7 +2200,7 @@ const FLOAT = window.name === 'beyn', takeMove = () => { const m = store.get('mo
 const ME = (() => { try { if (MOVED && MOVED.id) sessionStorage.setItem('bg.id', MOVED.id); let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 14);
 /* goes up when the rules or the messages change. A page is always the newest one, an installed program may not be */
-const VERSION = 5;
+const VERSION = 6;
 const TEAM_MAX = 4;
 const BOTS = ['عم سيد', 'أم حسن', 'حمادة', 'الكابتن', 'زيزو', 'نانا'];
 
@@ -2238,7 +2243,9 @@ const room = (() => {
   function wind(extra = 0) { calm = now() + extra; deadline = calm + budget(); }
 
   /* ---- keeper side ---- */
-  function push(extra = {}, local = {}) { S.rev++; send(extra); fire('state', S, { ...extra, ...local }); }
+  /* two against two needs two on each side: somebody left, or the last game had other teams */
+  function level() { if (live() || isPool()) return; const l = seated(), a = teamList(S, 0).length; if (Math.abs(2 * a - l.length) > 1) l.forEach((p, i) => { p.t = i % 2; }); }
+  function push(extra = {}, local = {}) { level(); S.rev++; send(extra); fire('state', S, { ...extra, ...local }); }
   function send(extra = {}) { lastSt = now(); if (net) net.send({ k: 'st', S, l: left(), ...extra }); }
   function smaller() {
     const a = teamList(S, 0).length, b = teamList(S, 1).length; if (a + b >= SEATS[S.cfg.game]) return -1;
@@ -4164,7 +4171,12 @@ const LENS2 = { chess: ['', ''], poker: ['6 أدوار', 'لآخر واحد'], s
 const LENS = { chess: ['', ''], poker: ['سريع، 6 أدوار', 'لحد آخر واحد'], snakes: ['سريعة، 64 خانة', 'كبيرة، 100 خانة'], pool: ['سريع، 9 كور', 'كامل، 15 كورة'], basra: ['دور واحد', 'لحد 101'], last: ['جولة واحدة', 'أول 3 جولات'], domino: ['جولة واحدة', 'لحد 101'] };
 const LEVELS = ['سهل', 'وسط', 'صعب'];
 /* one line about each game, and how many it takes */
-const ABOUT = { pool: 'صفّي كورك وبعدها السودا. من 2 لـ 8 لعيبة.', chess: 'اتنين قصاد بعض، وكل واحد بوقته.', snakes: 'ارمي الزهر واوعى راس الثعبان. من 2 لـ 6 لعيبة.', poker: 'فيش وهمي، وأحسن إيد تاخد البوت. من 2 لـ 6.', basra: 'لمّ ورق الترابيزة، والولد يقشّها كلها. من 2 لـ 4 لعيبة.', last: 'نفس اللون أو نفس الرقم، وأول واحد يخلّص يكسب. من 2 لـ 6 لعيبة.', domino: 'ركّب على الطرفين، ولو قفلت الأقل نقط يكسب. من 2 لـ 4 لعيبة.' };
+const ABOUT = { pool: 'صفّي كورك وبعدها السودا. من 2 لـ 8 لعيبة.', chess: 'اتنين قصاد بعض، وكل واحد بوقته.', snakes: 'ارمي الزهر واوعى راس الثعبان. من 2 لـ 6 لعيبة.', poker: 'فيش وهمي، وأحسن إيد تاخد البوت. من 2 لـ 6.', basra: 'لمّ ورق الترابيزة، والولد يقشّها كلها. من 2 لـ 4 لعيبة.', last: 'نفس اللون أو نفس الرقم، وأول واحد يخلّص يكسب. من 2 لـ 6 لعيبة.', domino: 'ركّب على الطرفين، ولو قفلت الأقل يكسب.' };
+/* the games four can also play two against two */
+const PAIRS = ['basra', 'domino'];
+/* what the number of players changes in dominoes */
+const DEAL = { 2: 'اتنين: 7 ورق لكل واحد، والباقي أرض.', 3: 'تلاتي: من غير البلاطة، و9 ورق لكل واحد.', 4: 'رباعي: 7 ورق لكل واحد، وكل واحد لوحده.', t: 'تيمات: 2 ضد 2، و7 ورق لكل واحد.' };
+const FOURS = { 2: 'اتنين', 3: 'تلاتي', 4: 'رباعي', t: 'تيمات' };
 const ARRANGE = ['ترتيب الورق', 'اسحب الورقة يمين أو شمال وسيبها في المكان اللي تحبه. لو سحبتها للترابيزة تتلعب'];
 const HOWTO = {
   poker: [['الفكرة', 'معاك ورقتين لوحدك، وعلى الترابيزة 5 للكل. أحسن 5 من السبعة ياخدوا البوت'], ['دورك', 'تشيك لو مفيش رهان، كول تكمّل، ريز تعلّي، وفولد تنسحب'], ['الأقوى', 'رويال فلوش، ستريت فلوش، أربعة، فول هاوس، فلوش، ستريت، تلاتة، زوجين، زوج'], ['البلايندز', 'اتنين بيحطوا قبل التوزيع، والمبلغ بيزيد كل كام دور'], ['المكسب', 'السريع: الأغنى بعد 6 أدوار. والتاني: لحد ما واحد ياخد كل الفيش. كله فيش وهمي'], ...(TOUCH ? [] : [['الكيبورد', 'F فولد، C تشيك أو كول، R ريز، والأسهم تغيّر المبلغ']])],
@@ -4174,7 +4186,7 @@ const HOWTO = {
   basra: [['اللمّ', 'الورقة بتلمّ اللي زيها، أو أي ورق مجموعه قيمتها'], ['الولد والكومي', 'الولد و7 الديناري بيقشوا الترابيزة كلها'], ['البصرة', 'لو لمّيت كل اللي على الترابيزة بورقة عادية: 10 نقط'], ['الحساب', 'الأكتر ورق 30، والآس والولد 1، و2 السباتي 2، و10 الديناري 3'], ARRANGE],
   chess: [['اللعب', 'دوس على القطعة وبعدها على الخانة، أو اسحبها. الترقية بتختارها'], ['الوقت', 'لكل لاعب وقته، وكل دور بيزوّد ثانيتين. اللي وقته يخلص يخسر'], ['بالقدرات', 'مفيش كش مات: اللي ياكل الملك يكسب. قدرة واحدة في الدور، ودورها ما ينفعش ياكل الملك. اللي يخسر قطعة كبيرة ياخد كارت'], ['التعادل', 'باتفاقكم، أو مفيش نقلة، أو نفس الوضع 3 مرات، أو 50 نقلة من غير أكل'], ['الكاميرا', 'الزرار بيغيّر المنظر، ومنه رسم مسطح من فوق للشباك الصغير']],
   last: [['اللعب', 'نفس اللون أو نفس الرقم أو ورقة لون'], ['اسحب 2 و4', 'بيتراكموا: رد بزيها أو اسحب المجموع كله'], ['آخر كارت', 'دوس الزرار لما يفضل معاك اتنين، قبل ما حد يمسكك وتسحب 2'], ['المكسب', 'أول واحد يخلّص ورقه'], ARRANGE],
-  domino: [['اللعب', 'ركّب حجر على أي طرف من الطرفين'], ['مفيش حجر يركب؟', 'اسحب من الأرض لحد ما يركب، ولو الأرض فضيت تمرّر'], ['القفلة', 'أول ما يبقى مفيش حجر يركب على أي طرف، بنعد النقط والأقل يكسب. ولو فريقين بنجمع نقط كل اتنين'], ['الحساب', 'اللي يكسب ياخد مجموع نقط الباقيين'], ['ترتيب الأحجار', 'اسحب الحجر يمين أو شمال وسيبه في المكان اللي تحبه. لو سحبته للترابيزة يتلعب']],
+  domino: [['اللعب', 'ركّب حجر على أي طرف من الطرفين'], ['اتنين', '7 ورق لكل واحد والباقي أرض. مفيش حجر يركب؟ اسحب لحد ما يركب'], ['تلاتي', 'من غير البلاطة، و9 ورق لكل واحد، وكل واحد لوحده'], ['رباعي', '7 ورق لكل واحد، تيمات أو كل واحد لوحده. في التلاتي والرباعي مفيش أرض، فاللي ماعهوش يمرّر'], ['القفلة', 'أول ما يبقى مفيش حجر يركب على أي طرف، بنعد النقط والأقل يكسب. ولو فريقين بنجمع نقط كل اتنين'], ['الحساب', 'اللي يكسب ياخد مجموع نقط الباقيين'], ['ترتيب الأحجار', 'اسحب الحجر يمين أو شمال وسيبه في المكان اللي تحبه. لو سحبته للترابيزة يتلعب']],
 };
 
 const ui = (() => {
@@ -4188,7 +4200,7 @@ const ui = (() => {
   /* the button on the table itself: where it stands now, and the way to change it */
   const lookAt = (root, c) => { const pc = PLACES[c.pc] ? c.pc : c.mode === 'power' ? 'neon' : 'hall', b = root.querySelector('.look'), key = c.pc + pc; if (b.dataset.k === key) return; b.dataset.k = key; const i = h('img'); i.alt = ''; i.src = THUMBS[pc]; b.replaceChildren(h('span', '', h('b', '', 'المكان والشكل'), h('small', '', c.pc === 'rand' ? 'مفاجأة كل جيم' : PLACES[pc])), i); };
   /* the name of the game over its settings; it drops in when the game changes */
-  const head = (root, k, title, text) => { const e = root.querySelector('.head'), was = e.dataset.g; if (was === k) return; e.dataset.g = k; e.className = 'head g-' + k; setTxt(e.querySelector('h2'), title); const p = e.querySelector('p'); if (p) setTxt(p, text || ''); if (was) { void e.offsetWidth; e.classList.add('new'); } };
+  const head = (root, k, title, text) => { const e = root.querySelector('.head'), was = e.dataset.g; if (was === k) { const p = e.querySelector('p'); if (p && p.textContent !== (text || '')) setTxt(p, text || ''); return; } e.dataset.g = k; e.className = 'head g-' + k; setTxt(e.querySelector('h2'), title); const p = e.querySelector('p'); if (p) setTxt(p, text || ''); if (was) { void e.offsetWidth; e.classList.add('new'); } };
   const chip = (v, name, art, on) => { const b = h('button', 'chip', art, h('span', '', name)); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', String(!!on)); return b; };
   /* outline of a table, drawn from the same numbers the physics uses */
   const outlineArt = pts => { const m = Math.max(...pts.flat().map(Math.abs)); return svg(`<polygon points="${pts.map(p => (24 + p[0] / m * 20).toFixed(1) + ',' + (24 - p[1] / m * 20).toFixed(1)).join(' ')}" fill="currentColor" fill-opacity=".2"/>`, '0 0 48 48'); };
@@ -4220,11 +4232,11 @@ const ui = (() => {
     gameKind(k, g) { document.body.classList.toggle('pokergame', !!k && g === 'poker'); vis($('hud'), k === 'pool'); vis($('tb'), k === 'cards'); vis($('ch'), k === 'chess'); vis($('sk'), k === 'snakes'); vis($('common'), !!k); document.body.classList.toggle('cardgame', k === 'cards'); document.body.classList.toggle('chessgame', k === 'chess'); document.body.classList.toggle('snakegame', k === 'snakes'); },
     tiles() { document.querySelectorAll('.games').forEach(g => g.replaceChildren(...Object.keys(GNAME).map(k => { const i = h('img'); i.alt = ''; i.draggable = false; i.src = PICS[k]; const b = h('button', '', i, h('span', '', GNAME[k])); b.type = 'button'; b.dataset.v = k; b.setAttribute('aria-label', GNAME[k]); return b; }))); $('cols').replaceChildren(...LCOL.map((c, i) => { const b = h('button', '', LNAME[i]); b.type = 'button'; b.style.background = c; return b; })); },
     menu(c) {
-      const m = $('menu'), ch = c.game === 'chess', code = $('mk').dataset.code; api.turns++; segs(m, c); lens(m, c); times(m, ch); vis($('vsTwo'), c.game === 'pool' || ch); vis($('many'), c.game !== 'pool'); m.querySelector('.solo').classList.toggle('three', ch); lookAt(m, c);
-      if (code) head(m, 'link', 'صاحبك مستنيك', store.get('name', '') ? 'دوس وادخل الأوضة معاه.' : 'اكتب الاسم اللي هيشوفوه، وادخل الأوضة.'); else head(m, c.game, GNAME[c.game], ABOUT[c.game]);
+      const m = $('menu'), ch = c.game === 'chess', code = $('mk').dataset.code; api.turns++; segs(m, c); lens(m, c); times(m, ch); vis($('vsTwo'), c.game === 'pool' || ch); vis($('many'), c.game !== 'pool'); m.querySelector('.solo').classList.toggle('three', ch); m.querySelector('.solo').classList.toggle('pairs', PAIRS.includes(c.game)); lookAt(m, c);
+      if (code) head(m, 'link', 'صاحبك مستنيك', store.get('name', '') ? 'دوس وادخل الأوضة معاه.' : 'اكتب الاسم اللي هيشوفوه، وادخل الأوضة.'); else head(m, c.game, GNAME[c.game], ABOUT[c.game] + (c.game === 'domino' ? '\n' + DEAL[store.get('n.domino', 2)] : ''));
       /* the name stands by the door until there is one; afterwards it moves up to the corner */
       const who = m.querySelector('.nick'), door = code || !store.get('name', ''), home = m.querySelector(door ? '.play' : '.mast'); if (who.parentNode !== home && !who.contains(document.activeElement)) door ? home.prepend(who) : home.children[0].after(who);
-      if (c.game !== 'pool') { const n = store.get('n.' + c.game, 2), l = ch ? [1, 2, 3] : SEATS[c.game] > 4 ? [2, 3, 4, 6] : [2, 3, 4]; $('many').setAttribute('aria-label', ch ? 'مستوى الكمبيوتر' : 'عدد اللعيبة'); $('many').replaceChildren(...(ch ? [] : [h('em', '', 'لعيبة')]), ...l.map(v => { const b = h('button', '', ch ? LEVELS[v - 1] : String(v)); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', String(v === n)); if (!ch) b.setAttribute('aria-label', v + ' لعيبة'); return b; })); }
+      if (c.game !== 'pool') { const n = store.get('n.' + c.game, 2), l = ch ? [1, 2, 3] : SEATS[c.game] > 4 ? [2, 3, 4, 6] : [2, 3, 4, 't']; $('many').setAttribute('aria-label', ch ? 'مستوى الكمبيوتر' : 'عدد اللعيبة'); $('many').replaceChildren(...(ch || PAIRS.includes(c.game) ? [] : [h('em', '', 'لعيبة')]), ...l.map(v => { const b = h('button', '', ch ? LEVELS[v - 1] : PAIRS.includes(c.game) ? FOURS[v] : String(v)); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', String(v === n)); if (!ch) b.setAttribute('aria-label', v === 't' ? '4 لعيبة، 2 ضد 2' : v + ' لعيبة'); return b; })); }
     },
     /* a room that has not answered yet */
     seek(code) { const l = $('lobby'); api.turns++; l.classList.add('seek'); head(l, 'link', 'لحظة واحدة'); setTxt($('rc'), code.toUpperCase()); $('st').disabled = true; setTxt($('st'), 'بيدوّر على الأوضة…'); },
@@ -4235,9 +4247,12 @@ const ui = (() => {
         const box = $('lobby').querySelector('.tm.t' + t), l = teamList(S, t), ul = box.querySelector('ul'); ul.replaceChildren(...l.map(p => h('li', p.id === ME ? 'me' : '', h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), label(p)))); if (!l.length) { const e = h('li', '', 'لسه فاضي'); e.style.opacity = 0.55; ul.append(e); }
         const b = box.querySelector('button'), mine = me && me.t === t; b.disabled = mine || l.length >= TEAM_MAX; setTxt(b, mine ? 'انت هنا' : l.length >= TEAM_MAX ? 'الفريق كامل' : 'انزل مع ' + TNAME[t]);
       } else {
-        const pairs = c.game === 'basra' || c.game === 'domino', duo = c.duo && pairs && seated.length === 4 && teamList(S, 0).length === 2, box = $('chairs'), max = SEATS[c.game], duel = box.classList.toggle('duel', max === 2), act = (t, w, cls) => { const b = h('button', 'chair ' + (cls || 'plus'), t); b.type = 'button'; b.addEventListener('click', () => { sfx.start(); sfx.click(); room.ask(w); }); return b; };
+        const pairs = PAIRS.includes(c.game), duo = c.duo && pairs && seated.length === 4 && teamList(S, 0).length === 2, box = $('chairs'), max = SEATS[c.game], duel = box.classList.toggle('duel', max === 2), act = (t, w, cls) => { const b = h('button', 'chair ' + (cls || 'plus'), t); b.type = 'button'; b.addEventListener('click', () => { sfx.start(); sfx.click(); room.ask(w); }); return b; };
         box.replaceChildren(...seated.map((p, i) => { const e = h('div', 'chair' + (p.id === ME ? ' me' : ''), h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), p.bot ? (p.lv ? h('small', 'way', LEVELS[p.lv - 1]) : null) : label(p)); e.style.setProperty('--sc', SEATCOL[duo ? p.t : i]); if (p.bot) { const x = act('', { op: 'bot', id: p.id }, 'x'); x.setAttribute('aria-label', 'شيل ' + p.n); x.append(svg('<path d="M18 6 6 18M6 6l12 12"/>')); e.append(x); } return e; }), seated.length < max ? act('ضيف كمبيوتر', { op: 'bot', lv: store.get('n.chess', 2) }) : '', me && me.t < 0 ? (seated.length < max ? act('اقعد العب', { op: 'team', t: teamList(S, 0).length <= teamList(S, 1).length ? 0 : 1 }) : '') : act('اتفرج بس', { op: 'team', t: -1 }));
-        if (pairs && seated.length === 4) { box.append(act(c.duo ? 'شركاء: 2 ضد 2' : 'كل واحد لوحده', { op: 'cfg', c: { duo: c.duo ? 0 : 1 } }, 'plus' + (c.duo ? ' yes' : ''))); if (c.duo) box.append(act('لخبط الشركاء', { op: 'mix' })); }
+        if (pairs && seated.length === 4) {
+          if (c.duo) box.append(act('لخبط التيمات', { op: 'mix' })); const g = h('div', 'seg pair'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'تيمات ولا كل واحد لوحده');
+          for (const [v, t] of [[1, 'تيمات، 2 ضد 2'], [0, 'كل واحد لوحده']]) { const b = h('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(!!c.duo === !!v)); b.addEventListener('click', () => { sfx.start(); sfx.click(); room.ask({ op: 'cfg', c: { duo: v } }); }); g.append(b); } box.append(g);
+        } else if (c.game === 'domino' && DEAL[seated.length]) box.append(h('p', 'net', DEAL[seated.length]));
       }
       const sp = S.pl.filter(p => p.t < 0).map(p => p.n); setTxt($('spec'), sp.length ? 'بيتفرجوا: ' + sp.join('، ') : ''); vis($('spec'), sp.length > 0);
       if (pool) { const miss = [0, 1].find(t => !teamList(S, t).some(p => p.on)); $('st').disabled = miss !== undefined; setTxt($('st'), miss === undefined ? 'ابدأ الجيم' : 'مستنيين حد ينزل مع ' + TNAME[miss]); }
@@ -4822,7 +4837,9 @@ const table = (() => {
   const say = (id, t, ms = 1700) => { says.set(id, { t, until: performance.now() + ms }); dirty = true; };
   /* where a player sits: this player at the near edge, the others clockwise along the far side */
   const ARC = { 2: [90], 3: [146, 34], 4: [180, 90, 0], 5: [188, 126, 54, -8], 6: [192, 141, 90, 39, -12] };
-  function seatDir(k, n) { const a = (k ? (n === 3 && tall() ? [117, 63] : ARC[n])[k - 1] : -90) * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }
+  /* a row of tiles is much wider than a fan of cards: the neighbours sit further up the table, where the whole row is in the window */
+  const ROW = { 3: [138, 124, 1, 0.6], 4: [143, 142, 0.94, 0.62] };
+  function seatDir(k, n) { const w = isDom() && ROW[n] && ROW[n][tall() ? 1 : 0], a = (!k ? -90 : w ? (n === 3 ? [w, 180 - w] : [w, 90, 180 - w])[k - 1] : (n === 3 && tall() ? [117, 63] : ARC[n])[k - 1]) * Math.PI / 180; return [Math.cos(a), Math.sin(a)]; }
   function seatAt(k, n) { const [x, y] = seatDir(k, n), b = G.board; return tall() ? [x * 0.31, isPk() && y < 0.5 ? Math.min(-0.2, y * 0.6 - 0.085) : y * 0.6] : [x * (b.hx - 0.13), y * (b.hy - 0.13)]; }
 
   /* put every card where D says it is */
@@ -4833,7 +4850,7 @@ const table = (() => {
     const deal = o.deal ? id => (o.deal(id)) : () => 0;
     order().forEach(pid => {
       const k = rel(pid), h = D.h[pid] || [], me = pid === ME && iPlay() && !(D.win >= 0) && !(isPk() && D.fd[ME]), peek = D.fx && D.fx.peek && D.fx.peek.by === ME && D.fx.peek.of === pid; if (me) { if (press && !h.includes(press.c)) loose(); mineIn(h).forEach((c, i) => { seen.add(c); const p = piece(c); if (p.zone !== 'me') { goal(p, 'me', p.o.position, p.o.quaternion, { ...o, dur: 0.46, arc: 0.05, wait: deal(c), em: 1 }); } p.hi = i; }); return; } if (isPk()) return;
-      const [sx, sy] = seatAt(k, n), [dx, dy] = seatDir(k, n), small = tall() ? 0.76 : 1, fl = len2(dx, dy + 0.62), fx = k ? dx / fl : 0, fy = k ? (dy + 0.62) / fl : 1;
+      const [sx, sy] = seatAt(k, n), [dx, dy] = seatDir(k, n), most = n === 3 ? 9 : 7, small = isDom() && ROW[n] && Math.abs(dx) > 0.2 ? ROW[n][tall() ? 3 : 2] * Math.min(1, most / Math.max(1, h.length)) : tall() ? 0.76 : 1, fl = len2(dx, dy + 0.62), fx = k ? dx / fl : 0, fy = k ? (dy + 0.62) / fl : 1;
       if (D.reveal) { const w = Math.min(Wd * 1.12, (tall() ? 0.44 : 0.56) / Math.max(h.length, 1)); h.forEach((c, i) => { const t = i - (h.length - 1) / 2, side = Math.abs(dx) > 0.8; show(c, 'r' + pid, v0.set(sx * (side ? 0.94 : 0.86) + (side ? 0 : t * w), 0.012 + i * 0.0012, -(sy * 0.86 - (side ? t * w : 0))), flatQ(side ? (dx > 0 ? 1 : -1) * Math.PI / 2 : 0), { em: 0.12 }); }); return; }
       if (peek) { h.forEach((c, i) => { const p = piece(c); seen.add(c); if (p.zone !== 'peek') goal(p, 'peek', p.o.position, p.o.quaternion, { ...o, em: 1 }); p.hi = i; p.hn = h.length; }); return; }
       const up = isDom(), step = up ? Wd * 1.1 : Math.min(0.036, 0.3 / Math.max(h.length, 1)), fan = up ? 0 : Math.min(0.09, 0.8 / Math.max(h.length, 1));
@@ -4851,6 +4868,8 @@ const table = (() => {
     else if (kind === 'last') {
       const l = D.ds, a = Math.max(0, l.length - 7); l.slice(a).forEach((c, i) => show(c, 'd', v0.set(pileAt[0] + ((c * 31) % 7 - 3) * 0.0022, 0.0015 + (a + i) * CT * 0.4 + i * CT, -pileAt[1] - ((c * 17) % 7 - 3) * 0.0022), flatQ(((c * 41) % 13 - 6) * 0.05), { arc: 0.14, land: 'slap' }));
     } else {
+      /* three players: the double blank lies in the middle while the others are dealt, and then it is taken away */
+      if (D.out) show(0, 'out', v0.set(0, TT / 2, tall() ? 0.07 : 0), flatQ(0), { arc: 0.05, dur: 0.3 });
       chain(D).forEach((q, i) => show(D.tb[i][0], 'x', v0.set(q.x, TT / 2, -q.y), flatQ(q.a), { arc: 0.08, dur: 0.36, land: 'tile' }));
       /* what is left on the ground makes room when the hands are laid open */
       D.st.forEach((c, i) => { const g = stockAt(i), off = D.reveal; show(c, off ? 's0' : 's', v0.set(g[0] - (off ? 0.9 : 0), TT / 2 + g[3] * (TT + 0.0004), -g[1]), flatQ(g[2], false), off ? { hide: true, arc: 0, dur: 0.7 } : {}); });
@@ -4874,7 +4893,7 @@ const table = (() => {
   }
   /* the domino line snakes away from the first tile in both directions */
   function chain(d) {
-    const out = [], T0 = d.tb, few = d.order.length < 4, lim = tall() ? (few ? 0.35 : 0.43) : few ? 0.5 : 0.54, turnUp = tall() ? 0.95 : 1, dbl = c => DT28[c][0] === DT28[c][1]; if (!T0.length) return out; const place = (x, y, c, f, dir) => { let a = Math.atan2(dir[1], dir[0]); if (dbl(c)) a += Math.PI / 2; /* the tile's top half is its first number */ return { x, y, a: a + (f ? -Math.PI / 2 : Math.PI / 2) }; };
+    const out = [], T0 = d.tb, few = d.order.length < 3 /* only two leave tiles on the ground, and they need room */, lim = tall() ? 0.35 : few ? 0.5 : 0.54, turnUp = tall() ? 0.95 : 1, dbl = c => DT28[c][0] === DT28[c][1]; if (!T0.length) return out; const place = (x, y, c, f, dir) => { let a = Math.atan2(dir[1], dir[0]); if (dbl(c)) a += Math.PI / 2; /* the tile's top half is its first number */ return { x, y, a: a + (f ? -Math.PI / 2 : Math.PI / 2) }; };
     const m = d.mid; out[m] = { ...place(0, 0, T0[m][0], T0[m][1], [1, 0]) };
     for (const s of [1, -1]) {
       let dir = [s, 0], lc = [0, 0], prev = T0[m][0], pl = dbl(prev) ? TW / 2 : TL / 2, vert = 0, side = s;
@@ -4885,7 +4904,10 @@ const table = (() => {
         if (dir[1] !== 0) vert++; const flow = s > 0 ? dir : [-dir[0], -dir[1]]; out[i] = place(nx, ny, c, f, flow); out[i].dir = dir; lc = [nx, ny]; pl = len / 2; prev = c;
       }
     }
-    const ox = d.pv ? 0 : tall() ? 0 : few ? 0.07 : 0, oy = d.pv ? 0 : tall() ? (few ? -0.07 : 0.02) : 0.02;
+    /* one end can grow many rows while the other has none: the whole line moves over, so that it stays in the middle. On a wide
+       window it grows upwards, where more of the table is in the picture and nobody's hand is in the way */
+    const row = out.map(q => q.y), lo = Math.min(...row), hi = Math.max(...row), mid = d.pv ? 0 : (lo + hi) / 2 - (tall() ? 0 : (hi - lo) / 4); out.forEach(q => { q.y -= mid; });
+    const ox = d.pv || tall() || !few ? 0 : 0.07, oy = d.pv ? 0 : tall() ? -0.07 : 0.02;
     return out.map(q => tall() && !d.pv ? { ...q, x: ox - q.y, y: oy + q.x, a: q.a + Math.PI / 2, dir: q.dir && [-q.dir[1], q.dir[0]] } : { ...q, x: ox + q.x, y: oy + q.y });
   }
   /* where the next tile would go at each end */
@@ -4914,7 +4936,7 @@ const table = (() => {
       if (p.wait > 0) { p.wait -= dt; if (p.wait > 0) continue; if (p.zone === 'me' || p.zone[0] === 'h' || p.zone === 't') sfx.deal(); }
       if (p.t < 1) { p.t = Math.min(1, p.t + dt / p.dur); const e = p.t < 0.5 ? 4 * p.t ** 3 : 1 - (-2 * p.t + 2) ** 3 / 2; o.position.lerpVectors(p.fp, p.gp, e); o.position.y += p.arc * Math.sin(Math.PI * e); o.quaternion.slerpQuaternions(p.fq, p.gq, e); o.scale.setScalar(lerp(p.fs, p.sg, e)); if (p.t === 1) { if (p.land) { sfx[p.land](o.position.x); p.land = null; } if (p.after) { p.hide = true; o.visible = false; blocks(); } } }
       else if (near) { o.position.copy(p.gp); o.quaternion.copy(p.gq); }
-      else if (!p.hide) { if (o.position.distanceToSquared(p.gp) < 1e-9 && Math.abs(o.quaternion.dot(p.gq)) > 0.9999995) { o.position.copy(p.gp); o.quaternion.copy(p.gq); } else { const k = 1 - Math.exp(-dt * 12); o.position.lerp(p.gp, k); o.quaternion.slerp(p.gq, k); } }
+      else if (!p.hide) { if (o.position.distanceToSquared(p.gp) < 1e-9 && Math.abs(o.quaternion.dot(p.gq)) > 0.9999995 && Math.abs(o.scale.x - p.sg) < 1e-4) { o.position.copy(p.gp); o.quaternion.copy(p.gq); o.scale.setScalar(p.sg); } else { const k = 1 - Math.exp(-dt * 12); o.position.lerp(p.gp, k); o.quaternion.slerp(p.gq, k); o.scale.setScalar(lerp(o.scale.x, p.sg, k)); } }
     }
     ringStep(dt);
   }
@@ -4944,7 +4966,7 @@ const table = (() => {
   const tell = {
     play(e) { const h = D.h[e.by], i = h.indexOf(e.c); if (i >= 0) h.splice(i, 1); if (kind === 'basra') D.tb.push(e.c); else if (kind === 'last') { D.ds.push(e.c); D.col = e.col; const k = LC[e.c][1]; if (k >= SKIP) { G.wave(pileAt[0], pileAt[1], 0.34, LCOL[e.col]); if (k === TWO || k === FOUR) later(0.33, () => { sfx.hit(); G.st.shake = k === FOUR ? 0.03 : 0.014; }); } if (k === WILD || k === FOUR) { say(e.by, LNAME[e.col]); G.burst(pileAt[0], pileAt[1], 0.05, LCOL[e.col], 46, 0.7, { life: 0.9 }); } } else { const m = cur.S.m; D.tb = m.tb.map(q => q.slice()); D.en = m.en.slice(); D.mid = m.mid; } layout(); },
     take(e) { const own = [e.c, ...e.cards]; hot = new Set(own); layout(); later(e.basra ? 0.62 : 0.44, () => { hot = new Set(); D.tb = D.tb.filter(c => !own.includes(c)); D.cap[e.sd].push(...own); sfx.sweep(); layout({ dur: 0.5 }); }); if (e.basra) { D.bs[e.sd]++; ui.banner('بصرة!', col(e.by)); sfx.win(); G.burst(0, 0, 0.05, '#ffd76a', 110, 1.1, { life: 1.3, g: 1.6 }); G.light(0, 0, '#ffd76a', 5); G.wave(0, 0, 0.6, '#ffd76a'); say(e.by, 'بصرة!'); } else if (e.cards.length > 2) say(e.by, rankOf(e.c) === JACK ? 'الولد بيقش' : 'لمّهم'); },
-    deal(e) { const m = cur.S.m; D.h = clone(m.h); D.dk = (m.dk || []).slice(); if (m.st) D.st = m.st.slice(); const n = order().length; if (e.first) { Object.assign(D, clone(m)); slots.clear(); for (const p of P.values()) { p.zone = ''; const [x, y] = deckAt(); if (!isDom()) { p.o.position.set(x, 0.03, -y); p.o.quaternion.copy(flatQ(0, false)); } } D.reveal = false; } const at = new Map(); order().forEach((p, i) => (D.h[p] || []).forEach((c, k) => at.set(c, (k * n + i) * (e.first ? 0.045 : 0.055)))); (D.tb || []).forEach((c, k) => { if (typeof c === 'number' && e.first) at.set(c, 0.5 + k * 0.1); }); layout({ deal: c => at.get(c) || 0 }); },
+    deal(e) { const m = cur.S.m; D.h = clone(m.h); D.dk = (m.dk || []).slice(); if (m.st) D.st = m.st.slice(); const n = order().length; if (e.first) { Object.assign(D, clone(m)); slots.clear(); for (const p of P.values()) { p.zone = ''; const [x, y] = deckAt(); if (!isDom()) { p.o.position.set(x, 0.03, -y); p.o.quaternion.copy(flatQ(0, false)); } } D.reveal = false; if (isDom() && n === 3) { D.out = 1; const k = store.get('seen.three', 0); if (k < 3) { store.set('seen.three', k + 1); ui.toast('تلاتي', 'من غير البلاطة، و9 ورق لكل واحد.'); } } } const at = new Map(); order().forEach((p, i) => (D.h[p] || []).forEach((c, k) => at.set(c, (k * n + i) * (e.first ? 0.045 : 0.055)))); (D.tb || []).forEach((c, k) => { if (typeof c === 'number' && e.first) at.set(c, 0.5 + k * 0.1); }); layout({ deal: c => at.get(c) || 0 }); },
     last(e) { D.tb = []; D.cap[e.sd].push(...e.cards); sfx.sweep(); layout({ dur: 0.6 }); ui.toast('الباقي راح لآخر واحد لمّ', null, 1600); },
     draw(e) { const h = D.h[e.by]; if (kind === 'last') D.dk.splice(-e.cards.length); else D.st = D.st.filter(c => !e.cards.includes(c)); h.push(...e.cards); const at = new Map(e.cards.map((c, i) => [c, i * 0.12])); if (kind === 'last' && e.forced && e.cards.length > 1) { D.pend = 0; say(e.by, 'سحب ' + e.cards.length); } layout({ deal: c => at.get(c) || 0 }); },
     pass(e) { say(e.by, isDom() ? 'مرّر' : 'عدّى'); sfx.knock(); }, skip(e) { say(e.of, 'اقعد!'); sfx.foul(); }, rev() { D.dir = cur.S.m.dir; sfx.swap(); }, call(e) { say(e.by, 'آخر كارت!', 2600); sfx.turn(); }, shield(e) { say(e.of, 'درع!'); sfx.lock(0); },
@@ -5108,7 +5130,7 @@ const table = (() => {
     /* everybody in order, with what each one was left with */
     const nm = sideName(m, w), full = V.cfg.len === 'f', left = isDom() && r ? tally(m, r) : null, val = i => isPk() ? m.sc[i] : kind === 'last' ? (full ? m.sc[i] : -(m.h[m.order[i]] || []).length) : isDom() && !full && left ? -left[i] : m.sc[i];
     const say = i => isPk() ? (m.sc[i] ? pkSum(m.sc[i]) + ' فيش' : 'خرج') : kind === 'last' ? (full ? 'كسب ' + m.sc[i] : m.h[m.order[i]].length ? count(m.h[m.order[i]].length, CARDW) : 'خلّص') : isDom() && !full && left ? (left[i] ? count(left[i], POINTW) : 'خلّص') : count(m.sc[i], POINTW);
-    const rows = m.sc.map((_, i) => i).sort((a, b) => (b === w) - (a === w) || val(b) - val(a)).map(i => [sideName(m, i), say(i), SEATCOL[i]]), why = isPk() ? (full && m.sc.filter(Boolean).length === 1 ? 'لمّ كل الفيش' : 'الأغنى بعد 6 أدوار') : r && r.shut ? 'قفلة، والأقل نقط يكسب' : full ? '' : kind === 'last' ? 'خلّص ورقه الأول' : isDom() ? 'خلّص أحجاره الأول' : r && r.bs && r.bs[w] ? 'منها بصرة ' + r.bs[w] : '';
+    const rows = m.sc.map((_, i) => i).sort((a, b) => (b === w) - (a === w) || val(b) - val(a)).map(i => [sideName(m, i), say(i), SEATCOL[i]]), why = isPk() ? (full && m.sc.filter(Boolean).length === 1 ? 'لمّ كل الفيش' : 'الأغنى بعد 6 أدوار') : r && r.shut ? 'قفلة، والأقل نقط يكسب' : full ? '' : kind === 'last' ? 'خلّص ورقه الأول' : isDom() ? (m.duo ? nameOf(r.by) + ' ' : '') + 'خلّص أحجاره الأول' : r && r.bs && r.bs[w] ? 'منها بصرة ' + r.bs[w] : '';
     endInfo = { c: SEATCOL[w], title: nm + (m.duo ? ' كسبوا' : ' كسب'), sub: why, rows, back: room.offline ? 'القايمة' : 'ارجع للأوضة' }; endAt = performance.now() + 1500;
   }
   let endInfo = null;
@@ -5653,7 +5675,8 @@ function nameReady() {
 let busy = false;
 async function openRoom(code) {
   if (busy || !nameReady()) return; busy = true; sfx.start(); const b = $('mk'), was = b.textContent; b.disabled = true; b.textContent = code ? 'بيدخّلك الأوضة…' : 'بيفتح الأوضة…';
-  const ok = code ? await room.join(code, { ...hall.cfg }) : await room.create({ ...hall.cfg });
+  /* four who chose to play each for himself here find the room set that way; it can be changed there too */
+  const c = { ...hall.cfg, duo: store.get('n.' + hall.cfg.game, 2) === 4 ? 0 : 1 }, ok = code ? await room.join(code, c) : await room.create(c);
   b.disabled = false; b.textContent = was; busy = false;
   if (!ok) { ui.msg('الأونلاين مش شغال في النسخة دي من الصفحة. لازم تكون داخل بحساب Claude وصاحب الصفحة عازمك. تقدر تلعب ضد الكمبيوتر.'); return; }
   setHash(room.code); if (code) { if (!room.S) ui.seek(code); hall.go('lobby'); }
@@ -5674,7 +5697,7 @@ $('name').addEventListener('change', () => { const v = cleanName($('name').value
 addEventListener('resize', () => { if (!hall.G) ui.clear(); }); document.fonts.ready.then(() => { ui.turns++; if (hall.G) loop.wake(); else ui.clear(); });
 $('name').addEventListener('keydown', e => { if (e.key === 'Enter') openRoom($('mk').dataset.code || null); });
 $('joinF').addEventListener('submit', e => { e.preventDefault(); const c = codeOf($('code').value); if (c.length < 5) { ui.msg('الكود 5 حروف وأرقام.'); return; } openRoom(c); });
-for (const [id, foe] of [['vsBot', 'bot'], ['vsTwo', 'two']]) $(id).addEventListener('click', () => { sfx.start(); const v = cleanName($('name').value); if (v) store.set('name', v); room.local({ ...hall.cfg, clock: 0 }, foe, store.get('n.' + hall.cfg.game, 2)); });
+for (const [id, foe] of [['vsBot', 'bot'], ['vsTwo', 'two']]) $(id).addEventListener('click', () => { sfx.start(); const v = cleanName($('name').value); if (v) store.set('name', v); const n = store.get('n.' + hall.cfg.game, 2); room.local({ ...hall.cfg, clock: 0, duo: n === 't' ? 1 : 0 }, foe, n === 't' ? 4 : n); });
 document.querySelectorAll('.look').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); hall.style(true); }));
 
 /* A small window of its own. Chrome and Edge can keep it above every other window, so the game stays in sight while the next
