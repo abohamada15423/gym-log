@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وسلم وثعبان وبوكر وبصرة وآخر كارت ودومنة وفركش ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202612252316 1 0.170.0">
+<meta name="beyn" content="202612271825 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ button:disabled{cursor:default}
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;opacity:0;transition:opacity 1.1s}
 #c.on{opacity:1}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flap .fall{display:none!important}}
 
 /* small balls used on the pool scoreboard */
 .b{--c:#d8281c;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;flex:none;font-style:normal;background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.75) 0 6%,transparent 26%),radial-gradient(circle at 60% 74%,rgba(0,0,0,.42),transparent 58%),var(--c)}
@@ -98,7 +98,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 /* one screen hands over to the next */
 #lobby .col,#style .col{animation:come .24s ease-out}@keyframes come{0%{opacity:0;transform:translateX(26px)}}
 /* looking for a friend's room: nothing to choose yet */
-.seek .folk,.seek .opts,.seek .games,.seek .look,.seek #how:not(.bad),.seek #cp{display:none!important}.seek .code{padding-inline-end:16px}
+.seek .rec,.joining .rec,.seek .folk,.seek .opts,.seek .games,.seek .look,.seek #how:not(.bad),.seek #cp{display:none!important}.seek .code{padding-inline-end:16px}
 /* when a list grows longer than the window: first the title gives way, then the pieces get thinner (ui.fit) */
 .deck.tight{--gap:6px;--see:54px}.tight .head h2{font-size:calc(var(--big)*.72)}.tight .head p{display:none}.tight .col{gap:8px;padding-bottom:10px}
 .deck.tighter{--key:42px;--sub:35px;--sg:33px}@media(min-width:641px) and (max-height:540px){.deck.tighter{--card:52px}}.deck.bare .head{display:none}@media(min-width:641px) and (max-height:540px){.deck.bare{--card:46px;--gap:5px;--key:40px;--sub:33px;--sg:31px}.bare .mast{padding-top:6px}.bare .games{padding-block:8px 8px}.bare .col{gap:6px;padding-bottom:6px}.bare .chair{height:29px}}.tighter .chair{height:31px}.tighter .tm{min-height:0;padding:6px 10px 7px;gap:2px}.tighter .tm li{line-height:1.3}.tighter .tm button{min-height:29px}
@@ -287,6 +287,27 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .rank li{--sc:var(--red);display:flex;align-items:center;gap:10px;min-height:40px;padding:3px 17px 3px 13px;border-radius:12px;font-weight:700;text-align:start;background:linear-gradient(to left,color-mix(in srgb,var(--sc) 36%,#0b0604),color-mix(in srgb,var(--sc) 12%,#0b0604) 80%);box-shadow:inset -5px 0 0 var(--sc)}
 .rank b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:inherit}.rank span{flex:none;font-weight:800;font-variant-numeric:tabular-nums}
 @media(max-width:460px){.rank{grid-template-columns:minmax(0,1fr)}}.rank li:first-child,.rank li:nth-child(2):last-child{grid-column:1/-1}.rank li:first-child{min-height:48px;font-size:19px;font-weight:800;background:var(--lit);color:var(--ink);box-shadow:inset -6px 0 0 var(--sc),0 8px 20px rgba(0,0,0,.4)}
+/* the book: on a friend's chair, under the result, and on its own page */
+.past{flex:none;display:inline-flex;align-items:baseline;gap:4px;font-size:13px;font-weight:600;color:var(--dim)}.past b{font-size:15px;font-weight:800;color:var(--ivory);font-variant-numeric:tabular-nums}.past i{font-style:normal}.past u{text-decoration:none}.past b:first-of-type{color:color-mix(in srgb,var(--me,var(--ivory)) 52%,#fff)}.past b:last-of-type{color:color-mix(in srgb,var(--sc,var(--tc)) 52%,#fff)}
+.chair,.tm{container:chair/inline-size}.past{margin-inline-start:auto}.past i{display:none}.chair:has(.past) .way,.tm li:has(.past) .way{display:none}.tm li:has(.past){flex-wrap:nowrap}@container chair (min-width:250px){.past i{display:inline}.past u{display:none}}
+#duel{display:grid;gap:9px}#duel h3{margin:0;font-size:16px;font-weight:600;color:var(--dim)}#duel ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}#duel ul:empty,#duel small:empty{display:none}#duel li{min-width:0}#duel small{margin-top:4px;font-size:16px;font-weight:700;color:var(--brass)}#duel .duo{font-size:16px;font-weight:600}
+.vs{--fh:66px;display:grid;grid-template-columns:minmax(min-content,1fr) auto auto minmax(0,1fr);align-items:center;gap:7px;font-size:21px;font-weight:800;text-align:start}.vs>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;line-height:1.3;padding:.2em 9px .2em 0}.vs>span:first-child{text-align:end;padding-inline:0 9px}
+.flap{position:relative;display:block;min-width:calc(var(--fh)*.94);height:var(--fh);padding:0 calc(var(--fh)*.13);border-radius:calc(var(--fh)*.14);font-size:calc(var(--fh)*.66);line-height:var(--fh);font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);box-shadow:0 5px 0 var(--c),0 12px 22px rgba(0,0,0,.45)}.flap s{visibility:hidden;text-decoration:none}
+.flap i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;border-radius:inherit;background:linear-gradient(#fffaf0,#f1e6cd 49%,#8d8168 49%,#8d8168 51%,#f7edd8 51%,#e6d9ba)}.flap .up{clip-path:inset(0 0 50% 0)}.flap .dn{clip-path:inset(50% 0 0 0)}
+.flap .fall{animation:fall .2s cubic-bezier(.5,0,.9,.6) forwards}@keyframes fall{to{transform:perspective(260px) rotateX(-90deg);filter:brightness(.55)}}.flap .land{animation:land .36s .2s cubic-bezier(.25,1.7,.5,1) backwards}@keyframes land{from{transform:perspective(260px) rotateX(90deg)}}
+.flap.won{animation:lit 1.1s .22s ease-out}@keyframes lit{0%{box-shadow:0 5px 0 var(--c),0 0 0 0 var(--c)}35%{box-shadow:0 5px 0 var(--c),0 0 34px 9px color-mix(in srgb,var(--c) 75%,transparent)}to{box-shadow:0 5px 0 var(--c),0 12px 22px rgba(0,0,0,.45)}}
+#duel.more ul{grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 18px;padding-bottom:4px}.more .vs{--fh:42px;font-size:16px;gap:5px;grid-template-columns:auto auto auto minmax(0,1fr)}
+@media(max-width:360px){.vs{--fh:56px;font-size:19px}}
+/* the end in a window that is too small for all of it */
+@media(max-height:620px),(max-aspect-ratio:19/20){body:has(#end:not([hidden])) :is(#seats,#fks,#fkp){visibility:hidden}}@media(max-height:430px){body:has(#end:not([hidden])) :is(#ch,#skl,#skr){visibility:hidden}}
+.snug>div{gap:8px!important}.snug #duel{gap:6px}@media(min-height:621px){#end.snug h2{font-size:min(74px,16vw)}}
+.snug #duel.one{grid-template:"a c" auto "b c" auto/minmax(0,1fr) auto;align-items:center;column-gap:14px;text-align:start}.snug .one h3{grid-area:a}.snug #duel.one small{grid-area:b;margin:0;font-size:14px}.snug .one ul{grid-area:c}.snug #duel.one:has(small:empty){grid-template:"a c"/minmax(0,1fr) auto}
+.snug .one .vs{--fh:38px;font-size:16px;grid-template-columns:auto auto auto auto;gap:5px}.snug .one .vs>span{max-width:124px}
+.snug #duel.more ul{grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:10px 8px}.snug .more .vs{--fh:28px;font-size:13.5px;gap:4px}.snug .more .vs>span{padding-inline:2px;line-height:1.2}.snug .more .duo{font-size:12.5px!important;line-height:1.3;align-self:center}
+.snugger>div>p{display:none}#end.snugger h2{font-size:clamp(44px,7.6vh,58px)}.snugger .rank{gap:5px!important}.snugger .rank li{min-height:30px!important;font-size:14px!important}.snugger .rank li:first-child{min-height:35px!important;font-size:16px!important}
+.snuggest .more h3,.snuggest .more .duo:not(:only-child){display:none}.snuggest>div{gap:6px!important}.snuggest{padding-top:6px!important}#end.snuggest h2{font-size:38px}.snuggest .row button{min-height:40px}.snuggest .rank{grid-template-columns:repeat(auto-fit,minmax(124px,1fr))}.snuggest .rank li:not(:first-child){padding:2px 11px 2px 8px;gap:5px;font-size:13px!important;min-height:28px!important}
+#book>div{width:min(640px,100%)}#book h2{padding-top:5px}#bkL{display:grid;gap:14px}#bkL:empty{display:none}.pal{display:grid;gap:11px;padding:16px 14px 14px;border-radius:15px;background:rgba(0,0,0,.28)}.pal .vs{--fh:52px;font-size:20px}@media(max-width:480px){.pal .vs{--fh:44px;font-size:17px}}.pal .net{text-align:center}
+.pal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(118px,46%),1fr));gap:8px}.pal li{position:relative;display:grid;align-content:end;justify-items:center;min-height:92px;padding:34px 6px 8px;border-radius:11px;overflow:hidden;isolation:isolate;text-align:center;line-height:1.3}.pal li img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.pal li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,5,3,.1),rgba(10,5,3,.9) 72%)}.pal li img{z-index:-2}.pal li span{font-size:13.5px;font-weight:600}.pal li b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.pal li b i{font-style:normal;padding:0 5px}.pal li b i:first-child{color:#ff9a84}.pal li b i:last-child{color:#8dcdff}.pal li small{font-size:12.5px;color:var(--dim)}
 .sheet{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(6,3,2,.66)}
 .sheet>div{width:min(430px,100%);max-height:100%;overflow:auto;scrollbar-width:thin;padding:20px 22px 22px;border-radius:18px;background:linear-gradient(#2a160d,#170b06);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 rgba(222,170,84,.7),0 30px 80px rgba(0,0,0,.6);display:grid;gap:14px}
 .sheet h2{margin:0;font:400 38px/1.15 Rakkas,serif;text-shadow:2px 2.5px 0 #b3281a}
@@ -337,6 +358,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   .seat{padding:3px 14px 5px 10px;border-radius:10px;line-height:1.22}.seat b{font-size:14px}.seat span{font-size:12px}.say{font-size:14px;padding:2px 11px 3px}
   .cardgame #tools{bottom:auto;top:calc(8px + env(safe-area-inset-top))}.cardgame #hint{left:14px;right:14px;bottom:calc(var(--tag) + 3px)}.cardgame.power #hint{left:126px;right:126px}.cardgame #cards{left:10px;transform:none;bottom:calc(var(--hand) + 14px)}.cardgame #cards .card{width:52px;height:56px;padding:5px 2px 4px;font-size:0;justify-content:center}.cardgame #cards .card svg{width:27px;height:27px}.cardgame #tip{left:10px;transform:none;bottom:calc(var(--hand) + 80px);width:270px}
   #acts{right:10px;bottom:calc(var(--hand)*.35 + 6px);gap:6px}.act{min-height:42px;padding:2px 16px 6px;font-size:15px}#cols button{width:96px;height:56px;font-size:17px}#cols{padding:10px;gap:8px}
+  .vs{--fh:50px;font-size:18px}.more .vs{--fh:34px;font-size:15px}#duel{gap:7px}#duel h3,#duel .duo{font-size:14.5px}#duel small{font-size:15px;margin-top:3px}.pal{padding:11px 11px 10px;gap:8px}.pal .vs{--fh:44px}
   #end{padding-bottom:16px}#end>div{gap:9px}#end h2{font-size:58px}#end p{font-size:15px}.rank{gap:6px}.rank li{min-height:33px;font-size:15px}.rank li:first-child{min-height:40px;font-size:17px}.sheet{padding:8px}.sheet>div{padding:13px 18px 16px;gap:10px;width:min(560px,100%)}.sheet h2{font-size:31px}.two>div{gap:10px}#round .rw{padding:5px 18px 5px 14px}
   #banner{font-size:clamp(60px,15vw,120px)}#reveal .card{width:120px;height:160px;font-size:18px;padding:16px 8px 12px}#reveal .card svg{width:60px;height:60px}
 }
@@ -352,7 +374,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(min-height:680px){.deck{--gap:10px;--key:56px;--sub:46px;--sg:44px;--card:114px;--big:86px}#lobby{--big:70px}.mast{padding-top:18px}.mast h1{font-size:38px}.games{padding-top:15px}.games span{--gn:16px;bottom:8px}.head p{font-size:16px}}
 @media(min-height:900px){.deck{--card:160px;--big:124px;--key:64px;--sub:52px;--sg:50px}#lobby{--big:92px}.mast h1{font-size:46px}.games span{--gn:18px}}
 @media(min-height:900px) and (min-width:1400px){.deck{--col:570px;--gap:13px;--key:68px;--sub:56px;--sg:54px}.deck .go{font-size:24px}.deck .alt,.deck .seg button,.deck .field,.deck .chair,.nick input,.look b,.tm li,.tm h3{font-size:18px}.head p,#how{font-size:18px}.nick,.ico{height:48px}.ico{width:48px}.chair{height:48px}.look img{width:84px;height:54px}.code{height:52px}.code b{font-size:33px}
-  .seat b{font-size:20px}.seat span{font-size:16px}.say{font-size:19px}#hint{font-size:19px}#acts .act{min-height:62px;font-size:21px;padding-inline:28px}#end>div{width:min(640px,100%)}#end p{font-size:20px}.rank li{min-height:50px;font-size:19px}.rank li:first-child{min-height:60px;font-size:23px}}
+  .seat b{font-size:20px}.seat span{font-size:16px}.say{font-size:19px}#hint{font-size:19px}#acts .act{min-height:62px;font-size:21px;padding-inline:28px}#end>div{width:min(640px,100%)}#end p{font-size:20px}.past{font-size:15.5px;gap:6px}.past b{font-size:19px}.one .vs{--fh:82px;font-size:26px}.more .vs{--fh:48px;font-size:19px}#duel h3,#duel small{font-size:19px}.rank li{min-height:50px;font-size:19px}.rank li:first-child{min-height:60px;font-size:23px}}
 @media(min-height:900px){.wide{--art:132px}.cues{--art:92px}}
 @media(max-height:540px){.deck{--gap:7px;--key:44px;--sub:38px;--sg:36px;--card:64px;--big:50px}#lobby{--big:40px}.mast{padding-top:8px}.mast h1{font-size:27px}.games{padding-block:9px 10px}.games span{--gn:12.5px;bottom:4px}.head p{font-size:14px;margin-top:1px}.col{padding-bottom:12px;gap:9px}.go{font-size:17px}.seg button{font-size:14px}.view{padding-bottom:14px}.look img{width:50px;height:34px}.look small{display:none}.chair{height:34px;font-size:15px}.tm{min-height:0;padding:6px 10px 8px}.code{height:38px}.code b{font-size:23px}.ico{width:36px;height:36px}.nick{height:36px}}
 @media(max-width:640px) and (min-aspect-ratio:19/20){
@@ -379,6 +401,8 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(max-aspect-ratio:19/20) and (min-width:560px){.deck{--card:104px;--big:92px}.games span{display:block;--gn:16px;font-size:min(var(--gn),1.72vw)}.opts{grid-template-columns:1fr 1fr}}
 .opts{align-items:start}#lobby .opts{grid-template-columns:1fr 1fr}#lobby [data-k=clock],#lobby [data-k=tc]{grid-column:1/-1}
 @media(max-width:640px) and (min-aspect-ratio:19/20){.deck.tighter{--see:38px;--gap:5px}.tighter .head h2{font-size:28px}#lobby.tighter .opts{grid-template-columns:repeat(3,minmax(0,1fr))}#lobby.tighter [data-k=clock]{grid-column:auto}#lobby.tighter [data-k=tc]{grid-column:span 2}#lobby.tighter .seg button{font-size:11.5px;padding-inline:1px;gap:3px}#lobby.tighter .seg svg{width:12px;height:12px}.tighter .games{padding-block:7px 8px}.tighter .play{padding-bottom:7px}.tighter .chair{height:29px}}
+/* on the narrowest phones the room's bar has no place for the cup; the numbers stand on the chairs there */
+@media(max-width:380px){#lobby .rec{display:none}}
 @media(max-width:360px){.chip{font-size:12.5px}}
 @media(max-width:360px){.solo.pairs .seg button{font-size:12.5px;padding-inline:1px}.solo.pairs .alt{font-size:13px;padding-inline:3px}}
 /* leaving the opening to the partner: a longer button than the others, so in a narrow window it stands above the hand */
@@ -441,7 +465,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <header class="mast">
     <h1>بين الجيمات</h1>
     <label class="nick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-4.200 3.800-6.500 8-6.500s7.400 2.300 8 6.500"/></svg><input id="name" maxlength="14" autocomplete="nickname" aria-label="اسمك" placeholder="اكتب اسمك"></label>
-    <div class="icons"><button class="ico pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="ico pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button><button class="ico set" type="button" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="icons"><button class="ico pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="ico pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button><button class="ico rec" type="button" title="السجل" aria-label="السجل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.660v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.660v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.500a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.500a1 1 0 0 1 0-5H6"/></svg></button><button class="ico set" type="button" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   </header>
   <div class="view"><button class="look" type="button"></button></div>
   <div class="col">
@@ -465,7 +489,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   <header class="mast">
     <button id="out" class="alt" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span>اخرج</span></button>
     <div class="code"><span>كود الأوضة</span><b id="rc"></b><button id="cp" type="button">انسخ اللينك</button></div>
-    <div class="icons"><button class="ico pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="ico pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button><button class="ico set" type="button" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+    <div class="icons"><button class="ico pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="ico pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button><button class="ico rec" type="button" title="السجل" aria-label="السجل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.660v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.660v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.500a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.500a1 1 0 0 1 0-5H6"/></svg></button><button class="ico set" type="button" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   </header>
   <div class="view"><p id="how" class="net"></p><button class="look" type="button"></button></div>
   <div class="col">
@@ -547,7 +571,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 <div id="toast" role="status"></div>
 <div id="banner" aria-hidden="true"></div>
 <div id="reveal"></div>
-<div id="end" hidden><div><h2></h2><p></p><ol class="rank"></ol><button id="next" class="alt" type="button" hidden></button><div class="row"><button id="again" class="go" type="button">جيم كمان</button><button id="back" class="alt" type="button">ارجع للأوضة</button></div></div></div>
+<div id="end" hidden><div><h2></h2><p></p><ol class="rank"></ol><div id="duel" hidden><h3></h3><ul></ul><small></small></div><button id="next" class="alt" type="button" hidden></button><div class="row"><button id="again" class="go" type="button">جيم كمان</button><button id="back" class="alt" type="button">ارجع للأوضة</button></div></div></div>
 
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div>
   <h2 id="shT">الإعدادات</h2>
@@ -562,6 +586,17 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
   </div>
   <div class="row"><button id="shX" class="go" type="button">كمّل لعب</button><button id="quit" class="alt" type="button">اخرج من الجيم</button></div>
   <p id="ver" class="net"></p>
+</div></div>
+<div id="book" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div>
+  <h2 id="bkT">السجل</h2>
+  <div id="bkL"></div>
+  <p class="net" id="bkN"></p>
+  <div class="row"><button id="bkX" class="go" type="button">تمام</button></div>
+</div></div>
+<div id="isme" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="imT"><div>
+  <h2 id="imT">انت اللي لعبت دول؟</h2>
+  <p id="imP"></p>
+  <div class="row"><button id="imY" class="go" type="button">أيوه، رجّعهم</button><button id="imN" class="alt" type="button"></button></div>
 </div></div>
 <div id="away" class="sheet" hidden><div><h2>اللعبة في الشباك الصغير</h2><p>سيب الصفحة دي مفتوحة وراه. لو قفلته اللعبة بترجع هنا وتكمّل من مكانها.</p><button class="go" type="button">رجّعها هنا</button></div></div>
 <div id="load"><i style="--c:#f3b60d"></i><i style="--c:#d8281c;animation-delay:.12s"></i><i style="--c:#1c4fc4;animation-delay:.24s"></i><span>بيجهّز الترابيزة</span></div>
@@ -1062,6 +1097,8 @@ function applyShot(S0, a) {
   }
   if (m.win < 0 && !m.b[8]) respot(G, m.b, 8);      // whatever happened to it: without the eight nobody could ever win
   if (m.win >= 0) {
+    /* who played it, by team: from now on people may come, go and change sides */
+    m.side = [0, 1].map(t => S.pl.filter(p => p.t === t).map(p => p.id));
     S.sc[m.win]++; S.br = 1 - (S.br || 0); m.note = note; m.nx = {}; m.orb = null;
     return { S, sim, before };
   }
@@ -2447,7 +2484,7 @@ async function claudeNet(code, onMsg, onChange) {
       for (const p of [...joined, ...updated]) {
         const pr = p.presence; if (p.sameTab || !pr || pr.c !== code) continue;
         const got = [];
-        for (const k of ['hi', 'do', 'aim', 'shot', 'st', 'bye']) {
+        for (const k of ['hi', 'do', 'aim', 'shot', 'st', 'rec', 'bye']) {
           const v = pr[k]; if (!Array.isArray(v)) continue;
           const id = p.peer + k; if (seen.get(id) === v[0]) continue; seen.set(id, v[0]); got.push(v);
         }
@@ -2460,7 +2497,7 @@ async function claudeNet(code, onMsg, onChange) {
   return {
     kind: 'claude', get up() { return up && !dead; },
     send(m) { ch.presence({ [m.k]: [++sent, { ...m, f: ME }] }).catch(() => {}); },
-    close() { off.forEach(f => f()); ch.presence({ c: null, hi: null, do: null, aim: null, shot: null, st: null }).catch(() => {}); if (ch.leave) ch.leave().catch(() => {}); },
+    close() { off.forEach(f => f()); ch.presence({ c: null, hi: null, do: null, aim: null, shot: null, st: null, rec: null }).catch(() => {}); if (ch.leave) ch.leave().catch(() => {}); },
   };
 }
 
@@ -2478,7 +2515,7 @@ const FLOAT = window.name === 'beyn', takeMove = () => { const m = store.get('mo
 const ME = (() => { try { if (MOVED && MOVED.id) sessionStorage.setItem('bg.id', MOVED.id); let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 14);
 /* goes up when the rules or the messages change. A page is always the newest one, an installed program may not be */
-const VERSION = 9;
+const VERSION = 10;
 const TEAM_MAX = 4;
 const BOTS = ['عم سيد', 'أم حسن', 'حمادة', 'الكابتن', 'زيزو', 'نانا'];
 
@@ -2629,6 +2666,8 @@ const room = (() => {
       if (m.v > VERSION && !told) { told = true; fire('old'); }
       if (isHost()) { if (seat(f, m.n, m.q)) push(); else if (!(m.r >= S.rev) && now() - lastSt > 350) send(); }
       else if (S && f === S.host) { if (m.r > S.rev) ask({ op: 'sync' }); else if (m.r === S.rev && m.l) deadline = now() + m.l; }
+      book.hear(f, m, tell);
+    } else if (m.k === 'rec') { book.hear(f, m, tell);
     } else if (m.k === 'do') { if (isHost()) wish(f, m); }
     else if (m.k === 'aim') { if (S && S.m && f === S.m.who) fire('aim', m); }
     else if (m.k === 'shot') {
@@ -2646,8 +2685,8 @@ const room = (() => {
     calm = now() + 1500; if (deadline < now() + 4000) deadline = now() + 6000;
     push({ gone: old && old.n });
   }
-  const myCue = () => cleanCue(store.get('cue', 'classic'));
-  function hi() { lastHi = now(); if (net && !closing) net.send({ k: 'hi', v: VERSION, n: store.get('name', ''), q: myCue(), r: S ? S.rev : -1, l: isHost() ? left() : 0 }); }
+  const myCue = () => cleanCue(store.get('cue', 'classic')), tell = x => { if (net && !closing) net.send(x); };
+  function hi() { lastHi = now(); if (net && !closing) net.send({ k: 'hi', v: VERSION, n: store.get('name', ''), q: myCue(), r: S ? S.rev : -1, l: isHost() ? left() : 0, b: book.marks(S) }); }
   function ask(w) { if (!S) return; if (isHost()) wish(ME, w); else if (net) net.send({ k: 'do', ...w }); }
 
   /* the computer's moves, forgotten turns and pauses between rounds; runs even when the tab is hidden */
@@ -2727,7 +2766,7 @@ const room = (() => {
     get kind() { return net ? net.kind : null; }, way: async id => net && net.way ? net.way(id) : null, get ways() { return ways; },
     /* how each friend is reached now: milliseconds over a straight line, null through the brokers, and nothing yet while the line is being made */
     async look() { const o = {}, l = S && net && net.way ? S.pl.filter(p => p.id !== ME && p.on && !p.bot) : []; for (const p of l) { const P = peers.get(p.id), ms = await net.way(p.id); if (P && !P.met) P.met = now(); if (ms !== null || (P && now() - P.met > 15000)) o[p.id] = ms; } ways = o; },
-    mine: id => id === ME || !!(offline && pl(id) && pl(id).loc),
+    mine: id => id === ME || !!(offline && pl(id) && pl(id).loc), hello: () => hi(),
     async create(cfg) { const c = rid(5); S = blank(cfg); seat(ME, store.get('name', ''), myCue()); lastHi = 0; const ok = await connect(c); if (ok) fire('state', S, {}); return ok; },
     async join(c, cfg) { S = null; want = cfg; lastHi = 0; return connect(c); },
     /* no network: against the computer, or two people at one pool table */
@@ -2749,6 +2788,156 @@ const room = (() => {
     aim(d) { if (net && net.up) net.send({ k: 'aim', ...d }); },
     leave() { if (net) { net.send({ k: 'bye' }); const n = net; setTimeout(() => n.close(), 120); } net = null; S = null; code = null; offline = true; want = null; resend = null; peers.clear(); },
   };
+})();
+
+/* ============================================================
+   6b) The book: how many of each game I won and how many he won, kept after the room is closed
+   Every device writes down the matches it played in, on itself. A match carries the same number everywhere, so when two
+   friends meet their books can be laid on each other: what one of them misses (a new computer, a cleared browser) comes
+   from the other, and nothing is ever counted twice.
+   ============================================================ */
+const GDEF = { pool: 'البلياردو', chess: 'الشطرنج', snakes: 'السلم والثعبان', poker: 'البوكر', basra: 'البصرة', last: 'آخر كارت', domino: 'الدومنة', fark: 'فركش' };
+/* who played on which side, as lists of players */
+const sidesOf = S => S.m.game === 'pool' ? S.m.side || [0, 1].map(t => S.pl.filter(p => p.t === t).map(p => p.id)) : S.m.duo ? [0, 1].map(t => S.m.order.filter((_, i) => i % 2 === t)) : S.m.order.map(p => [p]);
+
+const book = (() => {
+  const KIND = { p: 'pool', c: 'chess', s: 'snakes', k: 'poker', b: 'basra', l: 'last', d: 'domino', f: 'fark' }, LET = Object.fromEntries(Object.entries(KIND).map(([a, g]) => [g, a]));
+  /* a match is one short word: the game, what it was for me (w I won, l he won, d a draw, n somebody else won, t and s we were on
+     one side and won or lost), the day as three signs, my place and his at the table, and the match's own number. With the places
+     in it a word can only belong to the two of us, also when a whole group always plays together */
+  const LINE = /^[pcskbldf][wldnts][0-9a-z]{3}[0-9a-f]{2}[0-9a-z]{1,8}$/, FLIP = { w: 'l', l: 'w' }, PART = 300, CAP = 4000, ANY = 'لاعب';
+  const rows = s => s ? s.split(' ') : [], num = x => x[0] + x.slice(5), match = x => x[0] + x.slice(7), flip = x => x[0] + (FLIP[x[1]] || x[1]) + x.slice(2, 5) + x[6] + x[5] + x.slice(7), keyOf = m => LET[m.game] + (m.seed >>> 0).toString(36);
+  const plain = s => cleanName(s).toLowerCase().replace(/[\u064b-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ');
+  const dayNo = () => Math.max(0, Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) - 20454), today = () => dayNo().toString(36).padStart(3, '0').slice(-3);      // days since 1/1/2026
+  const works = (() => { try { localStorage.setItem('bg.try', '1'); localStorage.removeItem('bg.try'); return true; } catch (e) { return false; } })();
+
+  /* the saved friends: k a number of this device only, n the last name, a every name he had, l the matches, t when it last grew */
+  const okMan = p => p && typeof p.k === 'string' && typeof p.n === 'string' && Array.isArray(p.a) && typeof p.l === 'string';
+  const read = () => { const l = store.get('book', []); return Array.isArray(l) ? l.filter(okMan).map(p => ({ ...p, l: rows(p.l).filter(x => LINE.test(x)).join(' ') })) : []; };
+  let P = null, rev = 0, asked = false; const all = () => P || (P = read()), tell = () => { rev++; if (api.on) api.on(); };
+  addEventListener('storage', e => { if (e.key === 'bg.book') { P = null; tell(); } });
+  function edit(f) {
+    const l = works ? read() : all(); if (!f(l)) return; P = l; store.set('book', l); tell();
+    /* asks the browser not to throw it away, where the browser decides by itself and shows no question */
+    if (!asked && !APP && navigator.userAgentData && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
+  }
+
+  /* other pages of this same device write in the same book, so what is played between them is not a match between friends */
+  let beat = -1e9, look = -1e9, open = {}; const live = () => { const t = Date.now(), o = store.get('here', null) || {}; for (const k in o) if (!(t - o[k] < 6e5)) delete o[k]; return o; };
+  const here = () => { if (performance.now() - beat < 2e4) return; beat = performance.now(); const o = live(); o[ME] = Date.now(); store.set('here', o); }, near = id => { const t = performance.now(); if (t - look > 1200) { look = t; open = live(); } return id !== ME && open[id] !== undefined; };
+
+  /* a short sum of the matches in a book as I see them, or as he sees them (his): two friends who have the same ones and agree on
+     every one of them get the same from both ends */
+  const sums = new Map(), sum = s => typeof s === 'string' && /^[0-9a-z]{1,4}(\.[0-9a-z]{1,8})?$/.test(s) ? s : '';
+  function mark(o, his) {
+    if (!o || !o.l) return '0'; const c = sums.get(o.k); if (c && c.l === o.l) return c.v[+!!his]; const v = [0, 1].map(f => { let n = 0, s = 0;
+      for (const z of rows(o.l)) { const x = f ? flip(z) : z; let q = 2166136261; for (const ch of x[1] + num(x)) q = Math.imul(q ^ ch.charCodeAt(0), 16777619); s = (s + (q >>> 0)) >>> 0; n++; } return n.toString(36) + '.' + s.toString(36); });
+    sums.set(o.k, { l: o.l, v }); return v[+!!his];
+  }
+
+  /* ---- who is who ----
+     Nobody has an account, so a friend is known by what he can show. With every hello two pages tell each other the sum of the
+     matches they have together (m), and the same sum is proof. A name alone is not: two friends can be called Mohamed. When he has
+     nothing to show and my book knows his name, my page says so (o), his page asks him whether that is he, and his answer (y)
+     decides; until then what we play stands by itself (u). Somebody whose name I do not know gets the sums of my other friends (c)
+     and finds himself among them. An older page says nothing at all: there the name has to do. */
+  const at = new Map(), said = new Map(), sent = new Map(), sure = new Set(), yes = new Set(), blank = new Set(), odd = new Set(), done = new Set(), ran = new Set(), mem = {};
+  const free = (p, list) => {
+    const n = plain(p.n), o = (room.S ? room.S.pl : []).filter(q => q.id !== p.id && q.id !== ME && !q.bot), t = new Set(o.map(q => at.get(q.id))), l = list.filter(x => !t.has(x.k));
+    /* who is here under his own name cannot be this one too */
+    const own = new Set(o.filter(q => !at.has(q.id) && plain(q.n) !== n).map(q => l.find(x => plain(x.n) === plain(q.n)))); return l.filter(x => !own.has(x)).sort((a, b) => b.t - a.t);
+  };
+  const named = (p, list) => { const n = plain(p.n); return n && n !== ANY ? free(p, list).filter(x => x.a.includes(n)).sort((a, b) => (plain(b.n) === n) - (plain(a.n) === n)) : []; };
+  function man(p, list = all()) {
+    const s = at.has(p.id) && list.find(x => x.k === at.get(p.id)); if (s) return s; const w = said.get(p.id), l = named(p, list); if (!w) return l[0] || null;
+    const x = [...l, ...free(p, list)].find(x => { const v = mark(x, 1); return v === w.m || w.c.includes(v); }); if (x) { at.set(p.id, x.k); sure.add(p.id); return x; } return w.m === '0' || blank.has(p.id) || odd.has(p.id) ? null : l[0] || null;
+  }
+  /* what my book has under his name while nothing shows yet that it was he */
+  const offer = (p, list = all()) => { const w = said.get(p.id); if (!w || w.y === 0) return null; const o = man(p, list); return (o ? o.u : blank.has(p.id)) ? named(p, list).find(x => x !== o) || null : null; };
+  /* his answers, one for each friend and name of his own; back: he has got something of his book back on this device */
+  const iam = () => works ? store.get('iam', null) || {} : mem, mine = p => { const q = room.S && room.S.pl.find(q => q.id === ME); return plain(q ? q.n : store.get('name', '')) + '|' + (p ? plain(p.n) : ''); }, back = () => Object.entries(iam()).some(([k, v]) => v === 1 && k.startsWith(mine()));
+  function word(p) {
+    const o = man(p), x = offer(p), w = said.get(p.id), v = { m: mark(o) }; if (x) v.o = mark(x); else if (!o && !blank.has(p.id)) { const c = free(p, all()).slice(0, 24).map(z => mark(z)); if (c.length) v.c = c; }
+    const y = w && w.o ? iam()[mine(p)] : undefined; if (y !== undefined) v.y = y; if (y === 1) yes.add(p.id); return v;
+  }
+  const marks = S => { here(); const o = {}; if (S && !room.offline) for (const p of S.pl) if (p.id !== ME && !p.bot && p.on && !near(p.id)) o[p.id] = word(p); return o; };
+
+  /* ---- writing ---- */
+  function put(list, p, lines) {
+    let o = man(p, list); const have = new Set(o ? rows(o.l).map(num) : []), more = lines.filter(x => !have.has(num(x)) && have.add(num(x))); if (!o && !more.length) return false;
+    if (!o) { const u = offer(p, list) || (said.get(p.id) || {}).o; list.push(o = { k: rid(6), n: '', a: [], l: '', t: 0 }); if (u) o.u = 1; } const n = plain(p.n); let new_ = more.length > 0; at.set(p.id, o.k);
+    if (o.n !== p.n) { o.n = p.n; new_ = true; } if (n && n !== ANY && !o.a.includes(n)) { o.a = [...o.a, n].slice(-8); new_ = true; }
+    if (more.length) { o.l = [...rows(o.l), ...more].map((x, i) => [x.slice(2, 5), i, x]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]).slice(-CAP).join(' '); o.t = Date.now(); } return new_;
+  }
+  /* he says it was he: what was played while his page was asking goes in with the rest */
+  function join(p, x) {
+    const b = man(p); at.set(p.id, x.k); sure.add(p.id); edit(list => { const i = b ? list.findIndex(z => z.k === b.k) : -1, l = i < 0 ? [] : rows(list[i].l); if (i >= 0) list.splice(i, 1); put(list, p, l); return true; });
+  }
+
+  /* a match that has just ended, once for each friend who was there to the end. An older page does not say who played at billiards:
+     there only somebody who saw the match itself can tell */
+  function note(S) {
+    const m = S && S.m; if (!m || room.offline || !LET[m.game]) return; const key = keyOf(m), L = sidesOf(S), me = L.findIndex(l => l.includes(ME)); if (me < 0) return; if (!(m.win >= 0)) { ran.add(key); return; } if (m.game === 'pool' && !m.side && !ran.has(key)) return; look = -1e9;
+    const l = S.pl.filter(p => p.id !== ME && !p.bot && p.on && !done.has(p.id + key) && !near(p.id)).map(p => [p, L.findIndex(x => x.includes(p.id))]).filter(x => x[1] >= 0), seat = id => L.flat().indexOf(id).toString(16); if (!l.length) return;
+    edit(list => l.map(([p, he]) => { done.add(p.id + key); const r = m.win >= L.length ? 'd' : he === me ? (m.win === me ? 't' : 's') : m.win === me ? 'w' : m.win === he ? 'l' : 'n'; return put(list, p, [key[0] + r + today() + seat(ME) + seat(p.id) + key.slice(1)]); }).some(Boolean));
+  }
+
+  /* friends compare their books as long as they are together; a difference that stays is mended by sending the matches themselves,
+     a part at a time and the last ones first */
+  function give(f, o, q, send) { const s = sent.get(f), l = rows(o.l), n = Math.ceil(l.length / PART), k = s ? s.n : 0, i = n - 1 - k % n; sent.set(f, { q, n: k + 1, at: performance.now() }); send({ k: 'rec', to: f, n, l: l.slice(i * PART, (i + 1) * PART).join(' ') }); }
+  function hear(f, m, send) {
+    const S = room.S, p = S && S.pl.find(x => x.id === f && !x.bot); if (!p || f === ME || near(f)) return;
+    if (m.k === 'hi') {
+      const b = m.b && typeof m.b === 'object' ? m.b[ME] : null; if (!b || typeof b !== 'object') return; const was = man(p), old = said.get(f), w = { m: sum(b.m) || '0', o: sum(b.o), y: b.y, c: Array.isArray(b.c) ? b.c.filter(sum).slice(0, 24) : [] }; said.set(f, w);
+      if (!old && w.m === '0' && !man(p)) blank.add(f); const x = w.y === 1 && offer(p), z = man(p); if (x) join(p, x); else if (w.y === 0 && z && z.u) edit(list => { const o = list.find(q => q.k === z.k); if (o) delete o.u; return !!o; });
+      /* he does not know my name but has other friends in his book: he may find me among them by the matches themselves */
+      const g = w.c.length && !(sent.get(f) || {}).n && offer(p); if (g) give(f, g, '', send);
+      const o = man(p); if ((o && o.k) !== (was && was.k) || (old ? old.o : '') !== w.o) tell(); if (!o) return; if (mark(o, 1) === w.m) { sent.delete(f); sure.add(f); if (o.n !== p.n) edit(list => put(list, p, [])); return; }
+      const s = sent.get(f); if (!x) { if (!s || s.q !== w.m) { sent.set(f, { q: w.m, n: s ? s.n : 0, at: s ? s.at : -1e9 }); return; } if (performance.now() - s.at < 2000 || s.n > rows(o.l).length / PART + 5) return; } give(f, o, w.m, send);
+    } else if (m.to === ME && typeof m.l === 'string') {
+      if (m.l.length > PART * 17) return; let l = m.l.split(' ').filter(x => LINE.test(x)).slice(0, PART).map(flip); const was = man(p); if (!l.length) return;
+      if (!sure.has(f) && !yes.has(f)) {
+        /* one match that is in my book too tells who he is. Otherwise he only has the name of a friend, and begins from nothing: I take
+           what I saw being played here and missed the end of. A device that had to get its book back takes the rest too, as one more
+           thing it lost */
+        const k = new Set(l.map(num)), b = [...(was ? [was] : []), ...free(p, all())].find(x => rows(x.l).some(y => k.has(num(y)))); if (b) { if (was && was !== b && at.has(f)) { join(p, b); } else at.set(f, b.k); sure.add(f); } else {
+          if (was && m.n === 1 && !at.has(f)) { odd.add(f); tell(); if (back()) sure.add(f); else if (!(sent.get(f) || {}).n) give(f, was, '', send); }
+          if (!sure.has(f)) l = l.filter(x => ran.has(match(x))); if (!l.length) return;
+        }
+      } else sure.add(f);
+      edit(list => put(list, p, l)); const o = man(p); if (!was && o && api.back) api.back(p, tally(o));
+    }
+  }
+
+  /* ---- counting ---- */
+  function tally(o, g, skip) {
+    const c = { w: 0, l: 0, d: 0, n: 0, t: 0, s: 0, all: 0, run: 0, day: -1 };
+    for (const x of rows(o && o.l)) { if ((g && KIND[x[0]] !== g) || (skip && match(x) === skip)) continue; const r = x[1]; c[r]++; c.all++; c.day = parseInt(x.slice(2, 5), 36); if (r === 'w') c.run = c.run > 0 ? c.run + 1 : 1; else if (r === 'l') c.run = c.run < 0 ? c.run - 1 : -1; else if (r === 'd') c.run = 0; } return c;
+  }
+  let memo = { k: '', v: null };
+  const api = {
+    on: null, back: null, GAMES: Object.values(KIND), near, note, marks, hear, tally, today: dayNo,
+    /* friends whose books know my name while this device has nothing to show; he answers once for each */
+    get asks() { const S = room.S; if (!S || room.offline) return []; const l = iam(); return S.pl.filter(p => p.id !== ME && !p.bot && p.on && !near(p.id) && (said.get(p.id) || {}).o && (man(p) || { u: 1 }).u && l[mine(p)] === undefined).map(p => ({ id: p.id, n: p.n, c: parseInt(said.get(p.id).o, 36) })); },
+    answer(v) { const o = iam(); for (const p of api.asks) o[mine(p)] = v ? 1 : 0; if (works) store.set('iam', o); tell(); room.hello(); }, get rev() { return rev; }, get list() { return all().filter(p => p.l).sort((a, b) => b.t - a.t); },
+    /* what is between me and somebody in this room, in one game or in all of them */
+    with: (p, g) => tally(room.offline || p.bot || p.id === ME || near(p.id) ? null : man(p), g),
+    /* pages of this one device playing each other: nothing is written, and the end says so */
+    self: S => !!(S && S.m && !room.offline && sidesOf(S).flat().includes(ME) && S.pl.some(p => p.id !== ME && !p.bot && near(p.id) && sidesOf(S).flat().includes(p.id))),
+    /* two people and nobody else: the numbers on the board are the lasting ones, without a match whose end has not been seen yet */
+    pair(V) {
+      if (!V || !V.m || room.offline) return null; const now = room.S && room.S.m, hush = V.m.win < 0 && now && now.win >= 0 ? keyOf(now) : '', k = [rev, V.m.seed, hush, V.pl.map(p => p.id + p.t + near(p.id))].join(); if (memo.k === k) return memo.v; const L = sidesOf(V), ids = L.flat(), p = ids.length === 2 && L.length === 2 && ids.includes(ME) && L[0].length === 1 && V.pl.find(q => ids.includes(q.id) && q.id !== ME); let v = null;
+      if (p && !p.bot && !near(p.id)) { const c = tally(man(p), V.m.game, hush); v = L[0][0] === ME ? [c.w, c.l] : [c.l, c.w]; } memo = { k, v }; return v;
+    },
+    /* the end of a match: each friend who played, how it stands now and what this match did to it */
+    duels(S) {
+      if (!S || !S.m || room.offline) return []; const L = sidesOf(S), me = L.findIndex(l => l.includes(ME)), k = keyOf(S.m), tint = i => S.m.game === 'pool' ? TEAM[i] : SEATCOL[i]; if (me < 0) return [];
+      return S.pl.filter(p => p.id !== ME && !p.bot && !near(p.id)).map(p => { const he = L.findIndex(l => l.includes(p.id)), o = he < 0 ? null : man(p), x = o && rows(o.l).find(y => match(y) === k); return x ? { n: p.n, r: x[1], c: tally(o, S.m.game), duo: he === me, a: tint(me), b: tint(he) } : null; }).filter(Boolean);
+    },
+  };
+  /* whatever may be wrong with a saved book, the game itself must go on */
+  for (const [k, d] of [['note'], ['marks', {}], ['hear'], ['with', tally()], ['pair', null], ['duels', []], ['self', false]]) { const f = api[k]; api[k] = (...a) => { try { return f(...a); } catch (e) { console.error(e); return d; } }; }
+  return api;
 })();
 
 /* ============================================================
@@ -2832,6 +3021,8 @@ const sfx = (() => {
     good() { [659, 831, 988, 1319].forEach((f, i) => tone(f, 0.15, 0.34, { at: i * 0.055, type: 'triangle' })); hiss('highpass', 5200, 0.6, 0.1, 0.5, { a: 0.03 }); }, buzz() { for (const at of [0, 0.17]) { tone(147, 0.16, 0.13, { at, type: 'sawtooth', to: 128 }); tone(110, 0.2, 0.14, { at, type: 'square', to: 98 }); } },
     shutter() { hiss('highpass', 3600, 0.7, 0.24, 0.02); tone(2300, 0.1, 0.02); hiss('highpass', 2700, 0.7, 0.2, 0.03, { at: 0.075 }); tone(1500, 0.09, 0.02, { at: 0.075 }); }, beep(n) { tone(n > 1 ? 880 : 1175, 0.12, 0.11); for (let i = 0; i < 5; i++) hiss('bandpass', 2400, 1.4, 0.05, 0.012, { at: 0.12 + i * 0.17 }); },
     heart() { for (const [at, k] of [[0, 1], [0.2, 0.75]]) { tone(68, 0.6 * k, 0.17, { at, to: 40 }); hiss('lowpass', 160, 0.7, 0.36 * k, 0.08, { at }); } }, dread() { tone(196, 0.16, 0.5, { type: 'sawtooth', to: 92 }); tone(98, 0.3, 0.5, { to: 60 }); }, gong() { [196, 262, 392].forEach((f, i) => tone(f, 0.2, 0.9, { at: i * 0.012, type: 'triangle' })); tone(65, 0.5, 0.8, { to: 38 }); hiss('highpass', 4200, 0.5, 0.14, 0.7, { a: 0.01 }); },
+    /* the number board: a stiff card falls, another lands, and a small bell when it is mine */
+    flap(mine) { hiss('bandpass', 1500, 0.8, 0.3, 0.05, { a: 0.02, to: 2600 }); hiss('lowpass', 1300, 0.7, 0.42, 0.05, { at: 0.2 }); tone(190, 0.3, 0.07, { at: 0.2, to: 110 }); hiss('lowpass', 1500, 0.7, 0.16, 0.03, { at: 0.31 }); if (mine) { tone(1047, 0.12, 0.5, { at: 0.26, type: 'triangle' }); tone(1568, 0.1, 0.7, { at: 0.34, type: 'triangle' }); } },
     /* bone on wood */
     tile(x) { const j = 0.95 + Math.random() * 0.1; tone(1720 * j, 0.26, 0.035, { x }); tone(2900 * j, 0.13, 0.022, { x }); tone(240, 0.3, 0.07, { x, to: 150 }); hiss('bandpass', 3000, 0.8, 0.32, 0.018, { x }); },
     /* a felted wooden foot set down on wood, and one piece knocking another over */
@@ -4646,6 +4837,21 @@ const ui = (() => {
   /* whose device keeps the room, and how each friend is reached */
   const wayOf = (id, full) => { const S = room.S, l = []; if (!S || room.offline) return ''; if (id === S.host) l.push('الهوست'); const w = room.ways[id]; if (w !== undefined) l.push(w === null ? 'عن طريق سيرفر' : full ? `مباشر ${w}ms` : 'مباشر'); return l.join('، '); };
   const label = p => { const e = h('small', 'way', wayOf(p.id)); e.dataset.way = p.id; return e; };
+  /* what is between me and a friend in the game that is chosen, on his own chair */
+  const past = (p, g) => { const c = book.with(p, g); if (!c.w && !c.l) return null; const e = h('small', 'past', h('i', '', 'كسبته'), h('b', '', String(c.w)), h('u', '', '–'), h('i', '', '، كسبك'), h('b', '', String(c.l))); e.title = `كسبته ${c.w}، كسبك ${c.l}`; return e; };
+  /* a board of turning numbers, like the one that stands beside the table in a club: the old number falls and the new one lands */
+  const often = n => n === 1 ? 'مرة' : n === 2 ? 'مرتين' : n + (n % 100 > 2 && n % 100 < 11 ? ' مرات' : ' مرة'), face = (c, t) => h('i', c, t);
+  const flap = (n, c) => { const e = h('b', 'flap', h('s', '', String(n)), face('', String(n))); e.style.setProperty('--c', c); return e; };
+  const turn = (e, n) => { const was = e.lastChild.textContent, t = String(n); e.classList.add('won'); e.replaceChildren(h('s', '', t), face('up', t), face('dn', was), face('up fall', was), face('dn land', t)); };
+  const board = (x, w, l) => { const a = flap(w, x.a), b = flap(l, x.b), e = h('div', 'vs', h('span', '', 'انت'), a, b, h('span', '', x.n)); e.setAttribute('role', 'img'); e.setAttribute('aria-label', `انت ${x.c.w}، ${x.n} ${x.c.l}`); e.flaps = [a, b]; return e; };
+  const words = x => x.duo ? '' : x.c.all === 1 ? 'أول جيم بينكم' : x.r === 'd' ? 'تعادلتوا ' + often(x.c.d) : x.r === 'w' && x.c.run > 1 ? 'كسبته ' + often(x.c.run) + ' ورا بعض' : x.r === 'l' && x.c.run < -1 ? 'كسبك ' + often(-x.c.run) + ' ورا بعض' : '';
+  const when = d => { const n = book.today() - d; return d < 0 ? '' : n <= 0 ? 'النهارده' : n === 1 ? 'امبارح' : n === 2 ? 'من يومين' : n < 11 ? `من ${n} أيام` : n < 60 ? `من ${n} يوم` : `من ${Math.round(n / 30)} شهور`; };
+  const played = n => n === 1 ? 'جيم واحد' : n === 2 ? 'جيمين' : n + (n % 100 > 2 && n % 100 < 11 ? ' جيمات' : ' جيم');
+  let turnT = 0;
+  /* a long name is written smaller before it is ever broken in the middle */
+  const fitNames = root => root.querySelectorAll('.vs>span:last-child').forEach(e => { e.style.cssText = ''; const f = parseFloat(getComputedStyle(e).fontSize); for (let k = f - 1; e.scrollWidth > e.clientWidth + 1 && k >= Math.max(10.5, f * 0.62); k--) e.style.fontSize = k + 'px'; if (e.scrollWidth > e.clientWidth + 1) e.style.overflowWrap = 'anywhere'; });
+  /* in a small window the end gives up what it can spare, a step at a time, until everything stands in it without scrolling */
+  const fitEnd = () => { const e = $('end'), l = ['snug', 'snugger', 'snuggest']; if (e.hidden) return; e.classList.remove(...l); for (const k of l) if (e.scrollHeight > e.clientHeight) e.classList.add(k); fitNames(e); }; addEventListener('resize', () => { fitEnd(); if (!$('book').hidden) fitNames($('book')); });
   const api = {
     vis, segs, onSegs, turns: 0,
     /* where the table may stand: the clear part of the open screen, as [top, right, bottom, left] margins; the dark behind the words follows it */
@@ -4670,14 +4876,15 @@ const ui = (() => {
     /* a room that has not answered yet */
     seek(code) { const l = $('lobby'); api.turns++; l.classList.add('seek'); head(l, 'link', 'لحظة واحدة'); setTxt($('rc'), code.toUpperCase()); $('st').disabled = true; setTxt($('st'), 'بيدوّر على الأوضة…'); },
     lobby(S) {
-      $('lobby').classList.remove('seek');
-      const me = room.pl(ME), c = S.cfg, pool = c.game === 'pool'; api.turns++; head($('lobby'), c.game, GNAME[c.game]); setTxt($('rc'), (room.code || '').toUpperCase()); segs($('lobby'), c); lens($('lobby'), c, LENS2); times($('lobby'), c.game === 'chess'); lookAt($('lobby'), c); vis($('teams'), pool); vis($('chairs'), !pool); const seated = S.pl.filter(p => p.t >= 0);
+      $('lobby').classList.remove('seek'); api.isme();
+      const me = room.pl(ME), c = S.cfg, pool = c.game === 'pool'; api.turns++; head($('lobby'), c.game, GNAME[c.game]); setTxt($('rc'), (room.code || '').toUpperCase()); segs($('lobby'), c); lens($('lobby'), c, LENS2); times($('lobby'), c.game === 'chess'); lookAt($('lobby'), c); vis($('teams'), pool); vis($('chairs'), !pool); const seated = S.pl.filter(p => p.t >= 0), four = c.duo && PAIRS.includes(c.game) && seated.length === 4 && teamList(S, 0).length === 2, my = seated.findIndex(p => p.id === ME);
+      $('lobby').style.setProperty('--me', my < 0 ? 'var(--ivory)' : pool ? TEAM[seated[my].t] : SEATCOL[four ? seated[my].t : my]);
       if (pool) for (const t of [0, 1]) {
-        const box = $('lobby').querySelector('.tm.t' + t), l = teamList(S, t), ul = box.querySelector('ul'); ul.replaceChildren(...l.map(p => h('li', p.id === ME ? 'me' : '', h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), label(p)))); if (!l.length) { const e = h('li', '', 'لسه فاضي'); e.style.opacity = 0.55; ul.append(e); }
+        const box = $('lobby').querySelector('.tm.t' + t), l = teamList(S, t), ul = box.querySelector('ul'); ul.replaceChildren(...l.map(p => h('li', p.id === ME ? 'me' : '', h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), label(p), past(p, c.game)))); if (!l.length) { const e = h('li', '', 'لسه فاضي'); e.style.opacity = 0.55; ul.append(e); }
         const b = box.querySelector('button'), mine = me && me.t === t; b.disabled = mine || l.length >= TEAM_MAX; setTxt(b, mine ? 'انت هنا' : l.length >= TEAM_MAX ? 'الفريق كامل' : 'انزل مع ' + TNAME[t]);
       } else {
-        const pairs = PAIRS.includes(c.game), duo = c.duo && pairs && seated.length === 4 && teamList(S, 0).length === 2, box = $('chairs'), max = SEATS[c.game], duel = box.classList.toggle('duel', max === 2), act = (t, w, cls) => { const b = h('button', 'chair ' + (cls || 'plus'), t); b.type = 'button'; b.addEventListener('click', () => { sfx.start(); sfx.click(); room.ask(w); }); return b; };
-        box.replaceChildren(...seated.map((p, i) => { const e = h('div', 'chair' + (p.id === ME ? ' me' : ''), h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), p.bot ? (p.lv ? h('small', 'way', LEVELS[p.lv - 1]) : null) : label(p)); e.style.setProperty('--sc', SEATCOL[duo ? p.t : i]); if (p.bot) { const x = act('', { op: 'bot', id: p.id }, 'x'); x.setAttribute('aria-label', 'شيل ' + p.n); x.append(svg('<path d="M18 6 6 18M6 6l12 12"/>')); e.append(x); } return e; }), seated.length < max ? act('ضيف كمبيوتر', { op: 'bot', lv: store.get('n.chess', 2) }) : '', me && me.t < 0 ? (seated.length < max ? act('اقعد العب', { op: 'team', t: teamList(S, 0).length <= teamList(S, 1).length ? 0 : 1 }) : '') : act('اتفرج بس', { op: 'team', t: -1 }));
+        const pairs = PAIRS.includes(c.game), duo = four, box = $('chairs'), max = SEATS[c.game], duel = box.classList.toggle('duel', max === 2), act = (t, w, cls) => { const b = h('button', 'chair ' + (cls || 'plus'), t); b.type = 'button'; b.addEventListener('click', () => { sfx.start(); sfx.click(); room.ask(w); }); return b; };
+        box.replaceChildren(...seated.map((p, i) => { const e = h('div', 'chair' + (p.id === ME ? ' me' : ''), h('span', '', p.n + (p.on ? '' : ' (النت قاطع)')), p.bot ? (p.lv ? h('small', 'way', LEVELS[p.lv - 1]) : null) : label(p), past(p, c.game)); e.style.setProperty('--sc', SEATCOL[duo ? p.t : i]); if (p.bot) { const x = act('', { op: 'bot', id: p.id }, 'x'); x.setAttribute('aria-label', 'شيل ' + p.n); x.append(svg('<path d="M18 6 6 18M6 6l12 12"/>')); e.append(x); } return e; }), seated.length < max ? act('ضيف كمبيوتر', { op: 'bot', lv: store.get('n.chess', 2) }) : '', me && me.t < 0 ? (seated.length < max ? act('اقعد العب', { op: 'team', t: teamList(S, 0).length <= teamList(S, 1).length ? 0 : 1 }) : '') : act('اتفرج بس', { op: 'team', t: -1 }));
         if (pairs && seated.length === 4) {
           if (c.duo) box.append(act('لخبط التيمات', { op: 'mix' })); const g = h('div', 'seg pair'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'تيمات ولا كل واحد لوحده');
           for (const [v, t] of [[1, 'تيمات، 2 ضد 2'], [0, 'كل واحد لوحده']]) { const b = h('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(!!c.duo === !!v)); b.addEventListener('click', () => { sfx.start(); sfx.click(); room.ask({ op: 'cfg', c: { duo: v } }); }); g.append(b); } box.append(g);
@@ -4712,7 +4919,7 @@ const ui = (() => {
           pips.dataset.k = key; const a = [];
           if (g) { let c = 0; for (let i = 1; i < 16; i++) if (i !== 8 && m.b[i] && grpOf(i) === g) { a.push(pip(i)); c++; } if (!c) a.push(pip(8)); for (; c < per; c++) a.push(pip(0, 1)); } else for (let i = 0; i < per; i++) a.push(pip(0, 1)); pips.replaceChildren(...a);
         }
-        setTxt(e.querySelector('.sc'), String(S.sc[t] || 0));
+        setTxt(e.querySelector('.sc'), String((book.pair(S) || S.sc)[t] || 0));
       }
       const fx = []; const c = m.cur; for (const k of ['dark', 'ice', 'lock', 'shake']) if (c[k] !== undefined) fx.push(k); if (m.act && !['swap', 'quake', 'dark', 'ice', 'lock', 'shake'].includes(m.act.id)) fx.push(m.act.id);
       const k = fx.join(); if ($('fx').dataset.k !== k) { $('fx').dataset.k = k; $('fx').replaceChildren(...fx.map(i => h('span', '', svg(i), AB[i].n))); }
@@ -4736,7 +4943,30 @@ const ui = (() => {
     },
     closeTip() { tipFor = null; vis($('tip'), false); vis($('hint'), true); document.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel')); },
     reveal(u, name) { const c = h('div', 'card ' + AB[u.id].k, h('small', '', name), svg(u.id), h('span', '', AB[u.id].n)); $('reveal').replaceChildren(c); setTimeout(() => { if (c.isConnected) c.remove(); }, 1750); },
-    end(o) { const e = $('end'); vis(e, !!o); if (!o) return; e.style.setProperty('--tc', o.c); setTxt(e.querySelector('h2'), o.title); setTxt(e.querySelector('p'), o.sub); e.querySelector('.rank').replaceChildren(...(o.rows || []).map(([n, v, c]) => { const l = h('li', '', h('b', '', n), h('span', '', v)); l.style.setProperty('--sc', c); return l; })); setTxt($('back'), o.back); vis($('next'), !!o.next); setTxt($('next'), o.next || ''); },
+    end(o) { const e = $('end'); clearTimeout(turnT); vis(e, !!o); if (!o) return; e.style.setProperty('--tc', o.c); setTxt(e.querySelector('h2'), o.title); setTxt(e.querySelector('p'), o.sub); e.querySelector('.rank').replaceChildren(...(o.rows || []).map(([n, v, c]) => { const l = h('li', '', h('b', '', n), h('span', '', v)); l.style.setProperty('--sc', c); return l; })); setTxt($('back'), o.back); vis($('next'), !!o.next); setTxt($('next'), o.next || ''); api.duel(); },
+    /* under the result: the lasting numbers between me and every friend who played. The one that has just changed turns over */
+    duel(still) {
+      const S = room.S, l = book.duels(S), D = $('duel'), g = S && S.m && S.m.game, one = l.length === 1, self = !one && book.self(S), go = []; vis(D, l.length > 0 || self); D.className = one ? 'one' : l.length ? 'more' : '';
+      /* against one friend only, pool and chess had nothing under the result but the wins of this room: these numbers say it better */
+      vis($('end').querySelector('.rank'), !(one && !l[0].duo && (g === 'pool' || g === 'chess') && sidesOf(S).flat().length === 2)); setTxt(D.querySelector('h3'), self ? 'الصفحتين مفتوحين على نفس الجهاز، فالجيم ده مش محسوب في السجل.' : g ? 'السجل في ' + GDEF[g] : ''); setTxt(D.querySelector('small'), one ? words(l[0]) : '');
+      D.querySelector('ul').replaceChildren(...l.map(x => {
+        if (x.duo) return h('li', 'duo', `انت و${x.n} تيم واحد: كسبتوا ${x.c.t}، خسرتوا ${x.c.s}`); const new_ = !still && (x.r === 'w' || x.r === 'l'), b = board(x, x.c.w - (new_ && x.r === 'w'), x.c.l - (new_ && x.r === 'l')); if (new_) go.push([b.flaps[x.r === 'w' ? 0 : 1], x.r === 'w' ? x.c.w : x.c.l, x.r]); return h('li', '', b);
+      }));
+      if (go.length) turnT = setTimeout(() => { if ($('end').hidden) return; go.forEach(([e, n]) => turn(e, n)); sfx.flap(go.some(x => x[2] === 'w')); }, 620); fitEnd();
+    },
+    /* friends here have a record with somebody of my name, and this device knows nothing of it: only he can say whether it was he */
+    isme() {
+      const l = hall.screen === 'lobby' && room.S && !room.S.m ? book.asks : []; vis($('isme'), l.length > 0); if (!l.length) return; const n = room.pl(ME).n; setTxt($('imP'), l.map((q, i) => (i ? 'ومع ' : 'مع ') + q.n + ' ' + played(q.c)).join('، ') + ` باسم «${n}»، والجهاز ده مفيهوش حاجة منهم.`); setTxt($('imN'), `لا، حد تاني اسمه ${n}`);
+    },
+    /* everybody I have played with, and every game */
+    book(v) {
+      const B = $('book'); if (v !== undefined) vis(B, v); if (B.hidden) return; const l = book.list;
+      $('bkL').replaceChildren(...l.map(p => {
+        const c = book.tally(p), x = { n: p.n, c, a: SEATCOL[0], b: SEATCOL[1] }, per = book.GAMES.map(g => [g, book.tally(p, g)]).filter(q => q[1].all).sort((a, b) => b[1].all - a[1].all);
+        return h('section', 'pal', board(x, c.w, c.l), h('p', 'net', [played(c.all), when(c.day) && 'آخر جيم ' + when(c.day), c.run > 1 ? 'كسبته ' + often(c.run) + ' ورا بعض' : c.run < -1 ? 'كسبك ' + often(-c.run) + ' ورا بعض' : ''].filter(Boolean).join('، ')), h('ul', '', ...per.map(([g, q]) => { const i = h('img'), more = [q.d ? 'تعادل ' + q.d : '', q.t + q.s ? `تيم واحد ${q.t} من ${q.t + q.s}` : ''].filter(Boolean).join('، '); i.alt = ''; i.src = PICS[g]; return h('li', '', i, h('span', '', GNAME[g]), h('b', '', h('i', '', String(q.w)), '–', h('i', '', String(q.l))), more ? h('small', '', more) : null); })));
+      }));
+      setTxt($('bkN'), l.length ? 'بيتحفظ على جهازك وجهاز صاحبك. ولو فتحت من جهاز جديد، ادخل بنفس اسمك والسجل يرجعلك.' : 'لسه مفيش جيمات محسوبة. العب مع صاحبك في أوضة، وأول جيم يخلص هيتسجّل هنا لوحده.'); fitNames(B); if (v) { $('bkX').focus({ preventScroll: true }); B.firstElementChild.scrollTop = 0; }
+    },
     keys(g) { $('sheet').classList.toggle('broad', g === 'fark'); setTxt($('keysT'), 'إزاي تلعب ' + GNAME[g]); $('keys').replaceChildren(...HOWTO[g].flatMap(([a, b]) => [h('dt', '', a), h('dd', '', b)])); },
     sheet(v) {
       vis($('sheet'), v); const play = hall.screen === 'game'; vis($('quit'), play); setTxt($('shX'), play ? 'كمّل لعب' : 'تمام'); if (v) { api.ways(); api.keys((room.S ? room.S.cfg : hall.cfg).game); api.cueRow(); $('vol').value = sfx.vol; setTxt($('ver'), 'النسخة ' + STAMP + (APP ? '، والبرنامج ' + APP.v : '')); segs($('sheet'), { q: store.get('q', 'auto') }); $('shX').focus({ preventScroll: true }); $('sheet').firstElementChild.scrollTop = 0; } },
@@ -5819,7 +6049,7 @@ const chess = (() => {
     if (!V) return; const m = V.m, t = performance.now(), ms = c => !m.ck ? null : c === m.tn && live() && quiet() ? Math.min(m.ck[c], room.left()) : c === m.tn && live() ? Math.min(m.ck[c], room.left()) : m.ck[c];
     for (const c of [0, 1]) if (says[c] && says[c].until < t) { says[c] = null; dirty = true; }
     [['cpN', near()], ['cpF', 1 - near()]].forEach(([el, c], i) => {
-      const e = $(el), id = manOf(m, c), p = (room.S || V).pl.find(q => q.id === id) || {}, wins = V.sc[m.order.indexOf(id)] || 0;
+      const e = $(el), id = manOf(m, c), p = (room.S || V).pl.find(q => q.id === id) || {}, wins = (dirty && book.pair(V) || V.sc)[m.order.indexOf(id)] || 0;
       if (dirty) {
         const val = l => [...l].reduce((s, k) => s + (PTS[k.toLowerCase()] || 0), 0), army = q => val([...m.b].filter(k => k !== '.' && (k === k.toLowerCase()) === !!q)), lead = army(c) - army(1 - c), got = [...m.cap[c]].sort((a, b) => 'pnbrqk'.indexOf(a.toLowerCase()) - 'pnbrqk'.indexOf(b.toLowerCase())).join(''), on = live() && m.tn === c;
         const key = JSON.stringify([id, p.n, p.on, p.lv, c, wins, got, lead, on, look, says[c] && says[c].t, SEATCOL[m.order.indexOf(id)]]); if (plateK[i] !== key) {
@@ -6503,14 +6733,17 @@ const hall = (() => {
   function scenery() { const c = room.S ? room.S.cfg : cfg; seen = lookKey(c); if (!G) return; if (shown !== c.game) { if (shown) G.cut(); shown = c.game; } const cue = inPool(c) && tab === 'cue' && screen === 'style'; dress({ cfg: cue ? { ...c, sh: 'rect' } : c }); if (inPool(c)) { for (const X of ON) X.reset(); only(null); cue ? game.showCue(cleanCue(store.get('cue', 'classic'))) : game.show(c); } else { for (const X of ALL) X.reset(); const C = screenOf(c.game); C.preview(c); only(C); G.turn(-1); } }
   function go(s) {
     const was = screen; screen = s; ui.screen(s); if (s !== 'game') { active = null; document.title = 'بين الجيمات'; hall.ended = false; } for (const X of ALL) X.on = s === 'game' && active === X; ui.gameKind(s === 'game' ? kindOf(active) : '', room.S && room.S.cfg.game);
-    if (s !== 'game') { scenery(); if (was === 'game' && G) G.cam.first = false; if (!G) requestAnimationFrame(ui.clear); } if (s === 'lobby') { ui.net(room.up, room.kind); if (room.S) ui.lobby(room.S); }
+    if (s !== 'game') { scenery(); if (was === 'game' && G) G.cam.first = false; if (!G) requestAnimationFrame(ui.clear); } if (s === 'lobby') { ui.net(room.up, room.kind); if (room.S) ui.lobby(room.S); } ui.isme();
   }
   room.on.state = (S, info) => {
-    loop.wake();
+    loop.wake(); book.note(S);
     if (info.gone) ui.toast(info.gone + ' خرج');
     if (!S.m) { cfg = { ...cfg, ...S.cfg }; if (screen === 'style' && back === 'lobby') { scenery(); ui.style(S.cfg, tab); return; } if (screen !== 'lobby') go('lobby'); else if (lookKey(S.cfg) !== seen) scenery(); ui.lobby(S); return; }
     const C = screenOf(S.m.game); if (screen !== 'game' || active !== C) { active = C; go('game'); info = { ...info, fresh: 1 }; } if (info.fresh) hall.ended = false; C.state(S, info);
   };
+  /* the book grew: a friend has just brought matches this device did not have */
+  book.on = () => { if (screen === 'lobby' && room.S && !room.S.m) ui.lobby(room.S); ui.book(); if (!$('end').hidden) ui.duel(true); };
+  let home = [], homeT = 0; book.back = (p, c) => { home.push([p.n, c]); clearTimeout(homeT); homeT = setTimeout(() => { const l = home; home = []; ui.toast(l.length > 1 ? 'السجل رجعلك' : 'السجل مع ' + l[0][0] + ' رجعلك', l.length > 1 ? 'مع ' + l.map(x => x[0]).join(' و') : `كسبته ${l[0][1].w}، كسبك ${l[0][1].l}`, 4200); }, 350); };
   room.on.shot = (a, by) => { loop.wake(); if (active === game) game.shot(a); else if (active) active.shot(a, by); };
   room.on.aim = m => { loop.wake(); if (active === game) game.aim(m); };
   /* after ten seconds without any server, say so and what to try */
@@ -6563,7 +6796,7 @@ function linkView(code) {
 ui.tiles(); $('name').value = store.get('name', ''); linkView(''); ui.clear();
 ui.onSegs($('menu'), (k, v) => { if (k === 'n') { store.set('n.' + hall.cfg.game, v); ui.menu(hall.cfg); } else k === 'len' ? hall.set(lenOf(v, hall.cfg)) : hall.set(k, v); });
 /* the arrows walk along the rail of games */
-addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d || !['menu', 'lobby'].includes(hall.screen) || !$('sheet').hidden || e.target.tagName === 'INPUT' || $('menu').classList.contains('joining') || $('lobby').classList.contains('seek')) return; const l = [...$(hall.screen).querySelectorAll('.games button')], b = l[(l.findIndex(x => x.getAttribute('aria-pressed') === 'true') + d + l.length) % l.length]; e.preventDefault(); b.focus({ preventScroll: true }); b.click(); });
+addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d || !['menu', 'lobby'].includes(hall.screen) || !$('sheet').hidden || !$('book').hidden || !$('isme').hidden || e.target.tagName === 'INPUT' || $('menu').classList.contains('joining') || $('lobby').classList.contains('seek')) return; const l = [...$(hall.screen).querySelectorAll('.games button')], b = l[(l.findIndex(x => x.getAttribute('aria-pressed') === 'true') + d + l.length) % l.length]; e.preventDefault(); b.focus({ preventScroll: true }); b.click(); });
 $('mk').addEventListener('click', () => openRoom($('mk').dataset.code || null));
 /* a name is kept as soon as it is written; the field itself stays where it is until the next change of game */
 $('name').addEventListener('change', () => { const v = cleanName($('name').value); if (v) store.set('name', v); else $('name').value = store.get('name', ''); });
@@ -6594,7 +6827,7 @@ if (!TOUCH && self === top && !FLOAT && !IN_CLAUDE && !APP) {
 const say = m => { if (APP && window.chrome && chrome.webview) chrome.webview.postMessage(m); };
 if (APP && window.chrome && chrome.webview) {
   const pins = document.querySelectorAll('.pin'); let top = false;
-  let fresh = false; const idle = () => hall.screen === 'menu' && !room.S && !room.code && $('sheet').hidden && !/INPUT/.test((document.activeElement || {}).tagName);
+  let fresh = false; const idle = () => hall.screen === 'menu' && !room.S && !room.code && $('sheet').hidden && $('book').hidden && !/INPUT/.test((document.activeElement || {}).tagName);
   const change = () => { if (fresh && idle()) { fresh = false; say('fresh'); } }; ticker.add(change); const was = room.on.old; room.on.old = () => { was(); say('check'); };
   chrome.webview.addEventListener('message', e => {
     if (e.data === 'new' && !fresh) { fresh = true; if (!idle()) ui.toast('نزلت نسخة جديدة', 'هتشتغل أول ما ترجع للقايمة.', 5000); change(); return; }
@@ -6626,8 +6859,9 @@ if (IN_CLAUDE) $('cp').textContent = 'انسخ الكود';
 $('bCam').addEventListener('click', () => { sfx.click(); hall.nextCam(); });
 $('bSet').addEventListener('click', () => { $('quit').textContent = room.offline ? 'ارجع للقايمة' : 'اقفل الجيم وارجع للأوضة'; ui.sheet(true); });
 document.querySelectorAll('.set').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); ui.sheet(true); }));
+document.querySelectorAll('.rec').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); ui.book(true); })); $('bkX').addEventListener('click', () => { sfx.click(); ui.book(false); }); for (const [b, v] of [['imY', true], ['imN', false]]) $(b).addEventListener('click', () => { sfx.start(); sfx.click(); book.answer(v); ui.isme(); }); $('book').addEventListener('click', e => { if (e.target === $('book')) ui.book(false); });
 $('shX').addEventListener('click', () => ui.sheet(false)); $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) ui.sheet(false); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) ui.sheet(false); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('book').hidden) ui.book(false); else if (!$('sheet').hidden) ui.sheet(false); });
 $('vol').addEventListener('input', e => { sfx.start(); sfx.vol = +e.target.value; });
 $('quit').addEventListener('click', () => { ui.sheet(false); if (room.offline) leaveRoom(); else room.ask({ op: 'lobby' }); });
 $('again').addEventListener('click', () => { sfx.start(); ui.end(null); room.ask({ op: 'start' }); });
@@ -6673,7 +6907,7 @@ async function load3D() {
     document.addEventListener('visibilitychange', () => { if (revive) revive(); }); revive();
   });
   hall.update(0.016, 0.016); await G.prepare();
-  if (window.HOLD) window.BG = { game, table, chess, snakes, fark, CC, chessTurn, brain, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, pkMoves, pkScore, pkName, pkIn, snkXY, snkMap, SNK, DT28, GEO, simulate, FKC, fkVal, fkAim, fkPlan, fkDealt, FKT, evMs }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
+  if (window.HOLD) window.BG = { book, game, table, chess, snakes, fark, CC, chessTurn, brain, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, pkMoves, pkScore, pkName, pkIn, snkXY, snkMap, SNK, DT28, GEO, simulate, FKC, fkVal, fkAim, fkPlan, fkDealt, FKT, evMs }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
   else { hall.update(0.016, 0.016); G.render(0.016, false); awake = true; loop.wake(); }
   $('c').classList.add('on'); $('load').remove(); say('ready');
   if (!window.HOLD) setTimeout(() => { if (G.stage === 'pool') G.cueStyle(cleanCue(store.get('cue', 'classic'))); G.prepare(true); }, 500);
