@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وسلم وثعبان وبوكر وبصرة وآخر كارت ودومنة وفركش والترماي وعفريت العلبة ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202612281113 1 0.170.0">
+<meta name="beyn" content="202612281133 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8397,7 +8397,7 @@ const jack = (() => {
       if (r > 0.3) for (let t = T * 0.3; t < T - 0.1; t += lerp(0.7, 0.4, r)) later(t, sfx.heart);
     },
     dud(e) {
-      const P = J.P, x = seat(e.to)[0], done = () => { D.good--; tokens(); say(e.to, 'فاضية!'); mine(e.to) ? sfx.phew(0) : sfx.lid(0.7, x * 0.4); hops(e.to, 0.022); }; J.hot = D.mad ? 0.35 : 0;
+      ui.hint(''); const P = J.P, x = seat(e.to)[0], done = () => { D.good--; tokens(); say(e.to, 'فاضية!'); mine(e.to) ? sfx.phew(0) : sfx.lid(0.7, x * 0.4); hops(e.to, 0.022); }; J.hot = D.mad ? 0.35 : 0;
       if (!e.f) { done(); shine(0); go(0.26, k => hinge(0.16 * Math.sin(Math.PI * k)), () => { hinge(0); sfx.lid(0.6); }); G.burst(0, BY, JTOP, '#cbb894', 14, 0.35, { life: 0.5, g: 0.3, size: 0.011, hot: 0.7 }); return; }
       /* only his eyes come over the edge, and down again */
       lidTo(0.13, 0.95); sfx.lid(0.8); G.st.shake = 0.01; go(0.18, k => { P.up = 0.46 * out(k); }); go(0.36, k => { P.tilt = 0.14 * Math.sin(k * Math.PI * 4); }, () => { P.tilt = 0; }, 0.2); later(0.14, () => sfx.laugh(0)); go(0.15, k => { P.up = 0.46 * (1 - k); }, () => { P.up = 0; }, 0.62); lidTo(0.12, 0, () => { sfx.lid(1); done(); shine(0); }, 0.74);
@@ -8406,7 +8406,8 @@ const jack = (() => {
     again(e) { say(e.by, 'يلعب تاني'); }, gift(e) { say(e.by, 'أخد كارت'); sfx.card(); }, round() {},
     /* out he comes */
     pop(e) {
-      const P = J.P, T = secs(e), first = e.via || e.of, me = mine(first), v = e.via ? 0.42 : 0, [x, y] = seat(first), hit = 0.4, big = me ? 2.1 : 1; D.bad--; tokens(); J.hot = 0.55; shine(0.45, x * 0.55, BY + (y - BY) * 0.55, 0.6); sfx.boing(0); G.st.shake = 0.012; G.burst(0, BY, JTOP, '#ffcf6a', 40, 1.1, { life: 0.8, g: 1.5, size: 0.012 }); PA.throw(0, -BY, JTOP, 26, 1.1, 0.5, ['#ffd23f', '#e2467a', '#35c8b4', '#fff3d2']);
+      /* what is said now stands where the advice was */
+      ui.hint(''); const P = J.P, T = secs(e), first = e.via || e.of, me = mine(first), v = e.via ? 0.42 : 0, [x, y] = seat(first), hit = 0.4, big = me ? 2.1 : 1; D.bad--; tokens(); J.hot = 0.55; shine(0.45, x * 0.55, BY + (y - BY) * 0.55, 0.6); sfx.boing(0); G.st.shake = 0.012; G.burst(0, BY, JTOP, '#ffcf6a', 40, 1.1, { life: 0.8, g: 1.5, size: 0.012 }); PA.throw(0, -BY, JTOP, 26, 1.1, 0.5, ['#ffd23f', '#e2467a', '#35c8b4', '#fff3d2']);
       const L = T - 0.24; /* the lid flies off to the far side, whichever way the box stands, and is back when he is */ const wx = x > 0.1 ? -0.17 : 0.17; go(L, k => { const h = Math.sin(Math.PI * Math.pow(k, 0.62)); P.lid = 0.5 * h; P.lidX = wx * h; P.lidZ = -0.2 * h; P.lidA = -TAU * 3 * k; P.lidB = TAU * 2 * k; }, () => { P.lid = P.lidX = P.lidZ = P.lidA = P.lidB = 0; sfx.lid(1.1); });
       go(0.16, k => { P.up = 1.2 * out(k); }); go(0.75, k => { P.up = 1 + 0.2 * Math.cos(k * 16) * (1 - k) ** 2; }, null, 0.16); go(0.2, k => { P.lean = -0.16 * Math.sin(Math.PI * k / 2); }, null, 0.08);
       go(0.12, k => { P.to = goal(first); P.reach = k * k; P.lean = lerp(-0.16, 0.42, k); P.big = lerp(1, big, k * k); }, () => strike(e, first), hit - 0.12); if (e.via) go(0.17, k => { const a = goal(first), b = goal(e.of), e2 = soft(k); P.to = a.map((q, i) => lerp(q, b[i], e2)); P.big = lerp(big, mine(e.of) ? 2.1 : 1, e2); P.yaw = near(yawOf(first) + near(yawOf(e.of) - yawOf(first)) * e2); }, () => strike(e, e.of), hit + v - 0.17);
