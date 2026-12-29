@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وسلم وثعبان وبوكر وبصرة وآخر كارت ودومنة وفركش والترماي والفتيل ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202612290003 1 0.170.0">
+<meta name="beyn" content="202612291549 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -572,6 +572,76 @@ body:has(#end:not([hidden])) #fz :is(#fzn,#fzi,#fza){visibility:hidden}
 @media(max-width:350px){#fza .fzg .act{padding-inline:7px;font-size:13.5px}}
 @media(min-width:1500px) and (min-height:860px){#fzn .seat b{font-size:20px}.fzcn .cd{width:20px;height:28px}.fzcn .ps{width:23px;height:23px}#fza .act{min-height:64px;font-size:22px;padding-inline:26px}#fza .thin,#fza .thin.me{font-size:19px}.fusegame #hint{bottom:calc(92px + env(safe-area-inset-bottom))}#fzt{max-width:360px}#fzt>b{font-size:30px}#fzt p{font-size:18px}#fzt small{font-size:16px}}
 /* the pictures take the room there is, and do not ask for more */.faces{grid-template-columns:repeat(auto-fill,minmax(max(60px,calc((100% - 40px)/4)),1fr));width:0;min-width:100%}.faces .chip{padding:4px 2px 7px;gap:4px;font-size:13px}.faces .art{width:min(100%,74px);aspect-ratio:1;height:auto;border-radius:9px;object-fit:cover}.faces .chip>svg{width:52px;height:52px}.faces .chip:disabled{pointer-events:none;background:none}.faces .chip:disabled>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5;margin-block:-2px}.faces .chip:disabled .art{filter:grayscale(1) brightness(.42)}
+
+/* ---- people ----
+   a friend is a token from the table, with his letter or his picture on it; the green light says that he is here */
+.tok{--c:#b8452c;--s:36px;position:relative;flex:none;display:grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;font:400 calc(var(--s)*.56)/1 Rakkas,serif;font-style:normal;color:#fff6de;text-shadow:0 1.5px 0 rgba(0,0,0,.35);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 78%,#fff),var(--c) 58%,color-mix(in srgb,var(--c) 72%,#000));box-shadow:inset 0 0 0 calc(var(--s)*.06) rgba(255,246,222,.32),inset 0 calc(var(--s)*-.07) 0 rgba(0,0,0,.22),0 3px 9px rgba(0,0,0,.42)}
+.tok::before{content:attr(data-l);transform:translateY(-4%)}.tok img{position:absolute;inset:calc(var(--s)*.075);width:calc(100% - var(--s)*.15);height:calc(100% - var(--s)*.15);border-radius:50%;object-fit:cover}
+.tok.on::after{content:"";position:absolute;inset-inline-end:-2%;bottom:-2%;width:30%;height:30%;border-radius:50%;background:#62d483;box-shadow:0 0 0 calc(var(--s)*.07) var(--rim,#150b07)}
+.tok.off{filter:saturate(.3) brightness(.66)}
+.bdg{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px 1px;border-radius:10px;background:var(--red);color:#2a0a04;font-weight:800;font-size:13px;line-height:1}
+.solo .alt:disabled{opacity:.45;box-shadow:inset 0 0 0 1px var(--line)}
+.link{justify-self:center;padding:3px 6px;border-radius:7px;color:var(--ivory);font-weight:700;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(246,239,221,.45)}@media(hover:hover){.link:hover{text-decoration-color:currentColor}}@media(pointer:coarse){.link{padding:8px 12px;margin-block:-5px}}
+/* on the first screen: my own name, and who is here */
+.nick.has{display:none}
+.self{display:flex;align-items:center;gap:9px;height:40px;max-width:200px;padding-inline:7px 14px;border-radius:12px;background:rgba(8,4,2,.6);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:16px}.self .tok{--s:27px}.self b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.mast h1,.mast .icons{flex:none}.crew{display:contents}.crew .ones{flex:0 9999 auto;display:flex;flex-wrap:wrap;gap:0 7px;height:40px;overflow:hidden}.crew .ones:empty{display:none}.crew .mini .one{padding-inline:3px;background:none;box-shadow:none}.crew .mini .one span{display:none}.crew .mini{gap:0 2px}.crew .all{margin-inline-start:-4px}
+.crew button{transition:filter .12s}@media(hover:hover){.crew button:hover,.self:hover,.ask-in button:not(:disabled):hover{filter:brightness(1.3)}}
+.crew .one{flex:none;display:flex;align-items:center;gap:8px;height:40px;max-width:190px;padding-inline:3px 13px;border-radius:20px;background:rgba(8,4,2,.6);box-shadow:inset 0 0 0 1px var(--line);text-align:start;line-height:1.15;--rim:#0d0705}
+.crew .one b,.crew .one small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crew .one b{font-size:14.5px;font-weight:700}.crew .one small{font-size:11.5px;color:var(--dim);font-weight:500}.crew .tok{--s:34px}
+.crew .all{position:relative;flex:none;height:40px;padding:0 13px;border-radius:12px;display:flex;align-items:center;gap:8px;background:rgba(8,4,2,.6);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:15px;white-space:nowrap}.crew .all svg{width:19px;height:19px;color:var(--brass)}
+.crew .all .bdg{position:absolute;top:-7px;inset-inline-end:-6px;box-shadow:0 0 0 2.5px #120a07}
+#setMe .alt{width:100%;justify-content:flex-start;padding-inline:12px}#setMe .tok{--s:28px;margin-top:-2px}
+/* the friends' page */
+#pals>div{width:min(560px,100%);gap:14px}.pl #palF{align-items:center}.pl #palF .field{flex:1.7}.pl #palM{margin-top:-6px}#palL{display:grid;gap:15px}#palL:empty{display:none}
+.pl h3{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:14.5px;font-weight:600;color:var(--dim)}.pl ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pl li{display:flex;align-items:center;gap:12px;min-height:60px;padding:7px 12px 7px 9px;border-radius:14px;background:rgba(0,0,0,.28);--rim:#1b0e08}
+.pl li .tok{--s:44px}.pl li>div{flex:1;line-height:1.3}.pl li b{display:block;font-size:17.5px;font-weight:700}.pl li small{display:block;font-size:13.5px;color:var(--dim)}.pl li b,.pl li small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pl li>small{flex:none}
+.pl li .act,.pl li .alt{flex:none;min-height:40px;padding:2px 15px 6px;font-size:15px;border-radius:11px;box-shadow:inset 0 -3px 0 var(--e),inset 0 1px 0 rgba(255,255,255,.14)}.pl li .alt:disabled{opacity:.75}.pl li .kick:not(.sure){background:rgba(246,239,221,.12);box-shadow:none;color:var(--ivory)}
+.pl .asks li{background:color-mix(in srgb,var(--brass) 20%,rgba(0,0,0,.3));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass) 50%,transparent)}
+.pl .gone li{min-height:50px;background:none;box-shadow:inset 0 0 0 1px rgba(246,239,221,.09)}.pl .gone .tok{--s:34px}.pl .gone b{font-size:16px;font-weight:600;color:var(--dim)}.pl .none{text-align:center;padding:8px 14px}
+/* an invitation: it comes down from above whatever is on, with the picture of the game */
+#inv{position:fixed;z-index:30;top:calc(12px + env(safe-area-inset-top));left:0;right:0;margin-inline:auto;width:min(430px,calc(100vw - 20px));display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;padding:13px 14px 15px;border-radius:18px;background:linear-gradient(#2a160d,#170b06);box-shadow:inset 0 0 0 1px var(--line),inset 0 2px 0 rgba(222,170,84,.7),0 22px 60px rgba(0,0,0,.65);overflow:hidden;animation:invin .42s cubic-bezier(.2,1.3,.4,1) both}#inv.still{animation:none}@keyframes invin{0%{transform:translateY(-130%)}}
+#inv .pic{grid-row:1/3;width:84px;height:84px;border-radius:12px;object-fit:cover;box-shadow:0 0 0 3px var(--ivory)}#inv p{margin:0;display:flex;align-items:center;gap:9px;font-size:18.5px;font-weight:700;line-height:1.25}#inv p .tok{--s:32px}#inv p span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#inv .row .act,#inv .row .alt{min-height:42px;font-size:16px;white-space:nowrap}#inv .sure{--f1:#ff8a6c;--f2:#e4482f;--e:#8e1f10}#inv i.t{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--brass);transform-origin:right;animation:invt 45s linear both}@keyframes invt{to{transform:scaleX(0)}}
+/* in the room: friends to call in, and somebody who is not one yet */
+.addp{flex:none;display:flex;align-items:center;gap:5px;height:28px;padding:0 9px 1px 11px;border-radius:9px;background:rgba(0,0,0,.36);font-size:13.5px;font-weight:700;white-space:nowrap}.addp svg{width:14px;height:14px}.addp.did{padding-inline:0;color:var(--dim);background:none;font-weight:500;font-size:12.5px}button.addp:disabled{opacity:.6}.chair .addp{margin-inline-start:auto}:is(.chair,.tm li):has(>.addp) .way{display:none}.chair .past+.addp{margin-inline-start:0}.tm li .addp{min-height:0;height:24px;margin-inline-start:auto;padding-inline:8px 9px;background:rgba(0,0,0,.34);font-size:13px}@media(hover:hover){button.addp:not(:disabled):hover{background:rgba(0,0,0,.62)}}
+.ask-in{display:flex;align-items:center;gap:7px;flex-wrap:wrap;height:38px;overflow:hidden}.ask-in.mini{gap:7px 3px}.ask-in.mini button span{display:none}.ask-in.mini button,.ask-in.mini .sent{padding:0 2px;background:none;box-shadow:none}.ask-in.mini .sent{opacity:.45}.ask-in>span{font-size:14px;color:var(--dim);margin-inline-end:2px}.ask-in button{display:flex;align-items:center;gap:7px;height:38px;max-width:150px;padding-inline:3px 12px;border-radius:19px;background:rgba(246,239,221,.1);box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14.5px;--rim:#1a0f0a}.ask-in button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ask-in .tok{--s:32px}.ask-in .sent{background:none;color:var(--dim)}
+/* an account */
+#acc>div{width:min(430px,100%);gap:12px}#acc form{display:grid;gap:12px}#acc .field{height:48px}#acc label{display:grid;gap:5px;font-size:14px;color:var(--dim)}#acc .field,#acc label .field{color:var(--ivory)}#acc .kod{letter-spacing:.08em;text-transform:uppercase}.pw{position:relative;display:block}.pw .field{padding-inline-end:52px}.eye{position:absolute;inset-inline-end:4px;top:4px;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--dim)}.eye svg{width:20px;height:20px}.eye[aria-pressed=true]{color:var(--brass)}
+#acc .or{display:flex;align-items:center;gap:12px;margin:0;font-size:13.5px;color:var(--dim)}#acc .or::before,#acc .or::after{content:"";flex:1;height:1px;background:var(--line)}.mid{text-align:center}#acc .shut{margin-top:-2px;color:var(--dim);font-weight:600}
+a.alt{text-decoration:none}.dc{--f1:#6672f5;--f2:#4d59e0;--e:#333cab;--x:#fff}.dc svg,.tied svg{width:22px;height:22px;fill:currentColor;stroke:none}.tied{align-items:center;justify-content:space-between}.tied .link{flex:none!important}.tied p span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tied p svg{flex:none}.tied p{display:flex;align-items:center;gap:9px;color:var(--ivory);font-size:15px}.tied svg{color:#8f99ff}
+#acc .pin{margin:2px 0;text-align:center;font:400 84px/1 Rakkas,serif;color:var(--ivory);text-shadow:3px 4px 0 #333cab;letter-spacing:.04em}
+#acc .gone{--f1:#ff8a6c;--f2:#e4482f;--e:#8e1f10;--x:#fff6de}#acc .who{display:flex;align-items:center;gap:15px}#acc .who .tok{--s:64px}#acc .who h2{font-size:32px;line-height:1.25;overflow-wrap:anywhere}#acc .who small{font-size:14px;color:var(--dim)}#acc .dots{display:flex;justify-content:space-between;gap:4px}#acc .dots button{padding:3px;border-radius:50%}#acc .dots .tok{--s:32px}#acc .dots [aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ivory)}.fold{display:grid}
+/* the owner's word: a cloth hung across the street, above the table */
+.mast{position:relative;z-index:2}.cloth{position:absolute;z-index:1;top:calc(var(--vt,70px) + 10px);left:calc(var(--vl,0px) + 38px);right:calc(var(--vr,360px) + 38px);max-width:620px;margin-inline:auto;pointer-events:none;transform-origin:50% -40px;animation:hung .75s cubic-bezier(.3,1.5,.5,1) both}@keyframes hung{0%{transform:translateY(-190px) rotate(-3deg)}60%{transform:rotate(1.1deg)}}
+.cloth p{position:relative;margin:0;padding:13px 46px 15px;text-align:center;font:400 27px/1.25 Rakkas,serif;color:#a3231a;pointer-events:auto;overflow-wrap:anywhere;background:linear-gradient(90deg,rgba(70,40,10,.28),transparent 7% 30%,rgba(70,40,10,.12) 36%,transparent 43% 66%,rgba(70,40,10,.13) 72%,transparent 80% 94%,rgba(70,40,10,.3)),linear-gradient(#f7ecd0,#e7d5ab);clip-path:polygon(0 3px,25% 7px,50% 9px,75% 7px,100% 3px,100% calc(100% - 6px),75% calc(100% - 2px),50% 100%,25% calc(100% - 2px),0 calc(100% - 6px))}.cloth .long{font-size:21px;padding-block:17px 16px}
+.cloth small{display:block;font:600 13px/1.3 Alexandria,sans-serif;color:#5b3a1e;margin-top:2px}.cloth button{position:absolute;inset-inline-end:10px;top:50%;translate:0 -50%;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#7a4a2a}.cloth button svg{width:17px;height:17px}
+.rope{position:absolute;top:5px;width:96px;height:2px;background:repeating-linear-gradient(90deg,#c9a56a 0 5px,#8c6a38 5px 8px)}.rope:first-child{right:calc(100% - 4px);transform-origin:right;transform:rotate(17deg)}.rope:nth-child(2){left:calc(100% - 4px);transform-origin:left;transform:rotate(-17deg)}
+/* a game that he has closed: its shutter is down */
+.sh{position:absolute;inset:0;z-index:2;border-radius:inherit;background:repeating-linear-gradient(#aab0b2 0 1px,#858c8f 1px 7px,#5b6164 7px 9px);display:grid;place-items:center;overflow:hidden;font-style:normal;animation:shd .5s cubic-bezier(.5,0,.6,1) both}.sh::after{content:"";position:absolute;inset:auto 0 0;height:6px;background:linear-gradient(#6b7174,#3c4144)}.sh b{font:400 21px/1 Rakkas,serif;color:#a3231a;transform:rotate(-7deg) translateY(-10px);text-shadow:0 1px 0 rgba(255,255,255,.25)}@keyframes shd{0%{transform:translateY(-101%)}80%{transform:none}90%{transform:translateY(-4%)}}.games button:has(.sh) span{z-index:3}
+@media(min-height:900px) and (min-width:1400px){.self,.crew .ones,.crew .one,.crew .all{height:48px}.crew .one{border-radius:24px;max-width:230px}.crew .tok{--s:42px}.crew .one b,.crew .all{font-size:17px}.crew .one small{font-size:13px}.self{font-size:18px;max-width:240px}.self .tok{--s:32px}.cloth p{font-size:34px}.cloth .long{font-size:27px}.cloth small{font-size:15px}.ask-in,.ask-in button{height:44px}.ask-in button{border-radius:22px;font-size:16.5px}.ask-in .tok{--s:38px}.addp{font-size:15px}}
+@media(max-height:540px){.self,.crew .ones,.crew .one,.crew .all{height:36px}.crew .tok{--s:30px}.crew .one b{font-size:13.5px}.crew .one small{font-size:11px}.crew .all{font-size:14px}.self{font-size:15px}.ask-in,.ask-in button{height:32px}.ask-in .tok{--s:27px}.cloth{top:calc(var(--vt,60px) + 4px)}.cloth p{font-size:21px;padding-block:11px 11px}.cloth .long{font-size:17px;padding-block:13px 12px}.cloth small{font-size:12px;margin-top:0}}
+@media(max-height:620px) and (min-width:440px){#pals>div{gap:11px}#palL{gap:11px}.pl li{min-height:52px;padding-block:5px}.pl li .tok{--s:38px}.pl .gone li{min-height:44px}#acc>div{width:min(430px,100%)}#acc .field{height:44px}.eye{top:2px}}
+/* the words of those who are here give way first, then the word on the button: a token stays readable longest */
+@media(max-width:900px){.crew .one{max-width:150px}}
+@media(max-width:760px){.crew .one{padding-inline:3px;background:none;box-shadow:none}.crew .one span{display:none}.self{max-width:140px}}
+/* a small window on its side: everything stands in the one line at the top */
+@media(max-width:640px) and (min-aspect-ratio:19/20){.self,.crew .ones,.crew .one,.crew .all{height:34px}.self{max-width:118px;padding-inline:5px 10px;gap:6px;font-size:14px}.self .tok{--s:24px}.crew .one{padding-inline:1px}.crew .ones{gap:0 4px}.crew .tok{--s:28px}.crew .all{padding-inline:9px;margin:0}.crew .all span{display:none}.nick input{flex:1 1 104px}
+.cloth{top:2px;left:8px;right:8px;z-index:3}.cloth p{font-size:18px;padding:8px 44px 8px 14px}.cloth .long{font-size:15px;line-height:1.3;padding-block:10px 9px}.cloth small{display:inline;font-size:11px;margin-inline-start:9px}.rope{display:none}.sh b{font-size:12px;transform:none}}
+/* a phone standing up: they get a line of their own, over the far side of the table */
+@media(max-width:560px) and (max-aspect-ratio:19/20){.crew{position:absolute;display:flex;align-items:center;gap:7px;top:calc(56px + env(safe-area-inset-top));inset-inline:var(--pad);pointer-events:none}.crew button{pointer-events:auto}.crew .ones{gap:0 8px;height:44px;padding:3px}.crew .one{padding:0;height:38px;border-radius:50%}.crew .tok{--s:38px;--rim:#241009}.crew .all{height:38px;margin-inline-start:auto}.self{height:38px;max-width:142px;font-size:15px}.cloth{top:calc(var(--vt,60px) + 50px);left:12px;right:12px}.cloth p{font-size:20px;padding:13px 42px 14px 18px}.cloth .long{font-size:16.5px;padding-block:14px}.rope{display:none}.sh b{font-size:12px;transform:none}}
+@media(max-width:560px) and (max-aspect-ratio:19/20) and (max-height:600px){.cloth{z-index:3;top:calc(var(--vt,60px) + 2px)}}
+@media(max-width:560px){.pl li{gap:10px}.pl li .act,.pl li .alt{padding-inline:13px}.pl .rec{display:none}#inv .pic{width:72px;height:72px}#inv{gap:4px 11px;padding:11px 11px 14px}#inv p{font-size:17px}}
+@media(max-width:400px){.pl li div small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.35}.pl li>small{max-width:44%;text-align:end}.pl #palF .alt{flex:none;padding-inline:12px;font-size:15px;white-space:nowrap}.pl #palF .field{padding-inline:12px;font-size:15.5px}}
+@media(max-width:380px){.self{max-width:112px;padding-inline:5px 9px;gap:6px}.self .tok{--s:24px}.pl li .tok{--s:36px}#acc .dots{gap:0}#acc .dots button{padding:2px}#acc .dots .tok{--s:25px}#inv p{font-size:15.5px}#inv p .tok{--s:27px}#inv .row{gap:6px}#inv .row .act,#inv .row .alt{padding-inline:7px;font-size:14.5px}#inv .row .alt{flex:1.3}}
+.joining .crew,.seek .ask-in{display:none}.tight .ask-in,.tight .ask-in button{height:32px}.tight .ask-in .tok{--s:27px}/* on a narrow chair the sign alone has to do, and the name keeps its room */
+.chairs>.chair:not(.plus),.tm ul{container-type:inline-size}@container (max-width:176px){.addp:not(.did){gap:0;padding-inline:8px}.addp span,.addp.did{display:none}.addp svg{width:16px;height:16px;stroke-width:2.6}}
+.chair>span,.tm li>span:first-child,.self b,.crew .one b,.pl li b,.ask-in button span{unicode-bidi:plaintext}
+.tm li:has(.addp){flex-wrap:nowrap}.tighter .tm li .addp{height:auto;padding-block:0;font-size:12px;line-height:1.25}.tighter .tm li .addp svg{width:11px;height:11px}
+/* the friends to call, when they had to move up beside the code of the room */
+.mast .ask-in{flex:0 9999 auto;flex-wrap:wrap;gap:4px 6px;height:34px;overflow:hidden}.mast .ask-in>span,.mast .ask-in button span{display:none}.mast .ask-in button,.mast .ask-in .sent{height:34px;padding:0 1px;background:none;box-shadow:none}.mast .ask-in .tok{--s:30px}.mast .ask-in .sent{opacity:.45}
+@media(max-aspect-ratio:19/20){#lobby.tighter #how:not(.bad),#lobby:has(#how.bad) .mast .ask-in{display:none}.mast .ask-in{position:absolute;top:calc(100% + 2px);inset-inline:var(--pad) calc(var(--pad) + 74px);height:40px}#lobby.tighter .look span{display:none}.mast .ask-in button,.mast .ask-in .sent{height:40px}.mast .ask-in .tok{--s:36px;--rim:#241009}}
 </style>
 </head>
 <body>
@@ -581,6 +651,8 @@ body:has(#end:not([hidden])) #fz :is(#fzn,#fzi,#fza){visibility:hidden}
   <header class="mast">
     <h1>بين الجيمات</h1>
     <label class="nick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.500"/><path d="M4 21c.6-4.200 3.800-6.500 8-6.500s7.400 2.300 8 6.500"/></svg><input id="name" maxlength="14" autocomplete="nickname" aria-label="اسمك" placeholder="اكتب اسمك"></label>
+    <button id="self" class="self" type="button" hidden></button>
+    <div id="crew" class="crew" hidden></div>
     <div class="icons"><button class="ico pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="ico pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button><button class="ico rec" type="button" title="السجل" aria-label="السجل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.660v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978"/><path d="M14 14.660v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978"/><path d="M18 9h1.500a1 1 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6 9H4.500a1 1 0 0 1 0-5H6"/></svg></button><button class="ico set" type="button" title="الإعدادات" aria-label="الإعدادات"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   </header>
   <div class="view"><button class="look" type="button"></button></div>
@@ -602,6 +674,7 @@ body:has(#end:not([hidden])) #fz :is(#fzn,#fzi,#fza){visibility:hidden}
     </div>
   </div>
   <div class="games" data-k="game" role="group" aria-label="اللعبة"></div>
+  <div id="cloth" class="cloth" role="note" hidden></div>
 </main>
 
 <section id="lobby" class="deck" hidden>
@@ -620,6 +693,7 @@ body:has(#end:not([hidden])) #fz :is(#fzn,#fzi,#fza){visibility:hidden}
         <div class="tm t1"><h3>الأزرق</h3><ul></ul><button type="button" data-t="1">انزل مع الأزرق</button></div>
       </div>
       <div id="chairs" class="chairs" hidden></div>
+      <div id="askin" class="ask-in" role="group" aria-label="صحابك اللي فاتحين" hidden></div>
       <p id="spec" class="net"></p>
     </div>
     <div class="opts">
@@ -715,6 +789,7 @@ body:has(#end:not([hidden])) #fz :is(#fzn,#fzi,#fza){visibility:hidden}
   <h2 id="shT">الإعدادات</h2>
   <div class="two">
     <div>
+      <div id="setMe" hidden><span class="lab">الأكونت</span><button class="alt" type="button"></button></div>
       <label><span class="lab">الصوت</span><input id="vol" type="range" min="0" max="1" step="0.05"></label>
       <div><span class="lab">الجرافيكس</span><div class="seg" data-k="q"><button data-v="auto" type="button">تلقائي</button><button data-v="2" type="button">عالي</button><button data-v="1" type="button">متوسط</button><button data-v="0" type="button">خفيف</button></div></div>
       <div id="ways" hidden><span class="lab">اللي في الأوضة</span><ul></ul></div>
@@ -736,6 +811,21 @@ body:has(#end:not([hidden])) #fz :is(#fzn,#fzi,#fza){visibility:hidden}
   <p id="imP"></p>
   <div class="row"><button id="imY" class="go" type="button">أيوه، رجّعهم</button><button id="imN" class="alt" type="button"></button></div>
 </div></div>
+<div id="pals" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="palT"><div class="pl">
+  <h2 id="palT">صحابك</h2>
+  <form id="palF" class="row"><input id="palN" class="field" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="اسم أكونت صاحبك" placeholder="اسم أكونت صاحبك"><button class="alt">ابعت طلب</button></form>
+  <p id="palM" class="net" role="status" hidden></p>
+  <div id="palL"></div>
+  <div class="row"><button id="palX" class="go" type="button">تمام</button></div>
+  <button id="palD" class="link" type="button" aria-pressed="false" hidden></button>
+</div></div>
+<div id="acc" class="sheet" hidden role="dialog" aria-modal="true" aria-label="الأكونت"><div></div></div>
+<div id="mine" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="mnT"><div>
+  <h2 id="mnT">السجل ده بتاعك؟</h2>
+  <p id="mnP"></p>
+  <div class="row"><button id="mnY" class="go" type="button">أيوه، ضيفه لأكونتي</button><button id="mnN" class="alt" type="button">لا، سيبه</button></div>
+</div></div>
+<div id="inv" role="alertdialog" aria-label="دعوة" hidden></div>
 <div id="away" class="sheet" hidden><div><h2>اللعبة في الشباك الصغير</h2><p>سيب الصفحة دي مفتوحة وراه. لو قفلته اللعبة بترجع هنا وتكمّل من مكانها.</p><button class="go" type="button">رجّعها هنا</button></div></div>
 <div id="load"><i style="--c:#f3b60d"></i><i style="--c:#d8281c;animation-delay:.12s"></i><i style="--c:#1c4fc4;animation-delay:.24s"></i><span>بيجهّز الترابيزة</span></div>
 
@@ -3511,20 +3601,23 @@ const book = (() => {
   const dayNo = () => Math.max(0, Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5) - 20454), today = () => dayNo().toString(36).padStart(3, '0').slice(-3);      // days since 1/1/2026
   const works = (() => { try { localStorage.setItem('bg.try', '1'); localStorage.removeItem('bg.try'); return true; } catch (e) { return false; } })();
 
-  /* the saved friends: k a number of this device only, n the last name, a every name he had, l the matches, t when it last grew */
+  /* whose book it is: a guest's, or an account's, which also lives on the server (56-home.js). A device keeps them apart */
+  let KEY = 'book', changed = false;
+  /* the saved friends: k a number of this device only, n the last name, a every name he had, l the matches, t when it last grew, w his
+     account when he has one, x the accounts that said it was not they */
   const okMan = p => p && typeof p.k === 'string' && typeof p.n === 'string' && Array.isArray(p.a) && typeof p.l === 'string';
-  const read = () => { const l = store.get('book', []); return Array.isArray(l) ? l.filter(okMan).map(p => ({ ...p, l: rows(p.l).filter(x => LINE.test(x)).join(' ') })) : []; };
-  let P = null, rev = 0, asked = false; const all = () => P || (P = read()), tell = () => { rev++; if (api.on) api.on(); };
-  addEventListener('storage', e => { if (e.key === 'bg.book') { P = null; tell(); } });
+  const fair = l => Array.isArray(l) ? l.filter(okMan).map(p => ({ ...p, l: rows(p.l).filter(x => LINE.test(x)).join(' ') })) : [], read = () => fair(store.get(KEY, []));
+  let P = null, rev = 0, asked = false, each = false; const all = () => P || (P = read()), tell = () => { rev++; if (api.on) api.on(); };
+  addEventListener('storage', e => { if (e.key === 'bg.' + KEY) { P = null; changed = true; tell(); } });
   function edit(f) {
-    const l = works ? read() : all(); if (!f(l)) return; P = l; store.set('book', l); tell();
+    const l = works ? read() : all(); if (!f(l)) return; P = l; store.set(KEY, l); changed = true; if (KEY !== 'book') home.touch(); tell();
     /* asks the browser not to throw it away, where the browser decides by itself and shows no question */
     if (!asked && !APP && navigator.userAgentData && navigator.storage && navigator.storage.persist) { asked = true; navigator.storage.persist().catch(() => {}); }
   }
 
   /* other pages of this same device write in the same book, so what is played between them is not a match between friends */
   let beat = -1e9, look = -1e9, open = {}; const live = () => { const t = Date.now(), o = store.get('here', null) || {}; for (const k in o) if (!(t - o[k] < 6e5)) delete o[k]; return o; };
-  const here = () => { if (performance.now() - beat < 2e4) return; beat = performance.now(); const o = live(); o[ME] = Date.now(); store.set('here', o); }, near = id => { const t = performance.now(); if (t - look > 1200) { look = t; open = live(); } return id !== ME && open[id] !== undefined; };
+  const here = () => { if (performance.now() - beat < 2e4) return; beat = performance.now(); const o = live(); o[ME] = Date.now(); store.set('here', o); }, near = id => { const t = performance.now(); if (t - look > 1200) { look = t; open = live(); } return id !== ME && (open[id] !== undefined || self(id)); }, self = id => { const w = home.who(id); return !!w && !!home.acc && w.id === home.acc.id; };
 
   /* a short sum of the matches in a book as I see them, or as he sees them (his): two friends who have the same ones and agree on
      every one of them get the same from both ends */
@@ -3541,7 +3634,7 @@ const book = (() => {
      nothing to show and my book knows his name, my page says so (o), his page asks him whether that is he, and his answer (y)
      decides; until then what we play stands by itself (u). Somebody whose name I do not know gets the sums of my other friends (c)
      and finds himself among them. An older page says nothing at all: there the name has to do. */
-  const at = new Map(), said = new Map(), sent = new Map(), sure = new Set(), yes = new Set(), blank = new Set(), odd = new Set(), done = new Set(), ran = new Set(), mem = {};
+  const at = new Map(), said = new Map(), sent = new Map(), shown = new Map(), sure = new Set(), yes = new Set(), blank = new Set(), odd = new Set(), done = new Set(), ran = new Set(), mem = {};
   const free = (p, list) => {
     const n = plain(p.n), o = (room.S ? room.S.pl : []).filter(q => q.id !== p.id && q.id !== ME && !q.bot), t = new Set(o.map(q => at.get(q.id))), l = list.filter(x => !t.has(x.k));
     /* who is here under his own name cannot be this one too */
@@ -3549,29 +3642,54 @@ const book = (() => {
   };
   const named = (p, list) => { const n = plain(p.n); return n && n !== ANY ? free(p, list).filter(x => x.a.includes(n)).sort((a, b) => (plain(b.n) === n) - (plain(a.n) === n)) : []; };
   function man(p, list = all()) {
-    const s = at.has(p.id) && list.find(x => x.k === at.get(p.id)); if (s) return s; const w = said.get(p.id), l = named(p, list); if (!w) return l[0] || null;
-    const x = [...l, ...free(p, list)].find(x => { const v = mark(x, 1); return v === w.m || w.c.includes(v); }); if (x) { at.set(p.id, x.k); sure.add(p.id); return x; } return w.m === '0' || blank.has(p.id) || odd.has(p.id) ? null : l[0] || null;
+    /* the server says whose account that is: then it is the friend with that account, or one whose account is not known yet and who shows
+       the matches. His name does not do any more */
+    const a = home.who(p.id); if (a) { const s = list.find(x => x.w === a.id); if (s) { at.set(p.id, s.k); sure.add(p.id); return s; } list = list.filter(x => !x.w); }
+    const s = at.has(p.id) && list.find(x => x.k === at.get(p.id)); if (s) return s;
+    /* a friend with an account is not known by his name alone: whoever comes as a guest under it has to show the matches. Only while the server is away the name has to do again */
+    const w = said.get(p.id), l = named(p, list).filter(x => !x.w || !home.up); if (!w) return a ? null : l[0] || null;
+    const x = [...l, ...free(p, list)].find(x => { const v = mark(x, 1); return v === w.m || w.c.includes(v); }); if (x) { at.set(p.id, x.k); sure.add(p.id); return x; } return a || w.m === '0' || blank.has(p.id) || odd.has(p.id) ? null : l[0] || null;
   }
-  /* what my book has under his name while nothing shows yet that it was he */
-  const offer = (p, list = all()) => { const w = said.get(p.id); if (!w || w.y === 0) return null; const o = man(p, list); return (o ? o.u : blank.has(p.id)) ? named(p, list).find(x => x !== o) || null : null; };
-  /* his answers, one for each friend and name of his own; back: he has got something of his book back on this device */
-  const iam = () => works ? store.get('iam', null) || {} : mem, mine = p => { const q = room.S && room.S.pl.find(q => q.id === ME); return plain(q ? q.n : store.get('name', '')) + '|' + (p ? plain(p.n) : ''); }, back = () => Object.entries(iam()).some(([k, v]) => v === 1 && k.startsWith(mine()));
+  /* what my book has under his name while nothing shows yet that it was he. With an account it can be any name he ever had, and he has
+     had the time to find himself by single matches first (word). What was played with an account waits for him to come in with it */
+  const offer = (p, list = all()) => { const w = said.get(p.id), a = home.who(p.id); if (!w || (w.y === 0 && !a)) return null; const o = man(p, list); if (!a) return (o ? o.u : blank.has(p.id)) ? named(p, list).find(x => x !== o && x.l && !x.w) || null : null;
+    const n = new Set([plain(p.n), ...(o ? o.a : [])].filter(n => n && n !== ANY)); return (shown.get(p.id) || {}).n > 3 ? free(p, list).find(x => x !== o && x.l && !x.w && !(x.x || []).includes(a.id) && x.a.some(y => n.has(y))) || null : null;
+  };
+  /* his answers, each only for the matches he was asked about; back: he has got something of his book back on this device this evening.
+     With an account the server gives it back, not the friends */
+  const iam = () => works ? store.get('iam', null) || {} : mem, mine = p => { const q = room.S && room.S.pl.find(q => q.id === ME); return plain(q ? q.n : store.get('name', '')) + '|' + (p ? plain(p.n) : ''); }, about = p => mine(p) + '|' + said.get(p.id).o, back = () => !home.acc && Object.entries(iam()).some(([k, v]) => v === 1 && k.startsWith(mine())) && Date.now() - store.get('iamt', 0) < 12 * 36e5;
   function word(p) {
-    const o = man(p), x = offer(p), w = said.get(p.id), v = { m: mark(o) }; if (x) v.o = mark(x); else if (!o && !blank.has(p.id)) { const c = free(p, all()).slice(0, 24).map(z => mark(z)); if (c.length) v.c = c; }
-    const y = w && w.o ? iam()[mine(p)] : undefined; if (y !== undefined) v.y = y; if (y === 1) yes.add(p.id); return v;
+    const o = man(p), x = offer(p), w = said.get(p.id), v = { m: mark(o) }; if (x) { v.o = mark(x); if (!x.a.includes(plain(p.n))) v.on = x.n; } else if (!o && !blank.has(p.id)) { const c = free(p, all()).slice(0, 24).map(z => mark(z)); if (c.length) v.c = c; }
+    /* he has an account: what I have written down without one could be his too, from an evening without the server or from before he
+       had it. The last few matches of each are enough for his page to find itself; they are said a few times and then no more */
+    if (home.who(p.id)) {
+      const t = new Set([...at].filter(e => e[0] !== p.id).map(e => e[1])), l = all().filter(z => z.l && !z.w && !t.has(z.k)).sort((a, b) => b.t - a.t).map(z => rows(z.l).slice(-8).reverse()), few = []; for (let i = 0; i < 8; i++) for (const z of l) if (z[i] && few.length < 24) few.push(num(z[i]));
+      const g = few.join(' '), k = shown.get(p.id); if (g && (!k || k.g !== g || k.n < 4)) { shown.set(p.id, { g, n: k && k.g === g ? k.n + 1 : 1 }); v.g = g; }
+    }
+    const y = w && w.o ? iam()[about(p)] : undefined; if (y !== undefined) { v.y = y; v.q = w.o; } if (y === 1) yes.add(p.id); return v;
   }
   const marks = S => { here(); const o = {}; if (S && !room.offline) for (const p of S.pl) if (p.id !== ME && !p.bot && p.on && !near(p.id)) o[p.id] = word(p); return o; };
 
   /* ---- writing ---- */
+  /* two entries of one friend become one: everything of z goes into o */
+  const byDay = l => l.map((x, i) => [x.slice(2, 5), i, x]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]).slice(-CAP).join(' '), clash = (a, b) => !!a.w && !!b.w && a.w !== b.w;
+  function fold(list, o, z) {
+    const have = new Set(rows(o.l).map(num)), more = rows(z.l).filter(x => !have.has(num(x))); if (more.length) o.l = byDay([...rows(o.l), ...more]); if (z.t > o.t || (z.t === o.t && z.n > o.n)) { o.t = z.t; o.n = z.n; } o.a = [...new Set([...z.a, ...o.a])].slice(-8); if (z.w && !o.w) o.w = z.w; if (z.x) o.x = [...new Set([...(o.x || []), ...z.x])].slice(-8); if (!z.u) delete o.u;
+    const i = list.indexOf(z); if (i >= 0) list.splice(i, 1); for (const [p, k] of at) if (k === z.k) at.set(p, o.k);
+  }
+  /* a match can only belong to the two who were in those two places, so two entries that have the same one are the same friend. The one with an account is the one that stays */
+  function heal(list) { for (let again = true; again;) { again = false; const own = new Map(); for (const z of [...list].sort((a, b) => !!b.w - !!a.w)) { let o = null; for (const x of rows(z.l)) { const q = own.get(num(x)); if (q && q !== z && !clash(q, z)) { o = q; break; } } if (o) { fold(list, o, z); again = true; break; } for (const x of rows(z.l)) if (!own.has(num(x))) own.set(num(x), z); } } }
   function put(list, p, lines) {
-    let o = man(p, list); const have = new Set(o ? rows(o.l).map(num) : []), more = lines.filter(x => !have.has(num(x)) && have.add(num(x))); if (!o && !more.length) return false;
-    if (!o) { const u = offer(p, list) || (said.get(p.id) || {}).o; list.push(o = { k: rid(6), n: '', a: [], l: '', t: 0 }); if (u) o.u = 1; } const n = plain(p.n); let new_ = more.length > 0; at.set(p.id, o.k);
+    /* two of that name and no proof yet which of them he is: what is played now stands by itself until a match tells */
+    let o = man(p, list); if (o && !sure.has(p.id) && at.get(p.id) !== o.k && named(p, list).length > 1) o = null; const have = new Set(o ? rows(o.l).map(num) : []), more = lines.filter(x => !have.has(num(x)) && have.add(num(x))); if (!o && !more.length) return false;
+    if (!o) { const u = offer(p, list) || (said.get(p.id) || {}).o; list.push(o = { k: rid(6), n: '', a: [], l: '', t: 0 }); if (u && !home.who(p.id)) o.u = 1; } const n = plain(p.n), a = home.who(p.id); let new_ = more.length > 0; at.set(p.id, o.k); if (a && !o.w && (!o.l || sure.has(p.id))) { o.w = a.id; new_ = true; }
     if (o.n !== p.n) { o.n = p.n; new_ = true; } if (n && n !== ANY && !o.a.includes(n)) { o.a = [...o.a, n].slice(-8); new_ = true; }
-    if (more.length) { o.l = [...rows(o.l), ...more].map((x, i) => [x.slice(2, 5), i, x]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]).map(x => x[2]).slice(-CAP).join(' '); o.t = Date.now(); } return new_;
+    if (more.length) { o.l = byDay([...rows(o.l), ...more]); o.t = Date.now(); const s = new Set(more.map(num)); if (list.some(z => z !== o && rows(z.l).some(x => s.has(num(x))))) heal(list); } return new_;
   }
   /* he says it was he: what was played while his page was asking goes in with the rest */
   function join(p, x) {
-    const b = man(p); at.set(p.id, x.k); sure.add(p.id); edit(list => { const i = b ? list.findIndex(z => z.k === b.k) : -1, l = i < 0 ? [] : rows(list[i].l); if (i >= 0) list.splice(i, 1); put(list, p, l); return true; });
+    const b = man(p); sure.add(p.id); if (b && b.w && b.k !== x.k) { edit(list => { const o = list.find(z => z.k === b.k), z = list.find(z => z.k === x.k); if (!o || !z) return false; at.set(p.id, o.k); fold(list, o, z); return true; }); return; }
+    at.set(p.id, x.k); edit(list => { const i = b ? list.findIndex(z => z.k === b.k) : -1, l = i < 0 ? [] : rows(list[i].l); if (i >= 0) list.splice(i, 1); put(list, p, l); return true; });
   }
 
   /* a match that has just ended, once for each friend who was there to the end. An older page does not say who played at billiards:
@@ -3583,25 +3701,34 @@ const book = (() => {
   }
 
   /* friends compare their books as long as they are together; a difference that stays is mended by sending the matches themselves,
-     a part at a time and the last ones first */
-  function give(f, o, q, send) { const s = sent.get(f), l = rows(o.l), n = Math.ceil(l.length / PART), k = s ? s.n : 0, i = n - 1 - k % n; sent.set(f, { q, n: k + 1, at: performance.now() }); send({ k: 'rec', to: f, n, l: l.slice(i * PART, (i + 1) * PART).join(' ') }); }
+     a part at a time and the last ones first. w: they are with an account; v: I know two of that name and only guess that it is he */
+  function give(f, o, q, send) { const s = sent.get(f), p = room.S.pl.find(x => x.id === f), v = !sure.has(f) && named(p, all()).length > 1, l = rows(o.l), n = Math.ceil(l.length / PART), k = s ? s.n : 0, i = n - 1 - k % n; sent.set(f, { q, n: k + 1, at: performance.now() }); send({ k: 'rec', to: f, n, l: l.slice(i * PART, (i + 1) * PART).join(' '), ...(o.w ? { w: 1 } : {}), ...(v ? { v: 1 } : {}) }); }
+  /* matches that he has without knowing with whom: whatever of them stands in my book without a name was with him, by the word of the server that he is he */
+  function mineToo(p, g) {
+    const a = home.who(p.id), l = g.slice(0, 400).split(' ').filter(x => /^[pcskbldftw][0-9a-f]{2}[0-9a-z]{1,8}$/.test(x)).slice(0, 24).map(x => x[0] + x[2] + x[1] + x.slice(3)); if (!a || !l.length) return; const s = new Set(l), hit = z => !z.w && rows(z.l).some(x => s.has(num(x))); if (!all().some(hit)) return;
+    edit(list => { const z = list.filter(hit); if (!z.length) return false; let o = list.find(x => x.w === a.id); if (!o) { o = z.shift(); o.w = a.id; } for (const q of z) fold(list, o, q); at.set(p.id, o.k); sure.add(p.id); return true; });
+  }
   function hear(f, m, send) {
     const S = room.S, p = S && S.pl.find(x => x.id === f && !x.bot); if (!p || f === ME || near(f)) return;
     if (m.k === 'hi') {
-      const b = m.b && typeof m.b === 'object' ? m.b[ME] : null; if (!b || typeof b !== 'object') return; const was = man(p), old = said.get(f), w = { m: sum(b.m) || '0', o: sum(b.o), y: b.y, c: Array.isArray(b.c) ? b.c.filter(sum).slice(0, 24) : [] }; said.set(f, w);
-      if (!old && w.m === '0' && !man(p)) blank.add(f); const x = w.y === 1 && offer(p), z = man(p); if (x) join(p, x); else if (w.y === 0 && z && z.u) edit(list => { const o = list.find(q => q.k === z.k); if (o) delete o.u; return !!o; });
+      const b = m.b && typeof m.b === 'object' ? m.b[ME] : null; if (!b || typeof b !== 'object') return; const was = man(p), old = said.get(f), w = { m: sum(b.m) || '0', o: sum(b.o), on: typeof b.on === 'string' ? cleanName(b.on) : '', y: b.y, q: sum(b.q), c: Array.isArray(b.c) ? b.c.filter(sum).slice(0, 24) : [] }; said.set(f, w); if (typeof b.g === 'string') mineToo(p, b.g);
+      if (!old && w.m === '0' && !man(p)) blank.add(f); const a = home.who(f), t = offer(p), own = t && (w.q ? w.q === mark(t) : !a), x = w.y === 1 && own && t, z = man(p); if (x) join(p, x); else if (a && w.y === 0 && own) edit(list => { const o = list.find(q => q.k === t.k); if (o) o.x = [...(o.x || []), a.id].slice(-8); return !!o; }); else if (w.y === 0 && z && z.u) edit(list => { const o = list.find(q => q.k === z.k); if (o) delete o.u; return !!o; });
       /* he does not know my name but has other friends in his book: he may find me among them by the matches themselves */
       const g = w.c.length && !(sent.get(f) || {}).n && offer(p); if (g) give(f, g, '', send);
-      const o = man(p); if ((o && o.k) !== (was && was.k) || (old ? old.o : '') !== w.o) tell(); if (!o) return; if (mark(o, 1) === w.m) { sent.delete(f); sure.add(f); if (o.n !== p.n) edit(list => put(list, p, [])); return; }
+      const o = man(p); if ((o && o.k) !== (was && was.k) || (old ? old.o : '') !== w.o) tell(); if (!o) return; if (mark(o, 1) === w.m) { sent.delete(f); sure.add(f); if (o.n !== p.n || (!o.w && home.who(f))) edit(list => put(list, p, [])); return; }
       const s = sent.get(f); if (!x) { if (!s || s.q !== w.m) { sent.set(f, { q: w.m, n: s ? s.n : 0, at: s ? s.at : -1e9 }); return; } if (performance.now() - s.at < 2000 || s.n > rows(o.l).length / PART + 5) return; } give(f, o, w.m, send);
     } else if (m.to === ME && typeof m.l === 'string') {
       if (m.l.length > PART * 17) return; let l = m.l.split(' ').filter(x => LINE.test(x)).slice(0, PART).map(flip); const was = man(p); if (!l.length) return;
+      /* I had one place in every match. Lines that put me in another one are somebody else's */
+      const my = new Map(all().flatMap(o => rows(o.l).map(x => [match(x), x[5]]))), n0 = l.length; l = l.filter(x => (my.get(match(x)) ?? x[5]) === x[5]); const mixed = l.length < n0; if (!l.length) return;
       if (!sure.has(f) && !yes.has(f)) {
         /* one match that is in my book too tells who he is. Otherwise he only has the name of a friend, and begins from nothing: I take
            what I saw being played here and missed the end of. A device that had to get its book back takes the rest too, as one more
-           thing it lost */
-        const k = new Set(l.map(num)), b = [...(was ? [was] : []), ...free(p, all())].find(x => rows(x.l).some(y => k.has(num(y)))); if (b) { if (was && was !== b && at.has(f)) { join(p, b); } else at.set(f, b.k); sure.add(f); } else {
-          if (was && m.n === 1 && !at.has(f)) { odd.add(f); tell(); if (back()) sure.add(f); else if (!(sent.get(f) || {}).n) give(f, was, '', send); }
+           thing it lost: all of it older than what it has now, not with an account, and not a guess */
+        const k = new Set(l.map(num)), b = [...(was ? [was] : []), ...free(p, all())].find(x => rows(x.l).some(y => k.has(num(y)))); if (b) { if (was && was !== b && at.has(f)) { join(p, b); } else at.set(f, b.k); sure.add(f); }
+        /* the server tells each of us who the other is, and these are his matches with my account */
+        else if (m.w === 1 && home.who(f)) { edit(list => { const o = { k: rid(6), n: p.n, a: [plain(p.n)].filter(n => n && n !== ANY), l: '', t: 0, w: home.who(f).id }; list.push(o); at.set(f, o.k); return true; }); sure.add(f); } else {
+          if (was && m.n === 1 && !at.has(f)) { odd.add(f); tell(); if (back() && !m.w && !m.v && !mixed && l[l.length - 1].slice(2, 5) <= was.l.slice(2, 5)) sure.add(f); else if (!(sent.get(f) || {}).n) give(f, was, '', send); }
           if (!sure.has(f)) l = l.filter(x => ran.has(match(x))); if (!l.length) return;
         }
       } else sure.add(f);
@@ -3615,11 +3742,29 @@ const book = (() => {
     for (const x of rows(o && o.l)) { if ((g && KIND[x[0]] !== g) || (skip && match(x) === skip)) continue; const r = x[1]; c[r]++; c.all++; c.day = parseInt(x.slice(2, 5), 36); if (r === 'w') c.run = c.run > 0 ? c.run + 1 : 1; else if (r === 'l') c.run = c.run < 0 ? c.run - 1 : -1; else if (r === 'd') c.run = 0; } return c;
   }
   let memo = { k: '', v: null };
+  /* another copy of this same book (the server's, or a guest's that turns out to be mine) is laid on it. The same friend is the one
+     with the same account, or with a match in both. The same name alone stays apart until they meet and a match tells: nothing can take
+     two people out of one entry again */
+  function lay(list) {
+    const his = fair(list).filter(p => p.l), out = read().map(p => ({ ...p })), won = new Map(), nums = new Map(out.map(a => [a, new Set(rows(a.l).map(num))]));
+    for (const b of his) { let l = b.w ? out.filter(a => a.w === b.w) : []; if (!l.length) { const n = rows(b.l).map(num); l = out.filter(a => !clash(a, b) && n.some(x => nums.get(a).has(x))); if (l.length > 1 && l.some(a => a.w)) l = [l.find(a => a.w), ...l.filter(a => !a.w)]; } if (l.length) won.set(b, l); }
+    for (const b of his) { const a = (won.get(b) || []).filter(x => out.includes(x)); if (!a.length) { out.push({ ...b, k: out.some(x => x.k === b.k) ? rid(6) : b.k }); continue; } for (const z of [...a.slice(1), { ...b, k: '' }]) fold(out, a[0], z); } heal(out);
+    const was = JSON.stringify(read()), same = l => JSON.stringify(l.map(p => [rows(p.l).sort().join(' '), p.w || '', p.n]).sort()); if (JSON.stringify(out) !== was) { P = out; store.set(KEY, out); tell(); } return same(out.filter(p => p.l)) !== same(his);
+  }
+  const total = l => ({ n: l.filter(p => p.l).length, all: l.reduce((n, p) => n + rows(p.l).length, 0) });
   const api = {
+    /* the book of an account, or with nothing the guest's own */
+    own(id) { KEY = id ? 'book.' + id : 'book'; P = null; changed = each = false; for (const c of [at, said, sent, shown, sure, yes, blank, odd, sums]) c.clear(); memo = { k: '', v: null }; tell(); if (room.S && !room.offline) room.hello(); },
+    lay, dump: () => JSON.stringify(all().filter(p => p.l)), kept(t) { if (api.dump() === t) changed = false; }, get changed() { return changed; }, get size() { return total(all()).n; }, wipe(id) { try { localStorage.removeItem('bg.book.' + id); } catch (e) {} },
+    /* what was played here before anybody was in: how much it is, whether it shows that it is mine, and taking it into the account */
+    get guest() { return KEY === 'book' ? { n: 0, all: 0 } : total(fair(store.get('book', []))); }, get known() { const s = new Set(all().flatMap(p => rows(p.l).map(num))); return fair(store.get('book', [])).some(p => rows(p.l).some(x => s.has(num(x)))); },
+    adopt() { if (KEY === 'book') return; const g = fair(store.get('book', [])); if (!g.length) return; lay(g); changed = true; try { localStorage.removeItem('bg.book'); } catch (e) {} home.touch(); },
     on: null, back: null, GAMES: Object.values(KIND), near, note, marks, hear, tally, today: dayNo,
-    /* friends whose books know my name while this device has nothing to show; he answers once for each */
-    get asks() { const S = room.S; if (!S || room.offline) return []; const l = iam(); return S.pl.filter(p => p.id !== ME && !p.bot && p.on && !near(p.id) && (said.get(p.id) || {}).o && (man(p) || { u: 1 }).u && l[mine(p)] === undefined).map(p => ({ id: p.id, n: p.n, c: parseInt(said.get(p.id).o, 36) })); },
-    answer(v) { const o = iam(); for (const p of api.asks) o[mine(p)] = v ? 1 : 0; if (works) store.set('iam', o); tell(); room.hello(); }, get rev() { return rev; }, get list() { return all().filter(p => p.l).sort((a, b) => b.t - a.t); },
+    /* friends whose books know my name while this device has nothing to show; he answers once for each. as: the name they know, when it is
+       not the one I have now; only one name at a time. With an account a no stays, so after a no to several friends at once each of them is
+       asked for by himself (one): somebody else with my name can be among them */
+    get asks() { const S = room.S; if (!S || room.offline || (home.acc && !home.synced)) return []; const l = iam(); return S.pl.filter(p => p.id !== ME && !p.bot && p.on && !near(p.id) && (said.get(p.id) || {}).o && ((home.acc && home.who(p.id)) || (man(p) || { u: 1 }).u) && l[about(p)] === undefined).map(p => ({ id: p.id, n: p.n, c: parseInt(said.get(p.id).o, 36), as: said.get(p.id).on })).filter((x, i, l) => each ? !i : x.as === l[0].as); }, get one() { return each; },
+    answer(v) { const o = iam(), l = api.asks; if (!v && l.length > 1 && home.acc) { each = true; tell(); return; } for (const p of l) o[about(p)] = v ? 1 : 0; if (works) { store.set('iam', o); if (v) store.set('iamt', Date.now()); } tell(); room.hello(); }, get rev() { return rev; }, get list() { return all().filter(p => p.l).sort((a, b) => b.t - a.t); },
     /* what is between me and somebody in this room, in one game or in all of them */
     with: (p, g) => tally(room.offline || p.bot || p.id === ME || near(p.id) ? null : man(p), g),
     /* pages of this one device playing each other: nothing is written, and the end says so */
@@ -3638,6 +3783,105 @@ const book = (() => {
   /* whatever may be wrong with a saved book, the game itself must go on */
   for (const [k, d] of [['note'], ['marks', {}], ['hear'], ['with', tally()], ['pair', null], ['duels', []], ['self', false]]) { const f = api[k]; api[k] = (...a) => { try { return f(...a); } catch (e) { console.error(e); return d; } }; }
   return api;
+})();
+
+/* ============================================================
+   6c) Home: the small server that knows accounts (server/). Who is a friend of whom, who is here now, the record that goes with an
+   account, and the owner's word to everybody. Nothing of a game goes there: while it does not answer, this page is what it always
+   was, a name and a room and a link.
+   ============================================================ */
+const HOME = window.HOME !== undefined ? window.HOME : 'https://beyn.abohamada.workers.dev';      // the server's address, from server/address. Without one nothing of all this shows
+
+const home = (() => {
+  const on = !!HOME && !(window.claude && window.claude.use) && !!(window.crypto && crypto.subtle && window.WebSocket), clock = () => performance.now(), text = new TextEncoder();
+  /* acc: who is in on this device, and his ticket. V: the last picture the server gave of him: me, pals, asks, sent */
+  let acc = store.get('acc', null), V = null, now = { msg: null, shut: {}, mode: 'code', dc: 0 }, seenNow = -1e9, room_ = { r: '', l: {} }; if (!acc || typeof acc.t !== 'string' || typeof acc.id !== 'string') acc = null;
+  const api = { on, found: false, news: null, inv: null, ans: null, did: null, left: null, who_: null }, tell = () => { if (api.news) api.news(); };
+
+  /* ---- asking ---- */
+  async function call(op, d = {}, as = true) {
+    if (!on) return { e: 'net' }; const t = as && acc ? acc.t : null, c = new AbortController(), k = setTimeout(() => c.abort(), 15000); let r; try { r = await (await fetch(HOME + '/api', { method: 'POST', body: JSON.stringify({ op, ...(t ? { t } : {}), ...d }), signal: c.signal })).json(); } catch (e) { r = null; } clearTimeout(k); if (!r || typeof r !== 'object') return { e: 'net' }; api.found = true;
+    if (t && acc && acc.t === t && ['out', 'stop'].includes(r.e)) leave(r.e, r); else if (r.me && acc && acc.id === r.me.id && !r.t) take(r); return r;
+  }
+  /* a password never leaves this page: it is stretched here for a moment, and only what comes out of that is sent */
+  const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  async function slow(pass, salt) { const k = await crypto.subtle.importKey('raw', text.encode(pass.normalize('NFKC')), 'PBKDF2', false, ['deriveBits']); return b64(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: text.encode('beyn|' + salt), iterations: 6e5 }, k, 256)); }
+  const grain = () => b64(crypto.getRandomValues(new Uint8Array(16)));
+
+  /* ---- coming and going ---- */
+  function take(r) {
+    const was = V; V = { me: r.me, pals: r.pals || [], asks: r.asks || [], sent: r.sent || [] }; if (r.now) hear_(r.now); if (acc.n !== r.me.n || acc.c !== r.me.c) { acc = { ...acc, n: r.me.n, c: r.me.c }; store.set('acc', acc); } if (store.get('name', '') !== r.me.n) store.set('name', r.me.n);
+    if (was && api.ask) for (const a of V.asks) if (!was.asks.some(x => x.id === a.id)) api.ask(a); if (was && api.pal) for (const p of V.pals) if (!was.pals.some(x => x.id === p.id) && was.sent.some(x => x.id === p.id)) api.pal(p); tell();
+  }
+  function enter(r) { drop(); acc = { t: r.t, id: r.me.id, n: r.me.n, c: r.me.c }; store.set('acc', acc); V = null; synced = false; rev = 0; book.own(acc.id); take(r); link(); sync(); return r; }
+  function leave(why, m) { if (!acc) return; const was = acc; acc = null; try { localStorage.removeItem('bg.acc'); } catch (e) {} drop(); V = null; room_ = { r: '', l: {} }; book.own(null); if (why === 'gone') book.wipe(was.id); tell(); if (api.left && why !== 'bye') api.left(why, m || {}, was); }
+  const need = r => r && r.t && r.me ? enter(r) : r;
+  async function sign(n, pass, code, c) { const s = grain(); return need(await call('new', { n, s, p: await slow(pass, s), code, c }, false)); }
+  async function login(n, pass) { const s = await call('salt', { n }, false); return s.e ? s : need(await call('in', { n, p: await slow(pass, s.s) }, false)); }
+  async function key(n, k, pass) { const s = grain(); return need(await call('key', { n, k, s, p: await slow(pass, s) }, false)); }
+  const mine = async pass => { const s = await call('salt', { n: V.me.n }, false); return s.e ? s : { p: await slow(pass, s.s) }; };
+  async function pass(old, new_) { const o = V.me.pw ? await mine(old) : {}; if (o.e) return o; const s = grain(); return call('pass', { p: o.p || '', s, q: await slow(new_, s) }); }
+  async function bye(old) { const o = V.me.pw ? await mine(old) : {}; if (o.e) return o; const r = await call('bye', { p: o.p || '' }); if (r.ok && acc) leave('gone'); return r; }
+  async function out() { const t = acc && acc.t; leave('bye'); if (t) call('out', { t }, false); }
+  /* another page of this device came in or went out */
+  addEventListener('storage', e => { if (e.key !== 'bg.acc' || !on) return; const n = store.get('acc', null); if (n && acc && n.t === acc.t) { acc = n; return; } if (!n) { if (acc) leave('bye'); return; } if (typeof n.t !== 'string') return; drop(); acc = n; V = null; synced = false; rev = 0; book.own(n.id); link(); });
+
+  /* ---- the line: who is here, invitations, whatever changes ---- */
+  let ws = null, up = false, tries = 0, again = 0, ping = 0, heard = 0, told = '';
+  function drop() { const w = ws; ws = null; up = false; told = ''; if (w) try { w.close(1000); } catch (e) {} }
+  function link() {
+    if (!on || !acc || ws || navigator.onLine === false) return; let w; try { w = new WebSocket(HOME.replace(/^http/, 'ws') + '/ws', ['beyn', acc.t]); } catch (e) { return; } ws = w; told = ''; heard = ping = clock();
+    w.onmessage = e => { if (ws !== w) return; heard = clock(); if (e.data === 'q') return; let m; try { m = JSON.parse(e.data); } catch (x) { return; } if (m && typeof m === 'object') hear(m); };
+    w.onclose = () => { if (ws !== w) return; ws = null; if (up) { up = false; tell(); } tries = Math.min(tries + 1, 6); again = clock() + 1000 * 2 ** tries * (0.7 + Math.random() * 0.6); };
+  }
+  function hear(m) {
+    if (m.k === 'me') { const first = !up; up = true; tries = 0; take(m); if (first) sync(); }
+    else if (m.k === 'is') { const p = V && V.pals.find(p => p.id === m.id); if (!p) return; const was = p.at; p.at = m.at; if (!m.at) p.seen = m.seen; tell(); if (!was && m.at && api.here) api.here(p); }
+    else if (m.k === 'now') { hear_(m.now); tell(); } else if (m.k === 'room') { room_ = { r: m.r, l: m.l || {} }; if (api.who_) api.who_(); } else if (m.k === 'inv') { if (api.inv) api.inv(m); } else if (m.k === 'ans') { if (api.ans) api.ans(m); } else if (m.k === 'did') { if (api.did) api.did(m.id); }
+    else if (m.k === 'book') { if (m.rev !== rev) sync(); } else if (m.k === 'out') { if (m.why === 'many') { drop(); again = clock() + 300000; } else leave(m.why, m); }
+  }
+  function hear_(n) { if (!n || typeof n !== 'object') return; now = { msg: n.msg || null, shut: n.shut || {}, mode: n.mode || 'code', dc: n.dc || 0 }; seenNow = clock(); api.found = true; }
+  /* where this page is: a match, a room with its number so that the others there learn who I am, or the menu. The server passes on only the game */
+  function spot() { const S = room.S; if (!S || !S.cfg) return { s: 'menu' }; const live = !!S.m && S.m.win < 0; if (room.offline) return live ? { s: 'game', g: S.m.game } : { s: 'menu' }; return { s: live ? 'game' : 'room', g: live ? S.m.game : S.cfg.game, r: room.code, me: ME }; }
+  /* what everybody may know, with or without an account. soft: only when what is here is not fresh. While nobody answers it asks less and less often */
+  let misses = 0; async function look(soft) { if (!on || (soft && (up || (misses ? clock() - seenNow < 20000 : clock() - seenNow < 30000 && api.found)))) return; seenNow = clock(); try { const r = await fetch(HOME + '/now'); hear_(await r.json()); misses = 0; tell(); } catch (e) { misses++; } }
+  if (on) {
+    ticker.add(() => {
+      const t = clock(); if (acc && !ws && t >= again) link(); if (ws && up) { const s = JSON.stringify(spot()); if (s !== told) { told = s; ws.send(`{"k":"at","at":${s}}`); } if (t - ping > 40000) { ping = t; ws.send('p'); } }
+      if (ws && t - heard > 75000) { const w = ws; ws = null; if (up) { up = false; tell(); } try { w.close(); } catch (e) {} again = t + 500; } if (!up && !document.hidden && t - seenNow > (misses ? Math.min(600000, 30000 * 2 ** misses) : 180000)) look(); if (dirty && t > dirty && !busy) sync();
+    });
+    const wake = () => { tries = 0; again = 0; if (acc && !ws) link(); if (!acc) look(true); }; addEventListener('online', wake); document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  }
+
+  /* ---- the record goes with the account ----
+     The server keeps one copy with a number. This device lays its own on it, the way two friends' books are laid on each other, and
+     writes the sum back; when another device was faster, the same again with what that one wrote. */
+  let rev = 0, synced = false, busy = false, dirty = 0;
+  async function sync() {
+    if (!on || !acc) return; if (busy) { dirty = clock() + 1500; return; } busy = true; dirty = 0; const who = acc.id;
+    try {
+      let r = await call('book', { rev }); for (let i = 0; i < 6 && acc && acc.id === who && !r.e; i++) {
+        let more = false; if (r.data !== undefined) { let l = []; try { l = JSON.parse(r.data); } catch (e) {} more = book.lay(Array.isArray(l) ? l : []); } else more = r.rev === 0 ? book.size > 0 : book.changed; rev = r.rev; if (!synced) { synced = true; tell(); } if (!more) break; const text = book.dump();
+        const k = await call('keep', { rev, data: text }); if (k.clash) { r = k; continue; } if (!k.e) { rev = k.rev; book.kept(text); } else if (k.e === 'net') dirty = clock() + 20000; break;
+      }
+      if (r.e === 'net') dirty = clock() + 20000;
+    } finally { busy = false; }
+  }
+
+  /* ---- matches that ended, for the numbers ---- */
+  const counted = new Set(); function played(S) { const m = S && S.m; if (!on || !m || !(m.win >= 0) || !GDEF[m.game]) return; const k = (m.seed >>> 0).toString(36), id = m.game + k; if (counted.has(id)) return; counted.add(id); if (!room.offline && !acc && !room.isHost()) return; call('played', { g: m.game, m: k, ...(room.offline || S.pl.filter(p => !p.bot).length < 2 ? { b: 1 } : {}) }); }
+
+  if (acc && on) { book.own(acc.id); if (acc.n) store.set('name', acc.n); }
+  /* what is read here is always how it stands now, so the getters go over as they are */
+  return Object.defineProperties(api, Object.getOwnPropertyDescriptors({
+    call, sign, login, key, pass, bye, out, look, link, played, enter: need, touch() { dirty = clock() + 2500; }, get now() { return now; }, get acc() { return acc; }, get me() { return V && V.me; }, get up() { return up; }, get synced() { return synced; }, get V() { return V || { pals: [], asks: [], sent: [] }; }, shut: g => !!now.shut[g],
+    /* who of those in this room has an account, by the word of the server */
+    who: id => room_.r && room_.r === room.code && Object.hasOwn(room_.l, id) ? room_.l[id] : null,
+    /* the accounts in my room, by their ids */
+    get mates() { return new Set(room_.r && room_.r === room.code ? Object.values(room_.l).map(x => x.id) : []); },
+    /* what he is to me: pal, sent (I asked), asks (he asked), none */
+    tie: id => !V ? '' : V.pals.some(p => p.id === id) ? 'pal' : V.asks.some(p => p.id === id) ? 'asks' : V.sent.some(p => p.id === id) ? 'sent' : 'none',
+  }));
 })();
 
 /* ============================================================
@@ -3723,6 +3967,8 @@ const sfx = (() => {
     shutter() { hiss('highpass', 3600, 0.7, 0.24, 0.02); tone(2300, 0.1, 0.02); hiss('highpass', 2700, 0.7, 0.2, 0.03, { at: 0.075 }); tone(1500, 0.09, 0.02, { at: 0.075 }); }, beep(n) { tone(n > 1 ? 880 : 1175, 0.12, 0.11); for (let i = 0; i < 5; i++) hiss('bandpass', 2400, 1.4, 0.05, 0.012, { at: 0.12 + i * 0.17 }); },
     heart() { for (const [at, k] of [[0, 1], [0.2, 0.75]]) { tone(68, 0.6 * k, 0.17, { at, to: 40 }); hiss('lowpass', 160, 0.7, 0.36 * k, 0.08, { at }); } }, dread() { tone(196, 0.16, 0.5, { type: 'sawtooth', to: 92 }); tone(98, 0.3, 0.5, { to: 60 }); }, gong() { [196, 262, 392].forEach((f, i) => tone(f, 0.2, 0.9, { at: i * 0.012, type: 'triangle' })); tone(65, 0.5, 0.8, { to: 38 }); hiss('highpass', 4200, 0.5, 0.14, 0.7, { a: 0.01 }); },
     /* the tram: its bell and its wheels, a rubber stamp, a till, floors going up, a horn, a whistle, and somebody's last coin */
+    /* somebody at the door: three knocks on wood, and the little bell above it */
+    knock() { for (const [at, k] of [[0, 0.8], [0.13, 0.62], [0.26, 1]]) { tone(210, 0.42 * k, 0.09, { at, to: 128 }); tone(640, 0.2 * k, 0.035, { at, type: 'triangle', to: 470 }); hiss('bandpass', 1500, 0.9, 0.3 * k, 0.02, { at }); } tone(1568, 0.1, 0.5, { at: 0.42 }); tone(2349, 0.07, 0.6, { at: 0.5 }); },
     /* a referee's whistle: a pea rattling in it */
     whistle() { for (const [t, n] of [[0, 5], [0.24, 13]]) for (let i = 0; i < n; i++) tone(i % 2 ? 2960 : 2640, 0.13, 0.05, { at: t + i * 0.029, a: 0.006 }); },
     bell() { for (const at of [0, 0.16]) { tone(1976, 0.16, 0.42, { at }); tone(3136, 0.09, 0.3, { at }); tone(4740, 0.04, 0.16, { at }); hiss('highpass', 6000, 0.7, 0.06, 0.02, { at }); } }, rail(x) { hiss('bandpass', 1500, 1.2, 0.12, 0.03, { x }); tone(190, 0.12, 0.05, { x, to: 120 }); },
@@ -6574,7 +6820,7 @@ const ui = (() => {
     /* where the table may stand: the clear part of the open screen, as [top, right, bottom, left] margins; the dark behind the words follows it */
     clear() {
       const d = [...document.querySelectorAll('.deck')].find(v => !v.hidden); if (!d) return [0, 0, 0, 0]; const c = d.querySelector('.col'), over = () => Math.max(d.scrollHeight - d.clientHeight, c.scrollHeight - c.clientHeight) > 1;
-      const steps = ['tight', 'tighter', 'bare', 'barest']; d.classList.remove(...steps); for (const k of steps) if (over()) d.classList.add(k); const q = d.querySelector('.view').getBoundingClientRect(), a = [q.top, innerWidth - q.right, innerHeight - q.bottom, q.left].map(v => Math.max(0, Math.round(v))), st = document.documentElement.style; ['--vt', '--vr', '--vb', '--vl'].forEach((n, i) => st.setProperty(n, a[i] + 'px')); return a;
+      const steps = ['tight', 'tighter', 'bare', 'barest'], room_ = d.id === 'lobby'; d.classList.remove(...steps); if (room_) pals.spot(false); for (const k of steps) if (over()) { d.classList.add(k); if (room_ && k === 'tighter') pals.spot(true); } if (d.id === 'menu') pals.fit(); const q = d.querySelector('.view').getBoundingClientRect(), a = [q.top, innerWidth - q.right, innerHeight - q.bottom, q.left].map(v => Math.max(0, Math.round(v))), st = document.documentElement.style; ['--vt', '--vr', '--vb', '--vl'].forEach((n, i) => st.setProperty(n, a[i] + 'px')); return a;
     },
     ways() {
       api.people(); document.querySelectorAll('[data-way]').forEach(e => { const p = e.dataset.full && room.pl(e.dataset.way); setTxt(e, p && absent(p) || wayOf(e.dataset.way, !!e.dataset.full)); });
@@ -6597,18 +6843,18 @@ const ui = (() => {
     /* ten pictures side by side leave little room for a name */
     tiles() { const RAIL = { snakes: 'السلم' }; document.querySelectorAll('.games').forEach(g => g.replaceChildren(...Object.keys(GNAME).map(k => { const i = h('img'); i.alt = ''; i.draggable = false; i.src = PICS[k]; const b = h('button', '', i, h('span', '', RAIL[k] || GNAME[k])); b.type = 'button'; b.dataset.v = k; b.setAttribute('aria-label', GNAME[k]); return b; }))); $('cols').replaceChildren(...LCOL.map((c, i) => { const b = h('button', '', LNAME[i]); b.type = 'button'; b.style.background = c; return b; })); },
     menu(c) {
-      const m = $('menu'), ch = c.game === 'chess', code = $('mk').dataset.code; api.turns++; times(m, c.game); segs(m, c); lens(m, c, LENS, c.game === 'domino' && store.get('n.domino', 2) !== 2); vis($('vsTwo'), c.game === 'pool' || ch); vis($('many'), c.game !== 'pool'); m.querySelector('.solo').classList.toggle('three', ch); m.querySelector('.solo').classList.toggle('pairs', PAIRS.includes(c.game)); lookAt(m, c);
+      const m = $('menu'), ch = c.game === 'chess', code = $('mk').dataset.code, no = !code && home.shut(c.game); api.turns++; if (!busy) $('mk').disabled = no; $('vsBot').disabled = $('vsTwo').disabled = no; times(m, c.game); segs(m, c); lens(m, c, LENS, c.game === 'domino' && store.get('n.domino', 2) !== 2); vis($('vsTwo'), c.game === 'pool' || ch); vis($('many'), c.game !== 'pool'); m.querySelector('.solo').classList.toggle('three', ch); m.querySelector('.solo').classList.toggle('pairs', PAIRS.includes(c.game)); lookAt(m, c);
       const out = code && $('mk').dataset.out; vis($('mkX'), !!out);
-      if (out) head(m, 'out', 'اتشلت من الأوضة', out); else if (code) head(m, 'link', 'صاحبك مستنيك', store.get('name', '') ? 'دوس وادخل الأوضة معاه.' : 'اكتب الاسم اللي هيشوفوه، وادخل الأوضة.'); else head(m, c.game, GNAME[c.game], ABOUT[c.game] + (c.game === 'domino' ? '\n' + DEAL[store.get('n.domino', 2)] : c.game === 'tram' ? '\n' + acres(store.get('n.tram', 2)) : ''));
+      if (out) head(m, 'out', 'اتشلت من الأوضة', out); else if (code) head(m, 'link', 'صاحبك مستنيك', store.get('name', '') ? 'دوس وادخل الأوضة معاه.' : 'اكتب الاسم اللي هيشوفوه، وادخل الأوضة.'); else if (home.shut(c.game)) head(m, c.game, GNAME[c.game], 'مقفولة دلوقتي وهتفتح تاني. اختار لعبة غيرها.'); else head(m, c.game, GNAME[c.game], ABOUT[c.game] + (c.game === 'domino' ? '\n' + DEAL[store.get('n.domino', 2)] : c.game === 'tram' ? '\n' + acres(store.get('n.tram', 2)) : ''));
       /* the name stands by the door until there is one; afterwards it moves up to the corner */
-      const who = m.querySelector('.nick'), door = code || !store.get('name', ''), home = m.querySelector(door ? '.play' : '.mast'); if (who.parentNode !== home && !who.contains(document.activeElement)) door ? home.prepend(who) : home.children[0].after(who);
+      const who = m.querySelector('.nick'), door = code || !store.get('name', ''), spot = m.querySelector(door ? '.play' : '.mast'); if (who.parentNode !== spot && !who.contains(document.activeElement)) door ? spot.prepend(who) : spot.children[0].after(who);
       if (c.game !== 'pool') { const n = store.get('n.' + c.game, 2), l = ch ? [1, 2, 3] : c.game === 'tram' ? [2, 3, 4, 5, 6] : SEATS[c.game] > 4 ? [2, 3, 4, 6] : c.game === 'fuse' ? [2, 3, 4] : [2, 3, 4, 't']; $('many').setAttribute('aria-label', ch ? 'مستوى الكمبيوتر' : 'عدد اللعيبة'); $('many').classList.toggle('five', l.length > 4); $('many').replaceChildren(...(ch || PAIRS.includes(c.game) ? [] : [h('em', '', 'لعيبة')]), ...l.map(v => { const b = h('button', '', ch ? LEVELS[v - 1] : PAIRS.includes(c.game) ? FOURS[v] : String(v)); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', String(v === n)); if (!ch) b.setAttribute('aria-label', v === 't' ? '4 لعيبة، 2 ضد 2' : v + ' لعيبة'); return b; })); }
     },
     /* a room that has not answered yet */
     seek(code) { const l = $('lobby'); api.turns++; l.classList.add('seek'); head(l, 'link', 'لحظة واحدة'); setTxt($('rc'), code.toUpperCase()); $('st').disabled = true; setTxt($('st'), 'بيدوّر على الأوضة…'); },
     lobby(S) {
       $('lobby').classList.remove('seek'); api.isme();
-      const me = room.pl(ME), c = S.cfg, pool = c.game === 'pool', host = room.isHost() && !room.offline && S.pl.some(p => p.id !== ME && !p.bot), out = host && ousting, tail = p => p.id === ME && host ? [oustBtn()] : out && !p.bot ? [goBtn(p)] : [p.bot ? null : label(p), past(p, c.game)]; if (!host) ousting = false; api.turns++; head($('lobby'), c.game, GNAME[c.game]); setTxt($('rc'), (room.code || '').toUpperCase()); times($('lobby'), c.game); segs($('lobby'), c); lens($('lobby'), c, LENS2); lookAt($('lobby'), c); vis($('teams'), pool); vis($('chairs'), !pool); const seated = S.pl.filter(p => p.t >= 0), four = c.duo && PAIRS.includes(c.game) && seated.length === 4 && teamList(S, 0).length === 2, my = seated.findIndex(p => p.id === ME);
+      const me = room.pl(ME), c = S.cfg, pool = c.game === 'pool', host = room.isHost() && !room.offline && S.pl.some(p => p.id !== ME && !p.bot), out = host && ousting, tail = p => p.id === ME && host ? [oustBtn()] : out && !p.bot ? [goBtn(p)] : [p.bot ? null : label(p), past(p, c.game), pals.add(p)]; if (!host) ousting = false; api.turns++; head($('lobby'), c.game, GNAME[c.game]); setTxt($('rc'), (room.code || '').toUpperCase()); times($('lobby'), c.game); segs($('lobby'), c); lens($('lobby'), c, LENS2); lookAt($('lobby'), c); vis($('teams'), pool); vis($('chairs'), !pool); const seated = S.pl.filter(p => p.t >= 0), four = c.duo && PAIRS.includes(c.game) && seated.length === 4 && teamList(S, 0).length === 2, my = seated.findIndex(p => p.id === ME);
       $('lobby').style.setProperty('--me', my < 0 ? 'var(--ivory)' : pool ? TEAM[seated[my].t] : SEATCOL[four ? seated[my].t : my]);
       if (pool) for (const t of [0, 1]) {
         const box = $('lobby').querySelector('.tm.t' + t), l = teamList(S, t), ul = box.querySelector('ul'); ul.replaceChildren(...l.map(p => h('li', p.id === ME ? 'me' : '', h('span', '', p.n + (absent(p) ? ` (${absent(p)})` : '')), ...tail(p)))); if (!l.length) { const e = h('li', '', 'لسه فاضي'); e.style.opacity = 0.55; ul.append(e); }
@@ -6624,6 +6870,7 @@ const ui = (() => {
       const sp = S.pl.filter(p => p.t < 0); $('spec').replaceChildren(...(sp.length ? ['بيتفرجوا: ', ...sp.flatMap((p, i) => [i ? '، ' : '', h('span', '', p.n), p.id === ME && host ? oustBtn() : out ? goBtn(p) : ''])] : [])); vis($('spec'), sp.length > 0);
       if (pool) { const miss = [0, 1].find(t => !teamList(S, t).some(p => p.on)); $('st').disabled = miss !== undefined; setTxt($('st'), miss === undefined ? 'ابدأ الجيم' : 'مستنيين حد ينزل مع ' + TNAME[miss]); }
       else { const ok = seated.filter(p => p.on).length >= 2; $('st').disabled = !ok; setTxt($('st'), ok ? 'ابدأ الجيم' : 'مستنيين لاعب كمان، أو ضيف كمبيوتر'); }
+      if (home.shut(c.game)) { $('st').disabled = true; setTxt($('st'), 'اللعبة دي مقفولة دلوقتي'); } pals.row();
     },
     net(up, kind, late) { const e = $('how'); api.turns++; e.classList.toggle('bad', !up); setTxt(e, !up ? (late ? 'السيرفرات المجانية مش بترد من النت ده. بيحاول تاني، ولو طوّلت جرّب نت الموبايل.' : 'بيوصّل بالسيرفر…') : kind === 'claude' ? 'صحابك يفتحوا نفس الصفحة ويكتبوا الكود. لازم تكون عازمهم عليها.' : APP ? 'ابعت الكود لصحابك يكتبوه في البرنامج. واللي مش مسطّبه يفتح اللينك ويدخل معاكم.' : 'ابعت اللينك في الديسكورد. اللي يفتحه يدخل على طول، ونفس اللينك ينفع كل يوم.'); },
     /* place, table and cue or card design; the choice shows behind the panel at once */
@@ -6690,7 +6937,7 @@ const ui = (() => {
     },
     /* friends here have a record with somebody of my name, and this device knows nothing of it: only he can say whether it was he */
     isme() {
-      const l = hall.screen === 'lobby' && room.S && !room.S.m ? book.asks : []; vis($('isme'), l.length > 0); if (!l.length) return; const n = room.pl(ME).n; setTxt($('imP'), l.map((q, i) => (i ? 'ومع ' : 'مع ') + q.n + ' ' + played(q.c)).join('، ') + ` باسم «${n}»، والجهاز ده مفيهوش حاجة منهم.`); setTxt($('imN'), `لا، حد تاني اسمه ${n}`);
+      const l = hall.screen === 'lobby' && room.S && !room.S.m ? book.asks : []; vis($('isme'), l.length > 0); if (!l.length) return; const n = l[0].as || room.pl(ME).n; setTxt($('imP'), (book.one ? 'طيب، واحد واحد: ' : '') + l.map((q, i) => (i ? 'ومع ' : 'مع ') + q.n + ' ' + played(q.c)).join('، ') + ` باسم «${n}»، و${home.acc ? 'أكونتك مفيهوش' : 'الجهاز ده مفيهوش'} حاجة منهم.`); setTxt($('imN'), `لا، حد تاني اسمه ${n}`);
     },
     /* everybody I have played with, and every game */
     book(v) {
@@ -6699,7 +6946,7 @@ const ui = (() => {
         const c = book.tally(p), x = { n: p.n, c, a: SEATCOL[0], b: SEATCOL[1] }, per = book.GAMES.map(g => [g, book.tally(p, g)]).filter(q => q[1].all).sort((a, b) => b[1].all - a[1].all);
         return h('section', 'pal', board(x, c.w, c.l), h('p', 'net', [played(c.all), when(c.day) && 'آخر جيم ' + when(c.day), c.run > 1 ? 'كسبته ' + often(c.run) + ' ورا بعض' : c.run < -1 ? 'كسبك ' + often(-c.run) + ' ورا بعض' : ''].filter(Boolean).join('، ')), h('ul', '', ...per.map(([g, q]) => { const i = h('img'), more = [q.d ? 'تعادل ' + q.d : '', q.t + q.s ? `تيم واحد ${q.t} من ${q.t + q.s}` : ''].filter(Boolean).join('، '); i.alt = ''; i.src = PICS[g]; return h('li', '', i, h('span', '', GNAME[g]), h('b', '', h('i', '', String(q.w)), '–', h('i', '', String(q.l))), more ? h('small', '', more) : null); })));
       }));
-      setTxt($('bkN'), l.length ? 'بيتحفظ على جهازك وجهاز صاحبك. ولو فتحت من جهاز جديد، ادخل بنفس اسمك والسجل يرجعلك.' : 'لسه مفيش جيمات محسوبة. العب مع صاحبك في أوضة، وأول جيم يخلص هيتسجّل هنا لوحده.'); fitNames(B); if (v) { $('bkX').focus({ preventScroll: true }); B.firstElementChild.scrollTop = 0; }
+      setTxt($('bkN'), l.length && home.acc ? 'محفوظ على أكونتك. أي جهاز تدخل منه هتلاقيه.' : l.length ? 'بيتحفظ على جهازك وجهاز صاحبك. ولو فتحت من جهاز جديد، ادخل بنفس اسمك والسجل يرجعلك.' : 'لسه مفيش جيمات محسوبة. العب مع صاحبك في أوضة، وأول جيم يخلص هيتسجّل هنا لوحده.'); fitNames(B); if (v) { $('bkX').focus({ preventScroll: true }); B.firstElementChild.scrollTop = 0; }
     },
     keys(g) { $('sheet').classList.toggle('broad', g === 'fark' || g === 'tram' || g === 'fuse'); setTxt($('keysT'), 'إزاي تلعب ' + GNAME[g]); $('keys').replaceChildren(...HOWTO[g].flatMap(([a, b]) => [h('dt', '', a), h('dd', '', b)])); },
     sheet(v) {
@@ -9275,10 +9522,10 @@ const hall = (() => {
   function scenery() { const c = room.S ? room.S.cfg : cfg; seen = lookKey(c); if (!G) return; if (shown !== c.game) { if (shown) G.cut(); shown = c.game; } const cue = inPool(c) && tab === 'cue' && screen === 'style'; dress({ cfg: cue ? { ...c, sh: 'rect' } : c }); if (inPool(c)) { for (const X of ON) X.reset(); only(null); cue ? game.showCue(cleanCue(store.get('cue', 'classic'))) : game.show(c); } else { for (const X of ALL) X.reset(); const C = screenOf(c.game); C.preview(c, inTram(c) ? lineOf({ cfg: c }) : undefined); only(C); G.turn(-1); } }
   function go(s) {
     const was = screen; screen = s; ui.screen(s); if (s !== 'game') { active = null; document.title = 'بين الجيمات'; hall.ended = false; } const now = s === 'game' ? active : null; /* two games share a corner of the page: the one that leaves tidies up first */ for (const X of ALL) if (X !== now) X.on = false; if (now) now.on = true; ui.gameKind(s === 'game' ? kindOf(active) : '', room.S && room.S.cfg.game);
-    if (s !== 'game') { scenery(); if (was === 'game' && G) G.cam.first = false; if (!G) requestAnimationFrame(ui.clear); } if (s === 'lobby') { ui.net(room.up, room.kind); if (room.S) ui.lobby(room.S); } ui.isme();
+    if (s !== 'game') { scenery(); if (was === 'game' && G) G.cam.first = false; if (!G) requestAnimationFrame(ui.clear); } if (s === 'lobby') { ui.net(room.up, room.kind); if (room.S) ui.lobby(room.S); } if (s === 'menu') { pals.draw(); home.look(true); } ui.isme();
   }
   room.on.state = (S, info) => {
-    loop.wake(); book.note(S); show(S, info); ui.afk(); if (!$('sheet').hidden) ui.people();
+    loop.wake(); book.note(S); home.played(S); show(S, info); ui.afk(); if (!$('sheet').hidden) ui.people();
     if (info.gone) ui.toast(info.gone + ' خرج'); if (info.back && info.back !== ME) { const p = room.pl(info.back); if (p) ui.toast(p.n + ' رجع'); }
     if (info.out) { const p = room.pl(info.out.id); ui.red(info.out.n); ui.toast(info.out.n + ' اتشال من الأوضة', [p && S.m && S.m.win < 0 ? 'الكمبيوتر بيلعب مكانه لحد ما يرجع.' : '', info.prev && info.prev.host !== ME && S.host === ME ? 'انت الهوست دلوقتي.' : ''].filter(Boolean).join(' '), 3600); }
   };
@@ -9289,7 +9536,7 @@ const hall = (() => {
   };
   /* the book grew: a friend has just brought matches this device did not have */
   book.on = () => { if (screen === 'lobby' && room.S && !room.S.m) ui.lobby(room.S); ui.book(); if (!$('end').hidden) ui.duel(true); };
-  let home = [], homeT = 0; book.back = (p, c) => { home.push([p.n, c]); clearTimeout(homeT); homeT = setTimeout(() => { const l = home; home = []; ui.toast(l.length > 1 ? 'السجل رجعلك' : 'السجل مع ' + l[0][0] + ' رجعلك', l.length > 1 ? 'مع ' + l.map(x => x[0]).join(' و') : `كسبته ${l[0][1].w}، كسبك ${l[0][1].l}`, 4200); }, 350); };
+  let got = [], gotT = 0; book.back = (p, c) => { got.push([p.n, c]); clearTimeout(gotT); gotT = setTimeout(() => { const l = got; got = []; ui.toast(l.length > 1 ? 'السجل رجعلك' : 'السجل مع ' + l[0][0] + ' رجعلك', l.length > 1 ? 'مع ' + l.map(x => x[0]).join(' و') : `كسبته ${l[0][1].w}، كسبك ${l[0][1].l}`, 4200); }, 350); };
   room.on.shot = (a, by) => { loop.wake(); if (active === game) game.shot(a); else if (active) active.shot(a, by); };
   room.on.aim = m => { loop.wake(); if (active === game) game.aim(m); };
   /* after ten seconds without any server, say so and what to try */
@@ -9304,12 +9551,202 @@ const hall = (() => {
   function update(dt, real) {
     if (screen === 'game' && active) { active.update(dt, real); return; } G.draw.clear(); if (!inPool(room.S ? room.S.cfg : cfg)) for (const X of ON) X.update(dt, real);
     const c = room.S ? room.S.cfg : cfg, k = [screen, innerWidth, innerHeight, ui.turns].join(); if (k !== at) { at = k; clear = ui.clear(); }
-    G.cam.mode = screen === 'style' ? (tab === 'cue' && inPool(c) ? 'cueshow' : 'style') : 'hero'; G.cam.hero = HERO[c.game === 'pool' && c.len === 'f' ? 'pool15' : c.game]; G.cam.pad = clear;
+    G.cam.mode = screen === 'style' ? (tab === 'cue' && inPool(c) ? 'cueshow' : 'style') : 'hero'; /* the fuse brings a camera of its own, but its room takes a moment to be built */ G.cam.hero = HERO[c.game === 'pool' && c.len === 'f' ? 'pool15' : c.game] || G.cam.hero || HERO.fark; G.cam.pad = clear;
   }
   return {
     get G() { return G; }, set G(g) { G = g; for (const X of ALL) X.G = g; if (screen === 'game' && active) { const S = room.S; active.state(S, { fresh: 1 }); dress(S); } else scenery(); }, get screen() { return screen; }, get active() { return active; }, get cfg() { return cfg; }, get tab() { return tab; }, dress, scenery, go, set, style, setTab, update, ended: false,
     get busy() { return screen === 'game' && !!active && active.busy; }, nextCam() { active && active.nextCam(); },
   };
+})();
+
+/* ============================================================
+   10d) People: who is here now, the page of friends, an account, an invitation, the owner's word and his shutters.
+   What it knows comes from home (56-home.js). Names and texts come from other people: they only ever go in as text.
+   ============================================================ */
+/* the colours of the tokens; an account keeps the number of its own */
+const TOKC = ['#b8452c', '#2f7f86', '#8a5bb0', '#4a7d3a', '#a8436c', '#3f6fb5', '#c98a1e', '#5f6f7e'];
+
+const pals = (() => {
+  const vis = ui.vis, set = (e, t) => { if (e.textContent !== t) e.textContent = t; }, byName = (a, b) => a.n.localeCompare(b.n, 'ar');
+  const DRAW = {
+    two: '<circle cx="9" cy="8" r="4"/><path d="M2 20c.5-3.700 3.200-5.700 7-5.700s6.500 2 7 5.700"/><path d="M16.500 4.300a4 4 0 0 1 0 7.400M18.700 14.900c1.900.8 3 2.500 3.300 5.100"/>', plus: '<path d="M12 5v14M5 12h14"/>', yes: '<path d="m5 12.500 4.500 4.500L19 7"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', eye: IC.peek,
+    dc: '<path d="M19.300 5.300A17 17 0 0 0 15.100 4l-.5 1a15.700 15.700 0 0 0-5.200 0l-.5-1a17 17 0 0 0-4.200 1.300C2 9.300 1.300 13.200 1.600 17a17 17 0 0 0 5.200 2.600l1-1.700a11 11 0 0 1-1.700-.8l.4-.3a12.200 12.200 0 0 0 11 0l.4.3-1.700.8 1 1.700a17 17 0 0 0 5.200-2.600c.4-4.400-.7-8.300-3.100-11.700zM8.500 14.700c-1 0-1.900-.9-1.900-2.100s.8-2.100 1.900-2.100 1.900 1 1.900 2.100-.8 2.100-1.900 2.100zm7 0c-1 0-1.900-.9-1.900-2.100s.8-2.100 1.900-2.100 1.900 1 1.900 2.100-.8 2.100-1.900 2.100z"/>',
+  };
+  const press = (cls, face, f) => { const b = h('button', cls, ...[face].flat()); b.type = 'button'; b.addEventListener('click', e => { sfx.start(); sfx.click(); f(e, b); }); return b; };
+  /* a friend is a token from the table with his letter on it, or his picture from Discord */
+  const letter = n => ([...String(n).replace(/^ال(?=\S\S)/, '')][0] || '؟').toUpperCase();
+  function tok(p, cls = '') {
+    const e = h('i', 'tok ' + cls); e.dataset.l = letter(p.n); e.style.setProperty('--c', TOKC[p.c] || TOKC[0]);
+    if (typeof p.p === 'string' && /^\d{5,25}\/(a_)?[0-9a-f]{32}$/.test(p.p)) { const i = h('img'); i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.addEventListener('error', () => i.remove()); i.src = `https://cdn.discordapp.com/avatars/${p.p}.webp?size=96`; e.append(i); } return e;
+  }
+  const many = (n, one, two, few, lot) => n === 1 ? one : n === 2 ? two : n + ' ' + (n % 100 > 2 && n % 100 < 11 ? few : lot);
+  const ago = t => { const m = Math.max(0, Date.now() - t) / 6e4, H = m / 60, d = H / 24; return m < 3 ? 'من شوية' : m < 55 ? 'من ' + many(Math.round(m), 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : H < 22 ? 'من ' + many(Math.max(1, Math.round(H)), 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : d < 1.6 ? 'امبارح' : d < 40 ? 'من ' + many(Math.round(d), 'يوم', 'يومين', 'أيام', 'يوم') : 'من ' + many(Math.round(d / 30), 'شهر', 'شهرين', 'شهور', 'شهر'); };
+  const where = a => !a ? '' : a.s === 'menu' || !GNAME[a.g] ? 'في القايمة' : (a.s === 'room' ? 'في أوضة ' : 'بيلعب ') + GNAME[a.g], day = t => new Date(t).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
+  const until = t => t === -1 ? 'الأكونت واقف.' : `الأكونت واقف لحد ${day(t)}.`, span = s => s < 90 ? 'دقيقة' : s < 3600 ? many(Math.ceil(s / 60), 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : many(Math.ceil(s / 3600), 'ساعة', 'ساعتين', 'ساعات', 'ساعة');
+  /* what the server answered, in words that say what to do */
+  const WHY = {
+    net: 'السيرفر مش بيرد دلوقتي. جرّب بعد شوية، واللعب باللينك شغال عادي.', what: 'حصلت حاجة غلط. اعمل ريفرش وجرّب تاني.', early: 'الأكونتات لسه ما فتحتش.', shut: 'مفيش أكونتات جديدة دلوقتي.', code: 'كود الشلة مش مظبوط. اسأل اللي عزمك.', name: 'الاسم من حرفين لـ14: حروف وأرقام بس.', taken: 'الاسم ده مع حد تاني. زوّد عليه حرف أو رقم.',
+    in: 'الاسم أو الباسورد غلط.', key: 'الكود غلط أو وقته خلص. اطلب واحد جديد من صاحب اللعبة.', out: 'ادخل الأكونت من الأول.', nobody: 'مفيش أكونت بالاسم ده.', self: 'ده اسمك انت.', pal: r => (r.n || 'ده') + ' صاحبك أصلًا.', full: 'القايمة مليانة: 200 صاحب.', many: 'عندك 50 طلب لسه من غير رد. رجّع شوية منهم.', nopal: 'لازم تبقوا صحاب الأول.', away: 'قفل اللعبة خلاص.',
+    late: 'الوقت خلص. ابدأ من الأول.', dctaken: 'الديسكورد ده مربوط بأكونت تاني.', nodc: 'الدخول بديسكورد مقفول دلوقتي.', nopass: 'اعمل باسورد الأول، عشان تعرف تدخل من غير ديسكورد.', boss: 'أكونت صاحب اللعبة مابيتمسحش من هنا.', slow: r => `محاولات كتير. استنى ${span(r.s || 60)} وجرّب تاني.`, stop: r => until(r.until),
+  };
+  const AWAY = 'مفيش اتصال بالسيرفر دلوقتي، وبيحاول تاني. اللعب باللينك شغال عادي.';
+  const why = r => { const w = WHY[r.e] || WHY.what; return typeof w === 'function' ? w(r) : w; };
+  /* the record between me and a friend, found by his account */
+  const past = id => { const o = book.list.find(x => x.w === id); return o ? book.tally(o) : null; };
+
+  /* ---- the first screen ---- */
+  let crewK = ''; const offer = () => home.now.mode === 'shut' ? 'ادخل أكونتك' : 'اعمل أكونت', enter = () => account(home.now.mode === 'shut' || store.get('had', '') ? 'in' : 'new');
+  function crew() {
+    const me = home.acc, open = home.on && (!!me || (home.found && home.now.mode !== 'early')), here = me && home.up ? home.V.pals.filter(p => p.at).sort(byName) : [], n = me ? home.V.asks.length : 0; vis($('crew'), open); vis($('self'), !!me); document.querySelector('.nick').classList.toggle('has', !!me);
+    if (me) { if ($('name').value !== me.n) $('name').value = me.n; const u = home.me || me, k = [u.n, u.c, u.p].join('|'); if ($('self').dataset.k !== k) { $('self').dataset.k = k; $('self').replaceChildren(tok(u), h('b', '', u.n)); $('self').setAttribute('aria-label', 'أكونتك: ' + u.n); } }
+    /* the same door from the settings, for somebody who is in a room already */
+    vis($('setMe'), open); if (open) { const b = $('setMe').lastElementChild, u = home.me || me, k = u ? [u.n, u.c, u.p].join('|') : home.now.mode; if (b.dataset.k !== k) { b.dataset.k = k; b.replaceChildren(...(u ? [tok(u), h('span', '', u.n)] : [svg(DRAW.two), h('span', '', offer())])); } }
+    const k = JSON.stringify([open, !!me, home.now.mode, n, here.map(p => [p.id, p.n, p.c, p.p, p.at])]); if (k === crewK) return; crewK = k; if (!open) return;
+    const all = press('all', [svg(DRAW.two), h('span', '', me ? 'صحابك' : offer()), n ? h('b', 'bdg', String(n)) : null].filter(Boolean), () => me ? sheet(true) : enter()); all.setAttribute('aria-label', me ? 'صحابك' + (n ? '، ' + many(n, 'طلب واحد', 'طلبين', 'طلبات', 'طلب') + ' مستنيك' : '') : all.textContent); if (!me) all.classList.add('new');
+    $('crew').replaceChildren(h('div', 'ones', ...here.map(p => { const b = press('one', [tok(p, 'on'), h('span', '', h('b', '', p.n), h('small', '', where(p.at)))], () => sheet(true)); b.title = p.n + ': ' + where(p.at); return b; })), all); fit();
+  }
+  /* with their names while there is room for all of them, otherwise as tokens. What does not fit even then falls into a second line that nobody sees */
+  const squeeze = (o, f = o && o.lastElementChild) => { if (!f) return; o.classList.remove('mini'); const a = o.firstElementChild; if (o.offsetParent && (f.offsetTop > a.offsetTop + 8 || o.clientWidth < f.offsetWidth - 1)) o.classList.add('mini'); };
+  function fit() { const o = $('crew').firstChild; if (!o || !o.firstChild) return; o.hidden = false; squeeze(o); if (o.offsetParent && o.clientWidth < o.firstChild.offsetWidth - 1) o.hidden = true; }
+
+  /* ---- inviting ---- */
+  const asked = new Map(), waiting = id => performance.now() - (asked.get(id) ?? -1e9) < 30000;
+  async function invite(p) {
+    if (waiting(p.id)) return; asked.set(p.id, performance.now()); draw(); const no = t => { asked.delete(p.id); ui.toast(t, '', 3600); draw(); };
+    /* nobody has opened a room yet: this opens one for the game that is chosen */
+    if (!room.S || room.offline) { if (home.shut(hall.cfg.game)) return no(GNAME[hall.cfg.game] + ' مقفولة دلوقتي. اختار لعبة تانية.'); sheet(false); await openRoom(null); if (!room.S || room.offline) { asked.delete(p.id); return draw(); } }
+    const r = await home.call('inv', { id: p.id, r: room.code, g: room.S ? room.S.cfg.game : hall.cfg.game }); if (r.e) return no(r.e === 'away' ? p.n + ' قفل اللعبة خلاص.' : why(r)); ui.toast('الدعوة راحت لـ' + p.n, '', 2200); setTimeout(draw, 30200); draw();
+  }
+  const inRoom = id => home.mates.has(id);
+  /* one button for a friend who is here, wherever he is listed */
+  const call = p => { const w = waiting(p.id), b = press(w ? 'alt' : 'act', inRoom(p.id) ? 'معاك' : w ? 'اتبعتت' : 'اعزمه', () => invite(p)); b.disabled = w || inRoom(p.id); if (b.disabled) b.className = 'alt'; return b; };
+  /* in the room: friends who are here and not in it yet */
+  function row() {
+    const box = $('askin'), S = room.S, l = S && !S.m && !room.offline && home.up ? home.V.pals.filter(p => p.at && !inRoom(p.id)).sort(byName) : [], was = box.hidden, k = JSON.stringify(l.map(p => [p.id, p.n, p.c, p.p, waiting(p.id)])); vis(box, l.length > 0); if (was !== box.hidden) ui.turns++; if (box.dataset.k === k) return; box.dataset.k = k;
+    box.replaceChildren(h('span', '', 'اعزم'), ...l.map(p => { const w = waiting(p.id), b = press(w ? 'sent' : '', [tok(p, 'on'), h('span', '', w ? 'اتبعتت' : p.n)], () => invite(p)); b.disabled = w; b.setAttribute('aria-label', w ? p.n + ': اتبعتت' : 'اعزم ' + p.n); return b; })); squeeze(box);
+  }
+  /* its place is under the chairs; in a window with no room left there it goes up beside the code, as tokens only */
+  function spot(up) { const e = $('askin'), to = $('lobby').querySelector(up ? '.mast' : '.folk'); if (e.parentNode !== to) up ? to.insertBefore(e, to.querySelector('.icons')) : to.insertBefore(e, $('spec')); if (!up && !e.hidden) squeeze(e); }
+  /* on a chair: somebody with an account who is not a friend yet */
+  function add(p) {
+    const w = home.me && !p.bot && p.id !== ME ? home.who(p.id) : null; if (!w || w.id === home.acc.id) return null; const t = home.tie(w.id); if (t === 'pal') return null; if (t === 'sent') return h('small', 'addp did', 'اتبعتله');
+    const b = press('addp', [svg(t === 'asks' ? DRAW.yes : DRAW.plus), h('span', '', t === 'asks' ? 'اقبله' : 'ضيفه')], async () => { b.disabled = true; const r = t === 'asks' ? await home.call('yes', { id: w.id }) : await home.call('ask', { id: w.id }); if (r.e) { b.disabled = false; ui.toast(why(r)); return; } if (r.ok === 1) ui.toast('الطلب راح لـ' + w.n, 'هيبقى صاحبك أول ما يقبل.', 3000); }); b.setAttribute('aria-label', t === 'asks' ? 'اقبل طلب ' + w.n : 'ابعت طلب صداقة لـ' + w.n); return b;
+  }
+
+  /* ---- somebody calls ---- */
+  const CARD = 45000;
+  let cards = [], sure = false, cardT = 0, titled = ''; const live = () => !!(room.S && room.S.m && room.S.m.win < 0);
+  /* the short messages stand below the card as long as it is there */
+  const low = () => { const n = $('notes'), e = $('inv'), d = e.hidden ? 0 : e.offsetTop + e.offsetHeight + 8 - n.offsetTop; n.style.translate = d > 0 ? `0 ${d}px` : ''; }; addEventListener('resize', low);
+  function knock() {
+    const e = $('inv'), t = performance.now(); cards = cards.filter(c => t < c.till); const c = cards[0]; clearTimeout(cardT); vis(e, !!c); if (titled && document.title === titled) document.title = 'بين الجيمات'; titled = ''; if (!c) { e.dataset.k = ''; sure = false; low(); return; } cardT = setTimeout(knock, c.till - t + 50); if (document.hidden) document.title = titled = `${c.f.n} بيعزمك على ${GNAME[c.g]}`;
+    const k = [c.f.id, c.r, c.g, sure].join(); if (e.dataset.k === k) return; const same = (e.dataset.k || '').startsWith([c.f.id, c.r, c.g].join() + ','); e.dataset.k = k; const i = h('img', 'pic'), bar = h('i', 't'); i.alt = ''; i.src = PICS[c.g]; bar.style.animationDuration = CARD + 'ms'; bar.style.animationDelay = `${Math.round(c.till - t - CARD)}ms`; e.classList.toggle('still', same);
+    const go = press(sure ? 'act sure' : 'act', sure ? 'هتسيب الجيم؟' : 'ادخل', () => { if (live() && !sure) { sure = true; knock(); e.querySelector('.act').focus({ preventScroll: true }); return; } answer(c, true); }); e.replaceChildren(i, h('p', '', tok(c.f), h('span', '', `${c.f.n} بيعزمك على ${GNAME[c.g]}`)), h('div', 'row', go, press('alt', 'مش دلوقتي', () => answer(c, false))), bar); low();
+  }
+  function answer(c, yes) {
+    cards = cards.filter(x => x !== c); sure = false; knock(); home.call('ans', { id: c.f.id, ok: yes ? 1 : 0 }); if (!yes) return; if (room.code === c.r && !room.offline) return;
+    sheet(false); account(null); ui.sheet(false); ui.book(false); ui.end(null); if (room.S || room.code) leaveRoom(); setHash(c.r); linkView(c.r); openRoom(c.r);
+  }
+  home.inv = m => { const f = m.f; if (win || !f || typeof f.id !== 'string' || !GNAME[m.g] || !/^[a-z0-9]{5}$/.test(m.r) || (room.code === m.r && !room.offline)) return; cards = [{ f: { ...f, n: cleanName(f.n) }, r: m.r, g: m.g, till: performance.now() + CARD }, ...cards.filter(c => c.f.id !== f.id)].slice(0, 3); sure = false; knock(); sfx.knock(); loop.wake(); };
+  home.did = id => { cards = cards.filter(c => c.f.id !== id); knock(); }; document.addEventListener('visibilitychange', () => { if (!document.hidden && cards.length) knock(); });
+  home.ans = m => { const f = m.f || {}; asked.delete(f.id); ui.toast(m.ok ? cleanName(f.n) + ' داخل عليك' : cleanName(f.n) + ': مش دلوقتي', '', 3200); if (m.ok) sfx.join(); draw(); };
+  home.ask = a => { ui.toast(a.n + ' عايز يضيفك', hall.screen === 'menu' ? 'الطلب مستنيك في صحابك.' : 'هتلاقي الطلب في القايمة.', 4200); sfx.join(); };
+  home.pal = p => { ui.toast(p.n + ' بقى صاحبك', '', 3200); sfx.join(); };
+  home.left = (e, m) => { const T = { out: ['خرجت من الأكونت', 'ادخل تاني باسمك والباسورد.'], pass: ['الباسورد اتغيّر', 'ادخل تاني بالباسورد الجديد.'], stop: [until(m.until === undefined ? -1 : m.until), 'تقدر تلعب كضيف باللينك عادي.'], gone: ['الأكونت اتمسح', 'والسجل اللي كان عليه راح معاه.'] }[e]; if (T) ui.toast(T[0], T[1], 6000); if (!$('acc').hidden) account(null); sheet(false); };
+
+  /* ---- the page of friends ---- */
+  let note = ['', false], dropping = false, dropT = 0, armed = '', sheetK = '';
+  const say = (t, bad) => { note = [t, bad]; draw(); }, act = async (op, id) => { const r = await home.call(op, { id }); if (r.e) say(why(r), true); else draw(); return r; };
+  function sheet(v) {
+    const e = $('pals'); if (v !== undefined) { const was = !e.hidden; vis(e, v && !!home.acc); if (v && !was) { note = ['', false]; dropping = false; armed = ''; sheetK = ''; $('palN').value = ''; if (!home.up) home.link(); } } if (e.hidden) return;
+    const V = home.V, here = V.pals.filter(p => p.at).sort(byName), gone = V.pals.filter(p => !p.at).sort((a, b) => b.seen - a.seen), up = home.up, k = JSON.stringify([V, up, note, dropping, armed, V.pals.map(p => waiting(p.id)), [...home.mates], book.rev, Math.floor(Date.now() / 6e4)]); if (k === sheetK && v === undefined) return; sheetK = k;
+    set($('palM'), note[0] || (!up ? AWAY : '')); $('palM').classList.toggle('bad', note[1] || (!up && !note[0])); vis($('palM'), !!$('palM').textContent);
+    const line = (p, cls, sub, ...tail) => h('li', '', tok(p, cls), h('div', '', h('b', '', p.n), sub ? h('small', '', ...[sub].flat()) : null), ...tail), part = (cls, title, n, l) => l.length ? h('section', cls, h('h3', '', title, n ? h('b', 'bdg', String(n)) : null), h('ul', '', ...l)) : null;
+    const rec = p => { const c = past(p.id); return c && c.w + c.l ? h('span', 'rec', `، كسبته ${c.w} وكسبك ${c.l}`) : ''; }, off = p => { const s = armed === p.id, b = press('kick' + (s ? ' sure' : ''), s ? 'شيله؟' : 'شيل', () => { if (!s) { armed = p.id; clearTimeout(dropT); dropT = setTimeout(() => { armed = ''; dropping = false; draw(); }, 9000); draw(); return; } armed = ''; act('drop', p.id); }); b.setAttribute('aria-label', (s ? 'متأكد؟ شيل ' : 'شيل ') + p.n + ' من صحابك'); return b; };
+    const hand = $('palL').contains(document.activeElement);
+    $('palL').replaceChildren(...[
+      part('asks', 'عايزين يضيفوك', V.asks.length, V.asks.map(a => { const c = past(a.id); return line(a, '', a.mu.length ? 'صاحب ' + a.mu.join(' و') : c && c.all ? 'لعبتوا مع بعض قبل كده' : 'طلبه ' + ago(a.t), press('act', 'اقبل', () => act('yes', a.id)), press('alt', 'لأ', () => act('no', a.id))); })),
+      part('', 'فاتحين دلوقتي', 0, here.map(p => line(p, 'on', [where(p.at), rec(p)], dropping ? off(p) : call(p)))),
+      part('gone', 'مش هنا', 0, gone.map(p => dropping ? line(p, 'off', '', off(p)) : h('li', '', tok(p, 'off'), h('div', '', h('b', '', p.n)), h('small', '', 'كان هنا ' + ago(p.seen))))),
+      part('gone', 'لسه ماردوش', 0, V.sent.map(p => h('li', '', tok(p, 'off'), h('div', '', h('b', '', p.n)), press('link', 'رجّع الطلب', () => act('undo', p.id))))),
+      up && !V.pals.length && !V.asks.length ? h('p', 'net none', V.sent.length ? 'أول ما يقبلوا هتلاقيهم هنا.' : 'لسه مفيش حد هنا. اكتب فوق اسم أكونت صاحبك، أو ضيفه من الأوضة وانتوا بتلعبوا.') : null,
+    ].filter(Boolean)); vis($('palD'), V.pals.length > 0); set($('palD'), dropping ? 'خلاص' : 'شيل حد'); $('palD').setAttribute('aria-pressed', String(dropping)); if (v) $('palX').focus({ preventScroll: true }); else if (hand) { const b = $('palL').querySelector('.sure') || $('palL').querySelector('button:not(:disabled)') || $('palX'); b.focus({ preventScroll: true }); }
+  }
+  $('palF').addEventListener('submit', async e => { e.preventDefault(); sfx.start(); sfx.click(); const i = $('palN'), n = i.value.trim(), b = $('palF').querySelector('button'); if (!n) { i.focus(); return; } b.disabled = true; const r = await home.call('ask', { n }); b.disabled = false; if (r.e) say(why(r), true); else { i.value = ''; say(r.ok === 2 ? r.n + ' كان باعتلك طلب، وبقيتوا صحاب.' : 'الطلب راح لـ' + r.n + '.', false); } });
+  $('palD').addEventListener('click', () => { sfx.click(); dropping = !dropping; armed = ''; draw(); }); $('palX').addEventListener('click', () => { sfx.click(); sheet(false); }); $('pals').addEventListener('click', e => { if (e.target === $('pals')) sheet(false); });
+
+  /* ---- an account: making one, coming in, a new password, Discord, and my own ---- */
+  let mode = null, tick = null, tickT = 0, meK = ''; const A = $('acc'), box = A.firstElementChild;
+  const field = (name, label, o = {}) => { const i = h('input', 'field'); i.name = name; Object.assign(i, { autocapitalize: 'none', spellcheck: false, ...o }); if (o.dir) i.dir = o.dir; return h('label', '', h('span', '', label), i); };
+  /* a password can be looked at while it is written */
+  const secret = (name, label, auto) => { const l = field(name, label, { type: 'password', autocomplete: auto, maxLength: 80 }), i = l.lastChild, b = press('eye', svg(DRAW.eye), () => { const on = i.type === 'password'; i.type = on ? 'text' : 'password'; b.setAttribute('aria-pressed', String(on)); i.focus(); }); b.setAttribute('aria-label', 'وريني الباسورد'); b.setAttribute('aria-pressed', 'false'); const w = h('span', 'pw', i, b); l.append(w); return l; };
+  const nameIn = (label, v = '') => field('n', label, { maxLength: 14, autocomplete: 'username', value: v }), codeIn = () => field('code', 'كود الشلة، من اللي عزمك', { maxLength: 24, autocomplete: 'off', dir: 'ltr', className: 'field kod' });
+  const link = (q, t, f) => h('p', 'net mid', q ? q + ' ' : '', press('link', t, f)), or = () => h('p', 'or', 'أو');
+  /* one form: what stands in it, the button, and what happens with the answer */
+  function form(kids, go, f, cls = '') {
+    const b = h('button', 'go ' + cls, go), m = h('p', 'net bad'); m.setAttribute('role', 'status'); m.hidden = true; const e = h('form', '', ...kids, m, b); b.type = 'submit'; e.noValidate = true; let on = false;
+    e.addEventListener('submit', async v => { v.preventDefault(); if (on) return; sfx.start(); sfx.click(); const d = Object.fromEntries([...new FormData(e)].map(([k, x]) => [k, String(x)])), bad = check(e, d); if (bad) { set(m, bad[1]); m.hidden = false; const i = e.elements[bad[0]]; if (i) i.focus(); return; } on = true; m.hidden = true; b.disabled = true; b.textContent = 'لحظة…'; const r = await f(d); on = false; if (!b.isConnected) return; b.disabled = false; b.textContent = go; if (r && r.e) { set(m, why(r)); m.hidden = false; const i = e.elements[{ name: 'n', taken: 'n', code: 'code', in: 'p', key: 'k' }[r.e]]; if (i) { i.focus(); if (i.select) i.select(); } } }); return e;
+  }
+  /* the first field that is not right yet, from the top */
+  const check = (e, d) => { for (const k in d) { const v = d[k].trim(); if (k === 'n' && cleanName(v).length < 2) return [k, 'اكتب الاسم.']; if (k === 'code' && !v) return [k, 'اكتب كود الشلة.']; if (k === 'k' && !v) return [k, 'اكتب الكود.']; if (k !== 'p' && k !== 'q') continue; if (!v) return [k, 'اكتب الباسورد.']; if (e.elements[k].autocomplete !== 'new-password') continue; if (d[k].length < 6) return [k, 'الباسورد من 6 حروف أو أكتر.']; if (d.n && v === d.n.trim()) return [k, 'خلّي الباسورد غير الاسم.']; } return null; };
+  const inside = async (r, fresh) => { if (r.e) return r; store.set('had', r.me.n); if (fresh) book.adopt(); account(null); ui.toast('أهلًا يا ' + r.me.n, fresh && book.size > 0 ? 'السجل اللي على الجهاز اتضاف لأكونتك.' : '', 3200); sfx.pot(); if (!fresh) later(); return r; };
+  const needs = () => home.now.mode === 'code' ? [codeIn()] : [], dcBtn = () => home.now.dc ? [or(), press('alt dc', [svg(DRAW.dc), 'ادخل بديسكورد'], () => discord())] : [];
+  const PAGES = {
+    new: () => ['أكونت جديد', form([nameIn('اسمك، وبيه صحابك يضيفوك', cleanName($('name').value)), secret('p', 'باسورد', 'new-password'), ...needs()], 'اعمل الأكونت', async d => inside(await home.sign(d.n, d.p, d.code), true)), link('عندك أكونت؟', 'ادخل', () => account('in')), ...dcBtn(), h('p', 'net mid', 'بنحفظ اسمك وصحابك والسجل بس. وتقدر تمسح الأكونت في أي وقت.')],
+    in: () => ['ادخل أكونتك', form([nameIn('اسم الأكونت', store.get('had', '') || cleanName($('name').value)), secret('p', 'الباسورد', 'current-password')], 'ادخل', async d => inside(await home.login(d.n, d.p))), link('', 'مش فاكر الباسورد؟', () => account('key')), ...dcBtn(), home.now.mode === 'shut' ? null : link('معندكش أكونت؟', 'اعمل واحد', () => account('new'))],
+    key: () => ['باسورد جديد', h('p', 'net', 'اطلب من صاحب اللعبة كود لأكونتك. بيشتغل مرة واحدة، ولمدة يوم.'), form([nameIn('اسم الأكونت', store.get('had', '') || cleanName($('name').value)), field('k', 'الكود', { maxLength: 24, autocomplete: 'one-time-code', dir: 'ltr', className: 'field kod' }), secret('p', 'الباسورد الجديد', 'new-password')], 'غيّره وادخل', async d => inside(await home.key(d.n, d.k, d.p))), link('', 'ارجع', () => account('in'))],
+    /* Discord opens in its own window. The number here has to be pressed there, so nobody can send somebody else's window to me */
+    dc: () => [home.me ? 'اربطه بديسكورد' : 'ادخل بديسكورد', h('p', 'pin', String(tick.pin)), h('p', 'net mid', 'ده رقمك. وافق في ديسكورد، وبعدها هتلاقي 3 أرقام: دوس عليه.'), (() => { const a = h('a', 'alt dc', svg(DRAW.dc), 'افتح ديسكورد'); a.href = `${HOME}/dc?y=${encodeURIComponent(tick.y)}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; })(), h('p', 'net mid wait', 'مستني…'), link('', 'ارجع', () => account(home.me ? 'me' : 'in'))],
+    dcnew: () => ['أهلًا يا ' + tick.n, h('p', 'net', 'أول مرة تدخل هنا. اختار الاسم اللي صحابك يضيفوك بيه.'), form([nameIn('اسمك', cleanName($('name').value) || cleanName(tick.n)), ...needs()], 'اعمل الأكونت', async d => inside(home.enter(await home.call('dc.make', { x: tick.x, y: tick.y, n: d.n, code: d.code }, false)), true)), link('عندك أكونت باسم وباسورد؟', 'ادخله واربطه من جواه', () => account('in'))],
+    me: () => {
+      const u = home.me || home.acc, dots = h('div', 'dots', ...TOKC.map((c, i) => { const b = press('', tok({ n: u.n, c: i }), async () => { const r = await home.call('look', { c: i }); if (r.e) ui.toast(why(r)); }); b.setAttribute('aria-label', 'لون ' + (i + 1)); b.setAttribute('aria-pressed', String(i === u.c)); return b; })); dots.setAttribute('role', 'group'); dots.setAttribute('aria-label', 'لونك');
+      const off = home.up ? null : h('p', 'net bad', AWAY); if (!home.me) return [u.n, off, press('alt', 'اخرج من الأكونت على الجهاز ده', () => { home.out(); account(null); })];
+      const n = home.V.pals.length; return [null, h('div', 'who', tok(u), h('div', '', h('h2', '', u.n), h('small', '', 'من ' + day(u.made) + (n ? '، ' + many(n, 'صاحب واحد', 'صاحبين', 'صحاب', 'صاحب') : '')))), off, dots,
+        fold('غيّر الاسم', () => form([nameIn('الاسم الجديد', u.n)], 'غيّر الاسم', async d => { const r = await home.call('name', { n: cleanName(d.n) }); if (!r.e) { ui.toast('بقى اسمك ' + r.me.n); account('me'); } return r; })),
+        fold(u.pw ? 'غيّر الباسورد' : 'اعمل باسورد', () => form([...(u.pw ? [secret('p', 'الباسورد دلوقتي', 'current-password')] : []), secret('q', 'الباسورد الجديد', 'new-password')], 'احفظه', async d => { const r = await home.pass(d.p, d.q); if (!r.e) { ui.toast('الباسورد اتغيّر', 'أي جهاز تاني لازم يدخل بيه من الأول.', 4200); account('me'); } return r; })),
+        u.dn !== undefined ? h('div', 'row tied', h('p', 'net', svg(DRAW.dc), h('span', '', 'ديسكورد: ' + (u.dn || 'مربوط'))), press('link', 'فكّه', async () => { const r = await home.call('dc.off'); if (r.e) ui.toast(why(r), '', 4200); else account('me'); })) : home.now.dc ? press('alt dc', [svg(DRAW.dc), 'اربطه بديسكورد'], () => discord()) : null,
+        u.boss ? (() => { const a = h('a', 'alt', 'صفحة الأدمن'); a.href = HOME + '/admin'; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; })() : null,
+        press('alt', 'اخرج من الأكونت', () => { home.out(); account(null); ui.toast('خرجت من الأكونت', 'السجل محفوظ عليه.', 3200); }),
+        h('p', 'net mid', (u.boss ? 'صحابك بس' : 'صحابك وصاحب اللعبة بس') + ' اللي بيشوفوا إنك فاتح وبتلعب إيه.'),
+        u.boss ? null : fold('امسح الأكونت', () => form([h('p', 'net', 'هيتمسح اسمك وصحابك والسجل اللي على الأكونت، ومش هيرجعوا.'), ...(u.pw ? [secret('p', 'الباسورد', 'current-password')] : [])], 'امسحه خالص', d => home.bye(d.p), 'gone'), 'link')];
+    },
+  };
+  /* a button that opens into what it does */
+  const fold = (t, f, cls = 'alt') => { const w = h('div', 'fold'); w.append(press(cls, t, () => { w.replaceChildren(f()); const i = w.querySelector('input'); if (i) i.focus(); })); return w; };
+  function account(m) {
+    if (!home.acc && (m === 'me' || (m === undefined && mode === 'me'))) m = null; const k = m === 'me' || m === undefined ? JSON.stringify([home.me, home.up, home.V.pals.length, home.now.dc]) : ''; if (m === undefined) { if (mode === 'me' && meK !== k && !box.querySelector('form')) account('me'); return; } meK = k; if (m !== 'dc') clearInterval(tickT); mode = m; vis(A, !!m); if (!m) { box.replaceChildren(); return; } const l = PAGES[m]().filter(x => x !== null && x !== undefined), t = l[0], first = typeof t === 'string', kids = first ? l.slice(1) : l, at = box.scrollTop; box.replaceChildren(...(first ? [h('h2', '', t)] : []), ...kids.filter(Boolean), press('link shut', 'اقفل', () => account(null))); box.scrollTop = at;
+    const i = [...box.querySelectorAll('form input')].find(x => !x.value); if (i && !TOUCH) i.focus({ preventScroll: true });
+  }
+  async function discord() {
+    const r = await home.call('dc.new'); if (r.e) { ui.toast(why(r), '', 4200); return; } tick = r; account('dc'); const mine = r; let on = false;
+    const see = async () => { if (tick !== mine || mode !== 'dc') { clearInterval(tickT); return; } if (on) return; on = true; const s = await home.call('dc.see', { x: mine.x, y: mine.y }, false); on = false; if (tick !== mine || mode !== 'dc') return; if (s.st === 'wait' || s.st === 'pin' || s.e === 'net') { const w = box.querySelector('.wait'); if (w) set(w, s.st === 'pin' ? 'فاضل تدوس على رقمك هناك.' : 'مستني…'); return; } clearInterval(tickT);
+      if (s.st === 'new') { tick = { ...mine, n: s.n }; account('dcnew'); return; } if (s.st === 'ok') { if (s.t) { await inside(home.enter(s)); return; } account('me'); ui.toast('الأكونت اتربط بديسكورد'); sfx.pot(); return; } account(home.me ? 'me' : 'in'); ui.toast(s.st === 'no' ? 'ديسكورد ماكملش. جرّب تاني.' : s.e === 'late' ? 'الرقم مش هو، أو الوقت خلص. جرّب تاني.' : why(s), '', 4200); };
+    clearInterval(tickT); tickT = setInterval(see, 2200);
+  }
+  A.addEventListener('click', e => { if (e.target === A && !box.querySelector('form')) account(null); }); $('self').addEventListener('click', () => { sfx.start(); sfx.click(); account('me'); }); $('setMe').lastElementChild.addEventListener('click', () => { sfx.start(); sfx.click(); ui.sheet(false); home.acc ? account('me') : enter(); });
+
+  /* ---- a book this device had before anybody came in: whose is it? ---- */
+  let wait = false; const later = () => { wait = true; whose(); };
+  function whose() {
+    if (!wait || !home.synced) return; wait = false; const g = book.guest, k = home.acc.id + ':' + g.all; if (!g.all || store.get('not', '') === k) return; if (book.known) { book.adopt(); return; }
+    const l = store.get('book', []).filter(p => p.l).sort((a, b) => b.l.length - a.l.length).map(p => cleanName(p.n)).filter(Boolean); set($('mnP'), `على الجهاز ده ${many(g.all, 'جيم واحد', 'جيمين', 'جيمات', 'جيم')} من قبل ما تدخل${l.length ? '، مع ' + l.slice(0, 3).join(' و') + (l.length > 3 ? ' وغيرهم' : '') : ''}.`); $('mine').dataset.k = k; vis($('mine'), true); $('mnY').focus({ preventScroll: true });
+  }
+  $('mnY').addEventListener('click', () => { sfx.start(); sfx.pot(); vis($('mine'), false); book.adopt(); ui.toast('السجل اتضاف لأكونتك'); }); $('mnN').addEventListener('click', () => { sfx.start(); sfx.click(); vis($('mine'), false); store.set('not', $('mine').dataset.k); });
+
+  /* ---- the owner's word, and his shutters ---- */
+  let wordK = null, told = '';
+  function word() {
+    const m = home.now.msg, on = !!m && store.get('word', '') !== m.id, k = on ? m.id : ''; if (on && hall.screen !== 'menu' && told !== m.id) { told = m.id; ui.toast(m.t, 'من ' + m.by, 7000); } if (k === wordK) return; wordK = k; const e = $('cloth'); vis(e, on); if (!on) return; if (hall.screen === 'menu') told = m.id;
+    const x = press('', svg(DRAW.x), () => { store.set('word', m.id); word(); }); x.setAttribute('aria-label', 'شيلها'); e.replaceChildren(h('i', 'rope'), h('i', 'rope'), h('p', '', m.t, h('small', '', 'من ' + m.by), x)); e.firstChild.nextSibling.nextSibling.classList.toggle('long', [...m.t].length > 46);
+  }
+  let shutK = '';
+  function shutters() {
+    const k = Object.keys(home.now.shut).sort().join(); if (k === shutK) return; shutK = k; document.querySelectorAll('.games button').forEach(b => { const on = home.shut(b.dataset.v), e = b.querySelector('.sh'); if (on && !e) b.append(h('i', 'sh', h('b', '', 'مقفولة'))); else if (!on && e) e.remove(); b.setAttribute('aria-label', GNAME[b.dataset.v] + (on ? '، مقفولة دلوقتي' : '')); }); if (hall.screen === 'menu') ui.menu(hall.cfg);
+  }
+
+  /* everything here again, wherever it stands now */
+  function draw() { crew(); sheet(); word(); shutters(); account(); whose(); row(); if (hall.screen === 'lobby' && room.S && !room.S.m) ui.lobby(room.S); }
+  home.news = draw; home.who_ = draw; const api = { tok, sheet, account, add, row, spot, fit, draw, knock, invite, get open() { return ['pals', 'acc', 'mine'].some(k => !$(k).hidden); }, close() { if (!$('mine').hidden) return; account(null); sheet(false); } }; return api;
 })();
 
 /* ============================================================
@@ -9327,7 +9764,7 @@ function nameReady() {
 }
 let busy = false;
 async function openRoom(code) {
-  if (busy || !nameReady()) return; busy = true; sfx.start(); const b = $('mk'), was = b.textContent; b.disabled = true; b.textContent = code ? 'بيدخّلك الأوضة…' : 'بيفتح الأوضة…';
+  if (busy || (!code && home.shut(hall.cfg.game)) || !nameReady()) return; busy = true; sfx.start(); const b = $('mk'), was = b.textContent; b.disabled = true; b.textContent = code ? 'بيدخّلك الأوضة…' : 'بيفتح الأوضة…';
   /* four who chose to play each for himself here find the room set that way; it can be changed there too */
   const n = store.get('n.' + hall.cfg.game, 2), c = { ...hall.cfg, duo: n === 4 ? 0 : 1, to: n === 2 ? 101 : hall.cfg.to }, ok = code ? await room.join(code, c) : await room.create(c);
   b.disabled = false; b.textContent = was; busy = false;
@@ -9340,7 +9777,7 @@ function linkView(code, out) {
 }
 /* put out of the room: back at its door, which is still open */
 room.on.out = o => {
-  ui.sheet(false); ui.book(false); $('toast').classList.remove('on'); setHash(o.code); hall.go('menu'); linkView(o.code, (o.slept ? 'كنت AFK فكمّلوا من غيرك.' : 'الهوست شالك.') + (o.live ? ' الكمبيوتر بيلعب مكانك لحد ما ترجع.' : ' تقدر ترجع من هنا.')); ui.red(store.get('name', '')); loop.wake();
+  ui.sheet(false); ui.book(false); pals.close(); $('toast').classList.remove('on'); setHash(o.code); hall.go('menu'); linkView(o.code, (o.slept ? 'كنت AFK فكمّلوا من غيرك.' : 'الهوست شالك.') + (o.live ? ' الكمبيوتر بيلعب مكانك لحد ما ترجع.' : ' تقدر ترجع من هنا.')); ui.red(store.get('name', '')); loop.wake();
 };
 $('mkX').addEventListener('click', () => { sfx.start(); sfx.click(); setHash(''); linkView(''); });
 /* somebody is there: the room is told how long ago the page was last touched. A mouse that lies still under a moving page does not count */
@@ -9350,7 +9787,7 @@ $('mkX').addEventListener('click', () => { sfx.start(); sfx.click(); setHash('')
 ui.tiles(); $('name').value = store.get('name', ''); linkView(''); ui.clear();
 ui.onSegs($('menu'), (k, v) => { if (k === 'n') { store.set('n.' + hall.cfg.game, v); ui.menu(hall.cfg); /* its board grows with the players */ if (hall.cfg.game === 'tram') hall.scenery(); } else k === 'len' ? hall.set(lenOf(v, hall.cfg)) : hall.set(k, v); });
 /* the arrows walk along the rail of games */
-addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d || !['menu', 'lobby'].includes(hall.screen) || !$('sheet').hidden || !$('book').hidden || !$('isme').hidden || e.target.tagName === 'INPUT' || $('menu').classList.contains('joining') || $('lobby').classList.contains('seek')) return; const l = [...$(hall.screen).querySelectorAll('.games button')], b = l[(l.findIndex(x => x.getAttribute('aria-pressed') === 'true') + d + l.length) % l.length]; e.preventDefault(); b.focus({ preventScroll: true }); b.click(); });
+addEventListener('keydown', e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d || !['menu', 'lobby'].includes(hall.screen) || !$('sheet').hidden || !$('book').hidden || !$('isme').hidden || pals.open || e.target.tagName === 'INPUT' || $('menu').classList.contains('joining') || $('lobby').classList.contains('seek')) return; const l = [...$(hall.screen).querySelectorAll('.games button')], b = l[(l.findIndex(x => x.getAttribute('aria-pressed') === 'true') + d + l.length) % l.length]; e.preventDefault(); b.focus({ preventScroll: true }); b.click(); });
 $('mk').addEventListener('click', () => openRoom($('mk').dataset.code || null));
 /* a name is kept as soon as it is written; the field itself stays where it is until the next change of game */
 $('name').addEventListener('change', () => { const v = cleanName($('name').value); if (v) store.set('name', v); else $('name').value = store.get('name', ''); });
@@ -9381,7 +9818,7 @@ if (!TOUCH && self === top && !FLOAT && !IN_CLAUDE && !APP) {
 const say = m => { if (APP && window.chrome && chrome.webview) chrome.webview.postMessage(m); };
 if (APP && window.chrome && chrome.webview) {
   const pins = document.querySelectorAll('.pin'); let top = false;
-  let fresh = false; const idle = () => hall.screen === 'menu' && !room.S && !room.code && $('sheet').hidden && $('book').hidden && !/INPUT/.test((document.activeElement || {}).tagName);
+  let fresh = false; const idle = () => hall.screen === 'menu' && !room.S && !room.code && $('sheet').hidden && $('book').hidden && !pals.open && $('inv').hidden && !/INPUT/.test((document.activeElement || {}).tagName);
   const change = () => { if (fresh && idle()) { fresh = false; say('fresh'); } }; ticker.add(change); const was = room.on.old; room.on.old = () => { was(); say('check'); };
   chrome.webview.addEventListener('message', e => {
     if (e.data === 'new' && !fresh) { fresh = true; if (!idle()) ui.toast('نزلت نسخة جديدة', 'هتشتغل أول ما ترجع للقايمة.', 5000); change(); return; }
@@ -9415,11 +9852,13 @@ $('bSet').addEventListener('click', () => { $('quit').textContent = room.offline
 document.querySelectorAll('.set').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); ui.sheet(true); }));
 document.querySelectorAll('.rec').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); ui.book(true); })); $('bkX').addEventListener('click', () => { sfx.click(); ui.book(false); }); for (const [b, v] of [['imY', true], ['imN', false]]) $(b).addEventListener('click', () => { sfx.start(); sfx.click(); book.answer(v); ui.isme(); }); $('book').addEventListener('click', e => { if (e.target === $('book')) ui.book(false); });
 $('shX').addEventListener('click', () => ui.sheet(false)); $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) ui.sheet(false); });
-addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!$('book').hidden) ui.book(false); else if (!$('sheet').hidden) ui.sheet(false); });
+addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (pals.open) pals.close(); else if (!$('book').hidden) ui.book(false); else if (!$('sheet').hidden) ui.sheet(false); });
 $('vol').addEventListener('input', e => { sfx.start(); sfx.vol = +e.target.value; });
 $('quit').addEventListener('click', () => { ui.sheet(false); if (room.offline) leaveRoom(); else room.ask({ op: 'lobby' }); });
-$('again').addEventListener('click', () => { sfx.start(); ui.end(null); room.ask({ op: 'start' }); });
-$('next').addEventListener('click', () => { sfx.start(); ui.end(null); room.ask({ op: 'start', next: 1 }); });
+/* a game that the owner has closed is played to its end, and does not begin again */
+const closed = () => { const g = room.S && room.S.cfg.game; if (!g || !home.shut(g)) return false; ui.toast(GNAME[g] + ' مقفولة دلوقتي', 'اختار لعبة تانية.', 3600); return true; };
+$('again').addEventListener('click', () => { sfx.start(); if (closed()) return; ui.end(null); room.ask({ op: 'start' }); });
+$('next').addEventListener('click', () => { sfx.start(); if (closed()) return; ui.end(null); room.ask({ op: 'start', next: 1 }); });
 $('back').addEventListener('click', () => { ui.end(null); if (room.offline) leaveRoom(); else room.ask({ op: 'lobby' }); });
 const lib = { auto: store.get('q', 'auto') === 'auto', calm: matchMedia('(prefers-reduced-motion:reduce)').matches };
 ui.onSegs($('sheet'), (k, v) => { if (k === 'cue') { setCue(v); ui.cueRow(); return; } store.set('q', v); lib.auto = v === 'auto'; ui.segs($('sheet'), { q: v }); if (hall.G) hall.G.setQuality(v === 'auto' ? (TOUCH ? 1 : 2) : v); });
@@ -9461,7 +9900,7 @@ async function load3D() {
     document.addEventListener('visibilitychange', () => { if (revive) revive(); }); revive();
   });
   hall.update(0.016, 0.016); await G.prepare();
-  if (window.HOLD) window.BG = { ticker, bills, trNotes, trPayS, sfx, book, game, table, chess, snakes, fark, tram, fz, CC, chessTurn, brain, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, fzCan, fzMayPush, fzFire, fzReal, FZT, FZFACE, FZPLACE, pkMoves, pkScore, pkName, pkIn, snkXY, snkMap, SNK, DT28, GEO, simulate, FKC, fkVal, fkAim, fkPlan, fkDealt, FKT, evMs, trUse, trAsk, trBuyers, TSALE, TMAPS, get TSQ() { return TSQ; }, get TKIN() { return TKIN; }, get TN() { return TN; }, get TS1() { return TS1; }, get TLAND() { return TLAND; }, get TSTREET() { return TSTREET; }, trAt, trFind, trRent, trWorth, trOf, trFull, trCan, trMoves, trPicks, trBuilds }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
+  if (window.HOLD) window.BG = { ticker, home, pals, bills, trNotes, trPayS, sfx, book, game, table, chess, snakes, fark, tram, fz, CC, chessTurn, brain, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, fzCan, fzMayPush, fzFire, fzReal, FZT, FZFACE, FZPLACE, pkMoves, pkScore, pkName, pkIn, snkXY, snkMap, SNK, DT28, GEO, simulate, FKC, fkVal, fkAim, fkPlan, fkDealt, FKT, evMs, trUse, trAsk, trBuyers, TSALE, TMAPS, get TSQ() { return TSQ; }, get TKIN() { return TKIN; }, get TN() { return TN; }, get TS1() { return TS1; }, get TLAND() { return TLAND; }, get TSTREET() { return TSTREET; }, trAt, trFind, trRent, trWorth, trOf, trFull, trCan, trMoves, trPicks, trBuilds }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
   else { hall.update(0.016, 0.016); G.render(0.016, false); awake = true; loop.wake(); }
   $('c').classList.add('on'); $('load').remove(); say('ready');
   if (!window.HOLD) setTimeout(() => { if (G.stage === 'pool') G.cueStyle(cleanCue(store.get('cue', 'classic'))); G.prepare(true); }, 500);
