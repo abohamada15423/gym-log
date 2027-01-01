@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وسلم وثعبان وبوكر وبصرة وآخر كارت ودومنة وفركش والترماي والفتيل ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202612301410 1 0.170.0">
+<meta name="beyn" content="202701010139 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -464,7 +464,7 @@ body:has(.sheet:not([hidden])) #load{visibility:hidden}
 .fkt.set{background:var(--ivory);color:var(--ink);box-shadow:0 4px 14px rgba(0,0,0,.5)}.fkt.low{background:#0f7a45;color:#fff6df;box-shadow:0 0 0 3px #ffd76a,0 6px 20px rgba(0,0,0,.5);font-size:36px}.fkt.bad{background:#b3281a;color:#fff6df;box-shadow:0 0 0 3px #ff9a80,0 6px 20px rgba(0,0,0,.5)}
 .fkeye{position:fixed;left:0;top:0;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sc);color:#1a0f0a;box-shadow:0 0 0 3px #17100d,0 4px 14px rgba(0,0,0,.5);animation:say .3s cubic-bezier(.2,1.5,.4,1)}.fkeye svg{width:24px;height:24px}
 /* the leader of a film */
-.fkpeek.farkgame #hint{bottom:var(--fkw,90px)}
+body.fkpeek.farkgame #hint{bottom:var(--fkw,90px)}
 #fkc{position:fixed;left:50%;top:12%;width:clamp(84px,17vmin,132px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;pointer-events:none;overflow:hidden;background:#e9dcbb;box-shadow:0 0 0 4px #17100d,0 0 0 7px #e9dcbb,0 10px 30px rgba(0,0,0,.55)}
 #fkc::before{content:"";position:absolute;inset:0;background:linear-gradient(#17100d,#17100d) center/100% 2px no-repeat,linear-gradient(#17100d,#17100d) center/2px 100% no-repeat,radial-gradient(circle,transparent 57%,#17100d 58% 60%,transparent 61%)}
 #fkc i{position:absolute;inset:0;--a:0deg;background:conic-gradient(rgba(23,16,13,.42) var(--a),transparent 0);animation:sweep 1.12s linear}@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes sweep{to{--a:360deg}}
@@ -738,6 +738,34 @@ a.alt{text-decoration:none}.dc{--f1:#6672f5;--f2:#4d59e0;--e:#333cab;--x:#fff}.d
 .oldgame #hint{background:rgba(10,5,3,.84);padding:4px 16px 6px;transition:bottom .2s,opacity .15s}.oldgame.asked #hint{left:14px;right:14px;bottom:calc(var(--tag) + var(--reach,185px))}.oldgame.asked #acts{z-index:1}
 /* in a small window the hand would lie on the words, and whoever has a finger on a card needs them no more */
 .oldgame.point #hint{opacity:0}
+/* ---- watching and chairs (93-seats.js) ---- */
+.tool{position:relative}.tool[hidden]{display:none}.tool .bdg{position:absolute;top:-6px;right:-6px;background:#62d483;color:#06270f;box-shadow:0 0 0 2.5px #120a07}.tool .bdg[hidden]{display:none}
+.looker :is(#spin,#power){display:none!important}
+#eye{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:5px;width:max-content;max-width:220px}#eye[hidden]{display:none}
+#eye>span{display:flex;align-items:center;justify-content:center;gap:6px;padding:1px 12px 3px;border-radius:9px;background:rgba(10,5,3,.72);font-size:14.5px;font-weight:600;color:var(--dim)}#eye>span svg{width:17px;height:17px}
+#eye .act{display:block;min-height:46px;padding:4px 18px 9px;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;unicode-bidi:plaintext}
+.chessgame #eye{width:250px;max-width:none;bottom:calc(124px + env(safe-area-inset-bottom))}.chS #eye{right:10px;width:176px;bottom:122px}.chT #eye{right:8px;width:max-content;bottom:calc(72px + env(safe-area-inset-bottom))}
+.snakegame #eye{width:250px;max-width:none}.skS #eye{right:10px;bottom:10px;width:150px}.skS #eye .act{padding-inline:8px;font-size:15px}.skT #eye{right:10px;width:max-content;bottom:calc(10px + env(safe-area-inset-bottom))}
+.fusegame #eye{right:auto;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom))}
+@media(max-aspect-ratio:19/20){#eye{right:10px;bottom:calc(14px + env(safe-area-inset-bottom))}.cardgame #eye{bottom:calc(74px + env(safe-area-inset-bottom))}.farkgame #eye{max-width:min(220px,calc(100vw - 168px))}}
+/* low windows: the eye alone with the button beside it, and a card of one line */
+@media(max-height:480px) and (min-aspect-ratio:19/20){body:not(.skS) #eye{flex-direction:row;gap:4px}body:not(.skS) #eye>span:not(:only-child){font-size:0;gap:0;padding:0 9px}body:not(.skS) #eye .act{flex:1;min-width:0;min-height:38px;padding:2px 13px 6px;font-size:15px}#eye{right:10px;bottom:calc(10px + env(safe-area-inset-bottom))}}
+.chT.chL #eye{width:190px;bottom:calc(8px + env(safe-area-inset-bottom))}.chT.chL #eye .act{min-height:46px}.looker.chT.chL #cpN{right:204px}
+#inv.mini{grid-template-columns:minmax(0,1fr);gap:8px;width:min(330px,calc(100vw - 20px));padding:9px 11px 13px;border-radius:15px}#inv.mini p{font-size:16.5px}#inv.mini p small{display:block;font-size:13px;font-weight:500;color:var(--dim)}#inv.mini .row .act,#inv.mini .row .alt{min-height:38px;font-size:15.5px;padding-block:2px 6px}
+@media(max-height:480px) and (min-width:440px){#inv.mini{grid-template-columns:minmax(0,1fr) auto;width:min(450px,calc(100vw - 20px));padding:8px 10px 11px;top:calc(8px + env(safe-area-inset-top))}#inv.mini p{font-size:14.5px;line-height:1.3}#inv.mini .row{gap:6px}#inv.mini .row .act,#inv.mini .row .alt{flex:none;font-size:14.5px;padding-inline:12px}}@media(max-height:330px) and (min-width:440px){#inv.mini{top:4px;padding:5px 10px 9px}}
+.pl .self_{background:color-mix(in srgb,var(--ivory) 9%,rgba(0,0,0,.24))}.pl .awol{color:#ffd76a}.pl .guest{align-items:center;padding-inline:4px}.pl .guest p{flex:1.4}.pl .guest .alt{min-height:40px;font-size:15px}.pl li .act.sure{--f1:#ff8a6c;--f2:#e4482f;--e:#8e1f10}
+/* two buttons beside a friend who is somewhere else: smaller on a phone, and under his name on a narrow one */
+@media(max-width:560px){.pl li:has(.act+.alt)>:is(.act,.alt){padding-inline:10px;font-size:14.5px}.pl li:has(.act+.alt){gap:7px}}
+@media(max-width:374px){.pl .here_ li:has(.act+.alt){flex-wrap:wrap}.pl .here_ li:has(.act+.alt)>.who{flex:1 1 100%}.pl .here_ li:has(.act+.alt)>div{flex:1 1 calc(100% - 64px)}.pl .here_ li:has(.act+.alt)>:is(.act,.alt){flex:1;min-height:36px}}
+/* over a match the way back to the table is always there, however long the list is */
+#pals.atable #palZ{position:sticky;z-index:1;margin:0 -22px -22px;bottom:-22px;padding:18px 22px 16px;background:linear-gradient(transparent,#190c06 32%)}@media(max-height:620px) and (min-width:440px){#pals.atable #palZ{bottom:-16px;margin:0 -18px -16px;padding:14px 18px 11px}}
+#part{width:100%}#part[hidden]{display:none}
+#endW{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}#endW[hidden]{display:none}#endW .link{justify-self:auto;min-height:34px}
+/* four buttons in the corner take hardly more room than three did */
+:where(.four) .tool{width:40px;height:40px}:where(.four) .tool svg{width:20px;height:20px}:where(.four) #tools{gap:6px}
+.four.chessgame #cards{bottom:calc(224px + env(safe-area-inset-bottom))}.four.chS .tool{width:36px;height:36px}.four.chS #cards,.four.chS.chL #cards{bottom:174px}.four.chT #cards{bottom:calc(72px + env(safe-area-inset-bottom))}.four.chT.chL #cards{bottom:62px}
+@media(min-width:861px) and (min-height:441px){.four #fza{max-width:calc(100vw - 396px)}}
+@media(max-height:620px) and (max-width:600px){.four.cardgame .tool{width:33px;height:33px;border-radius:9px}.four.cardgame .tool svg{width:18px;height:18px}.four.cardgame #tools{gap:3px}}
 </style>
 </head>
 <body>
@@ -872,9 +900,10 @@ a.alt{text-decoration:none}.dc{--f1:#6672f5;--f2:#4d59e0;--e:#333cab;--x:#fff}.d
 </div>
 <div id="common" hidden>
   <div id="hint" role="status"></div>
-  <div id="tools"><button id="bCam" class="tool" type="button" aria-label="غيّر الكاميرا"><svg viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button><button id="bSet" class="tool" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button><button class="tool pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="tool pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button></div>
+  <div id="tools"><button id="bCam" class="tool" type="button" aria-label="غيّر الكاميرا"><svg viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></button><button id="bPal" class="tool" type="button" title="صحابك" aria-label="صحابك" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 20c.5-3.700 3.200-5.700 7-5.700s6.500 2 7 5.700"/><path d="M16.500 4.300a4 4 0 0 1 0 7.400M18.700 14.900c1.900.8 3 2.500 3.300 5.100"/></svg><b class="bdg" hidden></b></button><button id="bSet" class="tool" type="button" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button><button class="tool pin" type="button" title="فوق كل الشبابيك" aria-label="فوق كل الشبابيك" aria-pressed="false" hidden><svg viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></button><button class="tool pop" type="button" title="افتحها في شباك صغير" aria-label="افتحها في شباك صغير" hidden><svg viewBox="0 0 24 24"><path d="M21 10V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h4"/><rect x="12" y="13" width="10" height="7" rx="2"/></svg></button></div>
   <div id="tip" hidden></div>
   <div id="cards"></div>
+  <div id="eye" hidden></div>
 </div>
 <div id="shy" hidden>
   <i class="shd"></i><i class="shr"></i>
@@ -888,7 +917,7 @@ a.alt{text-decoration:none}.dc{--f1:#6672f5;--f2:#4d59e0;--e:#333cab;--x:#fff}.d
 <div id="notes"><div id="afk" role="status" hidden></div><div id="toast" role="status"></div></div>
 <div id="banner" aria-hidden="true"></div>
 <div id="reveal"></div>
-<div id="end" hidden><div><h2></h2><p></p><ol class="rank"></ol><div id="duel" hidden><h3></h3><ul></ul><small></small></div><div id="gain" role="status" hidden></div><button id="next" class="alt" type="button" hidden></button><div class="row"><button id="again" class="go" type="button">جيم كمان</button><button id="back" class="alt" type="button">ارجع للأوضة</button></div></div></div>
+<div id="end" hidden><div><h2></h2><p></p><ol class="rank"></ol><div id="duel" hidden><h3></h3><ul></ul><small></small></div><div id="gain" role="status" hidden></div><button id="next" class="alt" type="button" hidden></button><div class="row"><button id="again" class="go" type="button">جيم كمان</button><button id="back" class="alt" type="button">ارجع للأوضة</button></div><p id="endW" class="net" role="status" hidden></p></div></div>
 
 <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT"><div>
   <h2 id="shT">الإعدادات</h2>
@@ -903,6 +932,7 @@ a.alt{text-decoration:none}.dc{--f1:#6672f5;--f2:#4d59e0;--e:#333cab;--x:#fff}.d
     <div><span class="lab" id="keysT">إزاي تلعب</span><dl class="keys" id="keys"></dl></div>
   </div>
   <div class="row"><button id="shX" class="go" type="button">كمّل لعب</button><button id="quit" class="alt" type="button">اخرج من الجيم</button></div>
+  <button id="part" class="alt" type="button" hidden>اطلع إنت بس، وهم يكمّلوا</button>
   <p id="ver" class="net"></p>
 </div></div>
 <div id="book" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="bkT"><div>
@@ -923,7 +953,7 @@ a.alt{text-decoration:none}.dc{--f1:#6672f5;--f2:#4d59e0;--e:#333cab;--x:#fff}.d
   <form id="palF" class="row"><input id="palN" class="field" maxlength="24" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="اسم أكونت صاحبك" placeholder="اسم أكونت صاحبك"><button class="alt">ابعت طلب</button></form>
   <p id="palM" class="net" role="status" hidden></p>
   <div id="palL"></div>
-  <div class="row"><button id="palX" class="go" type="button">تمام</button></div>
+  <div id="palZ" class="row"><button id="palX" class="go" type="button">تمام</button></div>
   <button id="palD" class="link" type="button" aria-pressed="false" hidden></button>
 </div></div>
 <div id="acc" class="sheet" hidden role="dialog" aria-modal="true" aria-label="الأكونت"><div></div></div>
@@ -3431,7 +3461,7 @@ const FLOAT = window.name === 'beyn', takeMove = () => { const m = store.get('mo
 const ME = (() => { try { if (MOVED && MOVED.id) sessionStorage.setItem('bg.id', MOVED.id); let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 14);
 /* goes up when the rules or the messages change. A page is always the newest one, an installed program may not be */
-const VERSION = 19;
+const VERSION = 20;
 const TEAM_MAX = 4;
 const BOTS = ['عم سيد', 'أم حسن', 'حمادة', 'الكابتن', 'زيزو', 'نانا'];
 
@@ -3468,7 +3498,7 @@ const myCue = () => { const q = cleanCue(store.get('cue', 'classic')); return ho
 const cleanCue = q => CUE_IDS.includes(q) ? q : 'classic', cleanFace = f => FZFACE[f] ? f : '';
 
 const room = (() => {
-  let net = null, S = null, code = null, closing = false, offline = true, deadline = 0, joinedAt = 0, lastHi = 0, lastSt = 0, awayAt = 0, want = null, resend = null, calm = 0, botAt = 0, botKey = '', told = false, ghostK = '', ghostAt = 0, ghostBy = '', ways = {}, stirAt = performance.now(), sayAt = 0, heldK = '', heldAt = 0, known = { c: '', x: 0 };
+  let net = null, S = null, code = null, closing = false, offline = true, deadline = 0, joinedAt = 0, lastHi = 0, lastSt = 0, awayAt = 0, want = null, resend = null, calm = 0, botAt = 0, botKey = '', told = false, ghostK = '', ghostAt = 0, ghostBy = '', ways = {}, stirAt = performance.now(), sayAt = 0, heldK = '', heldAt = 0, known = { c: '', x: 0 }, eye = '';
   const peers = new Map(), on = {};
   const fire = (k, ...a) => on[k] && on[k](...a);
   const now = () => performance.now();
@@ -3494,7 +3524,7 @@ const room = (() => {
   /* two against two needs two on each side: somebody left, or the last game had other teams */
   function level() { if (live() || isPool()) return; const l = seated(), a = teamList(S, 0).length; if (Math.abs(2 * a - l.length) > 1) l.forEach((p, i) => { p.t = i % 2; }); }
   function push(extra = {}, local = {}) { level(); S.rev++; send(extra); fire('state', S, { ...extra, ...local }); }
-  function send(extra = {}) { lastSt = now(); if (net) net.send({ k: 'st', S, l: left(), ...extra }); }
+  function send(extra = {}) { lastSt = now(); if (net) net.send({ k: 'st', v: VERSION, S, l: left(), ...extra }); }
   function smaller() {
     const a = teamList(S, 0).length, b = teamList(S, 1).length; if (a + b >= SEATS[S.cfg.game]) return -1;
     return a <= b ? (a < TEAM_MAX ? 0 : 1) : b < TEAM_MAX ? 1 : 0;
@@ -3503,22 +3533,57 @@ const room = (() => {
   const rename = (m, was, id) => { Object.assign(m, JSON.parse(JSON.stringify(m).split(JSON.stringify(was)).join(JSON.stringify(id)))); };
   function seat(id, name, q, f) {
     name = cleanName(name) || 'لاعب'; q = cleanCue(q); f = cleanFace(f); const old = pl(id);
-    if (old) { if (!old.on || old.n !== name || old.q !== q || (old.f || '') !== f) { old.on = 1; delete old.k; old.n = name; old.q = q; old.f = f; return true; } return false; }
+    if (old) { if (!old.on || old.n !== name || old.q !== q || (old.f || '') !== f) { old.on = 1; delete old.k; delete old.o; old.n = name; old.q = q; old.f = f; return true; } return false; }
     const ghost = S.pl.find(p => !p.on && !p.bot && p.n === name);
     /* on a copy: the picture still holds the old table until it gets the new one */
-    if (ghost) { const was = ghost.id; S = clone(S); const g = pl(was); Object.assign(g, { id, on: 1, q, f }); delete g.k; if (S.own === was) S.own = id; if (S.hat === was) S.hat = id; if (S.kk) delete S.kk[was]; if (S.m) rename(S.m, was, id); return true; }
+    if (ghost) { const was = ghost.id; S = clone(S); const g = pl(was); Object.assign(g, { id, on: 1, q, f }); delete g.k; delete g.o; if (S.own === was) S.own = id; if (S.hat === was) S.hat = id; if (S.kk) delete S.kk[was]; if (S.m) rename(S.m, was, id); return true; }
     if (S.pl.length >= 16) return false;
     S.pl.push({ id, n: name, t: live() ? -1 : smaller(), on: 1, q, f }); return true;
   }
-  function away(id) { const p = pl(id); if (!p || !p.on) return; if (!S.m || p.t < 0) S.pl = S.pl.filter(q => q.id !== id); else p.on = 0; push({ gone: p.n }); }
+  /* said: he pressed leave. A line that is cut, and a page that is closed or loads again, look the same from here */
+  function away(id, said) { const p = pl(id); if (!p || !p.on) return; if (!S.m || p.t < 0) S.pl = S.pl.filter(q => q.id !== id); else { p.on = 0; if (said) p.o = 2; } push({ gone: p.n }); }
+  /* ---- chairs that change hands in the middle of a match ----
+     A chair is free when a computer sits on it, or when its player is gone (o): at once if he left or was put out, after a while if only
+     his line is cut. Whoever watches takes a free one. One that is taken he asks for, or he is offered it (S.bid), and then the two of
+     them change places. The cards, the points and the money stay with the chair; m.sub: who came to his in the middle */
+  const cuts = new Map(), bids = new Map();
+  const spare = p => !!p && p.t >= 0 && !p.loc && (!!p.bot || (!p.on && !!p.o)), bid = l => { S = { ...S, bid: l }; if (!l.length) delete S.bid; };
+  function swap(id, by) {
+    const was = pl(id), he = pl(by); if (!live() || !was || !he || was.t < 0 || he.t >= 0 || !he.on || he.bot || was.loc) return false; const prev = S; S = clone(S);
+    const a = pl(id), b = pl(by), i = S.pl.indexOf(a), j = S.pl.indexOf(b); rename(S.m, id, by); b.t = a.t; delete b.w; S.pl[i] = b; if (a.bot || !a.on) S.pl.splice(j, 1); else { a.t = -1; a.w = 1; S.pl[j] = a; }
+    /* the wins beside a name are his own, not the chair's */ if (isChess()) S.sc[S.m.order.indexOf(by)] = 0;
+    S.m.sub = { ...S.m.sub, [by]: 1 }; bid((S.bid || []).filter(x => ![x.f, x.t].some(q => q === id || q === by))); if (S.afk) { delete S.afk[id]; if (!Object.keys(S.afk).length) delete S.afk; } marks.delete(id); awayAt = 0; botKey = heldK = ghostK = '';
+    /* it is his turn: he may look around first. A clock that belongs to everybody, or to the chair, goes on */
+    if (S.m.who === by && !isChess() && !burning() && !onSale() && !S.m.stop) wind(S.m.game === 'fark' ? 6000 : 2500); from(id, by); push({ sit: { id, by, n: was.n } }, { prev }); return true;
+  }
+  /* the chair I look from when I only watch: the one I had, whoever sits on it now */
+  function from(id, by) { if (id === ME || id === eye) eye = by; else if (by === ME) eye = ''; }
+  /* a watcher asks for somebody's chair, a player offers his own. If the other one has just said the same they are both of one mind */
+  function plead(f, t) {
+    const a = pl(f), b = pl(t); if (!live() || !a || !b || f === t || [a, b].some(p => p.bot || p.loc || !p.on) || a.t >= 0 === b.t >= 0) return; const g = a.t >= 0 ? 1 : 0, l = S.bid || []; if (l.some(x => x.f === t && x.t === f)) { swap(g ? f : t, g ? t : f); return; }
+    const o = l.filter(x => x.f !== f); if (o.length > 5) return; bid([...o, { f, t, g, n: newSeed() }]); push();
+  }
+  function reply(t, f, ok) { const x = (S.bid || []).find(x => x.f === f && x.t === t); if (!x || (ok && swap(x.g ? f : t, x.g ? t : f))) return; bid(S.bid.filter(y => y !== x)); push(); }
+  /* requests nobody answers, and chairs of those who do not come back */
+  function tidy(t) {
+    if (!live()) { cuts.clear(); bids.clear(); if (S.bid) { bid([]); push(); } return; }
+    for (const p of S.pl) { if (p.t < 0 || p.on || p.bot || p.o) { cuts.delete(p.id); continue; } if (!cuts.has(p.id)) cuts.set(p.id, t); else if (t - cuts.get(p.id) > NAP.linger) { S = clone(S); pl(p.id).o = 1; push(); return; } }
+    if (!S.bid) { bids.clear(); return; } const l = S.bid.filter(x => { if (!bids.has(x.n)) bids.set(x.n, t); const a = pl(x.f), b = pl(x.t); return t - bids.get(x.n) < NAP.bid + 1500 && !!a && !!b && !!a.on && !!b.on && a.t >= 0 !== b.t >= 0; }); if (l.length < S.bid.length) { bid(l); push(); }
+  }
+  /* before the next match whoever has been watching sits down, unless he only wants to watch: first where a computer sits, then on an
+     empty chair. Nobody who is asleep is put on one */
+  function fill() {
+    for (const p of S.pl.filter(p => p.t < 0 && p.on && !p.w && idleOf(p.id, now()) < NAP.gone)) { const b = [...S.pl].reverse().find(q => q.bot && q.t >= 0); if (b) { const l = S.pl.filter(q => q !== p); p.t = b.t; l[l.indexOf(b)] = p; S.pl = l; } else { const t = smaller(); if (t >= 0) p.t = t; } }
+  }
   /* ---- hands off, and out of the room ----
      Every hello says how long ago its player last touched the page (ago). Whoever the game has been waiting for all that time is marked for
      everybody to see, S.afk[id] = { v: who wants to go on without him, n: how many of those it takes }; a touch takes the mark off */
-  const NAP = { ms: 25000, chess: 60000, jury: 60000 }, marks = new Map();
+  /* linger: how long the chair of somebody whose line is cut waits for him; bid: how long a request stands */
+  const NAP = { ms: 25000, chess: 60000, jury: 60000, linger: 20000, bid: 20000, gone: 600000 }, marks = new Map();
   const idleOf = (id, t) => { if (id === ME) return t - stirAt; const P = peers.get(id); return P && P.stir !== undefined ? t - P.stir : 0; };
   const held = () => live() && !S.m.stop && !S.m.sale && !S.m.fire && !S.m.mate ? S.m.who : null;
-  /* everybody else who is here and awake has a say */
-  const jury = (id, t) => S.pl.filter(p => p.on && !p.bot && !p.loc && p.id !== id && idleOf(p.id, t) < NAP.jury).map(p => p.id);
+  /* everybody else at the table who is here and awake has a say. Whoever looks on has none: nobody waits for him, and the chair could become his */
+  const jury = (id, t) => S.pl.filter(p => p.t >= 0 && p.on && !p.bot && !p.loc && p.id !== id && idleOf(p.id, t) < NAP.jury).map(p => p.id);
   const heirs = () => S.pl.filter(p => p.on && !p.bot && p.id !== S.host && (p.id === ME || (peers.get(p.id) && now() - peers.get(p.id).at < 9000)));
   function nod(t) {
     const id = held(), k = id && [id, S.m.seq, S.m.uses || 0].join(), old = S.afk || {}, l = {}; if (t < calm || !id) heldK = ''; else if (k !== heldK) { heldK = k; heldAt = t; }
@@ -3528,7 +3593,7 @@ const room = (() => {
     if (JSON.stringify(l) !== JSON.stringify(old)) { S = { ...S, afk: l }; if (!Object.keys(l).length) delete S.afk; push(); }
   }
   function vote(from, id) {
-    const a = S.afk && S.afk[id], p = pl(from); if (!a || !p || !p.on || p.bot || from === id || a.v.includes(from)) return;
+    const a = S.afk && S.afk[id], p = pl(from); if (!a || !p || !p.on || p.t < 0 || p.bot || from === id || a.v.includes(from)) return;
     S = { ...S, afk: { ...S.afk, [id]: { v: [...a.v, from], n: a.n } } }; const r = S.rev; nod(now()); if (S && S.rev === r) push();
   }
   /* Out. In the middle of a match the chair stays his, and the computer plays on for him until he is back. S.kk[id] = [when, was he asleep]
@@ -3536,7 +3601,7 @@ const room = (() => {
   function kick(id) {
     const p = pl(id), me = id === ME, heir = me && heirs()[0]; if (!p || p.bot || p.loc || p.k || (me && !heir)) return; const slept = !!(S.afk && S.afk[id]);
     S = clone(S); const q = pl(id); S.kk = Object.fromEntries([...Object.entries(S.kk || {}).filter(x => x[0] !== id).slice(-11), [id, [S.rev + 1, slept ? 1 : 0]]]); marks.delete(id); if (S.afk) { delete S.afk[id]; if (!Object.keys(S.afk).length) delete S.afk; }
-    if (S.m && q.t >= 0) { q.on = 0; q.k = 1; } else S.pl = S.pl.filter(x => x !== q);
+    if (S.m && q.t >= 0) { q.on = 0; q.k = 1; q.o = 2; } else S.pl = S.pl.filter(x => x !== q);
     if (isPool() && live() && S.m.who === id) { const n = nextShooter(S, S.m.turn, id); if (n !== id && pl(n).on) { S.m.who = S.m.last[S.m.turn] = n; awayAt = 0; wind(); } }
     const out = { id, n: p.n }; if (!me) return push({ out });
     S.host = heir.id; S.term++; S.rev++; const n = net, msg = { k: 'st', S, l: left(), out }; for (const t of [0, 160, 420]) setTimeout(() => n.send(msg), t); setTimeout(() => n.close(), 700); part();
@@ -3555,17 +3620,17 @@ const room = (() => {
     if (t >= 0 && (teamList(S, t).length >= TEAM_MAX || (p.t < 0 && seated().length >= SEATS[S.cfg.game]))) return;
     if (live()) {
       if (!isPool() || (p.t >= 0 && t >= 0) || (p.t >= 0 && teamList(S, p.t).length < 2)) return;
-      const was = p.t; S = clone(S); pl(id).t = t; const m = S.m;
+      const was = p.t; S = clone(S); const q = pl(id); q.t = t; if (t < 0) q.w = 1; else delete q.w; const m = S.m; if (was < 0) m.sub = { ...m.sub, [id]: 1 };
       if (t >= 0 && S.cfg.mode === 'power') { const r = rng(newSeed()); drawCard(m, id, r, DRAW_TO); drawCard(m, id, r, DRAW_TO); }
       if (was >= 0 && m.who === id) { m.who = nextShooter(S, was, m.last[was]); m.last[was] = m.who; m.act = null; wind(); }
-    } else p.t = t;
+    } else { p.t = t; if (t < 0) p.w = 1; else delete p.w; }
     push();
   }
   function addBot(lv) { if (isPool() || live() || seated().length >= SEATS[S.cfg.game]) return; const n = BOTS.find(b => !S.pl.some(p => p.n === b)) || 'كمبيوتر'; S.pl.push({ id: 'bot' + rid(5), n, t: smaller(), on: 1, bot: 1, q: 'classic', ...(isChess() ? { lv: [1, 2, 3].includes(lv) ? lv : 2 } : {}) }); push(); }
   /* chess, when more than two are here: the winner stays and whoever waits longest takes the other chair */
-  function rotate() { const m = S.m, i = m && m.game === 'chess' && m.win >= 0 ? S.pl.findIndex(p => p.id === (m.win < 2 ? m.order[1 - m.win] : m.order[m.wt])) : -1, j = S.pl.findIndex(p => p.t < 0 && p.on); if (i < 0 || j < 0) return; const a = S.pl[i], b = S.pl[j]; S.sc[m.order.indexOf(a.id)] = 0; b.t = a.t; a.t = -1; S.pl[i] = b; S.pl.splice(j, 1); S.pl.push(a); }
+  function rotate() { const m = S.m, i = m && m.game === 'chess' && m.win >= 0 ? S.pl.findIndex(p => p.id === (m.win < 2 ? m.order[1 - m.win] : m.order[m.wt])) : -1, j = S.pl.findIndex(p => p.t < 0 && p.on && !p.w); if (i < 0 || j < 0) return; const a = S.pl[i], b = S.pl[j]; S.sc[m.order.indexOf(a.id)] = 0; b.t = a.t; a.t = -1; S.pl[i] = b; S.pl.splice(j, 1); S.pl.push(a); }
   function begin(next) {
-    if (next) rotate(); S.pl = S.pl.filter(p => p.on); delete S.afk;
+    if (next) rotate(); S.pl = S.pl.filter(p => p.on); delete S.afk; delete S.bid; fill();
     if (isPool()) { if (![0, 1].every(t => teamList(S, t).length)) return; S.m = newMatch(S, newSeed()); wind(2500); }
     else {
       seated().slice(SEATS[S.cfg.game]).forEach(p => { p.t = -1; }); if (seated().length < 2) return;
@@ -3594,16 +3659,22 @@ const room = (() => {
   function wish(from, w) {
     if (w.op === 'sync') return send();
     if (w.op === 'team') toTeam(from, w.t);
+    else if (w.op === 'sit') { if (spare(pl(w.id))) swap(w.id, from); }
+    else if (w.op === 'want') plead(from, w.id);
+    else if (w.op === 'reply') reply(from, w.id, w.ok);
+    else if (w.op === 'drop') { if ((S.bid || []).some(x => x.f === from)) { bid(S.bid.filter(x => x.f !== from)); push(); } }
+    else if (w.op === 'stay') { const p = pl(from); if (p && p.t < 0 && !!p.w !== !!w.v) { S = clone(S); if (w.v) pl(from).w = 1; else delete pl(from).w; push(); } }
     else if (w.op === 'card') { if (S.m) keepCard(from, w.id, w.p); }
     else if (w.op === 'act') { if (S.m && !isPool() && w.a) keep(w.a, from === ME && pl(w.as) && pl(w.as).loc ? w.as : from); }
     else if (w.op === 'bot') { if (w.id) { if (!live()) { S.pl = S.pl.filter(p => !(p.bot && p.id === w.id)); push(); } } else addBot(w.lv); }
     else if (w.op === 'mix') { if (!live()) { const l = seated(), o = shuffle(l, rng(newSeed())); o.forEach((p, i) => { p.t = i % 2; }); push(); } }
     else if (w.op === 'cfg') {
       if (live()) return; const g = S.cfg.game; S.cfg = cleanCfg(w.c, S.cfg);
-      if (S.cfg.game !== g) { if (isPool()) S.pl = S.pl.filter(p => !p.bot); S.sc = [0, 0]; S.m = null; seated().slice(SEATS[S.cfg.game]).forEach(p => { p.t = -1; }); S.pl.filter(p => p.t < 0).forEach(p => { p.t = smaller(); }); }
+      if (S.cfg.game !== g) { if (isPool()) S.pl = S.pl.filter(p => !p.bot); S.sc = [0, 0]; S.m = null; seated().slice(SEATS[S.cfg.game]).forEach(p => { p.t = -1; }); S.pl.filter(p => p.t < 0 && !p.w).forEach(p => { p.t = smaller(); }); }
       push();
     } else if (w.op === 'start') { if (!live()) begin(w.next); }
-    else if (w.op === 'lobby') { if (S.m) { S.m = null; delete S.afk; S.pl = S.pl.filter(p => p.on); push(); } }
+    /* a match that is on belongs to those who play it */
+    else if (w.op === 'lobby') { if (S.m && !(live() && from !== S.host && (pl(from) || { t: -1 }).t < 0)) { S.m = null; delete S.afk; delete S.bid; S.pl = S.pl.filter(p => p.on); fill(); push(); } }
     /* the host says so, or enough of the others agree about somebody who is asleep; that can be the host himself */
     else if (w.op === 'kick') { if (from === S.host && w.id !== from) kick(w.id); else vote(from, w.id); }
   }
@@ -3618,7 +3689,7 @@ const room = (() => {
     return A.rev > B.rev;
   }
   const okState = s => {
-    if (!s || !Array.isArray(s.pl) || s.pl.length > 16 || !s.cfg || !GNAME[s.cfg.game] || typeof s.host !== 'string' || !Number.isFinite(s.rev) || !Array.isArray(s.sc)) return false; if (![s.kk, s.afk].every(o => o === undefined || (!!o && typeof o === 'object' && !Array.isArray(o))) || !Object.values(s.kk || {}).every(x => Array.isArray(x) && Number.isFinite(x[0])) || !Object.values(s.afk || {}).every(x => x && Array.isArray(x.v) && x.v.length < 17 && Number.isInteger(x.n))) return false; const m = s.m; if (!m) return true;
+    if (!s || !Array.isArray(s.pl) || s.pl.length > 16 || !s.cfg || !GNAME[s.cfg.game] || typeof s.host !== 'string' || !Number.isFinite(s.rev) || !Array.isArray(s.sc)) return false; if (![s.kk, s.afk].every(o => o === undefined || (!!o && typeof o === 'object' && !Array.isArray(o))) || !Object.values(s.kk || {}).every(x => Array.isArray(x) && Number.isFinite(x[0])) || !Object.values(s.afk || {}).every(x => x && Array.isArray(x.v) && x.v.length < 17 && Number.isInteger(x.n))) return false; if (s.bid !== undefined && !(Array.isArray(s.bid) && s.bid.length < 9 && s.bid.every(x => x && typeof x.f === 'string' && typeof x.t === 'string' && Number.isFinite(x.n)))) return false; const m = s.m; if (!m) return true; if (m.sub !== undefined && (!m.sub || typeof m.sub !== 'object')) return false;
     if (!m.cards) return false; if (m.game === 'pool') return Array.isArray(m.b) && m.b.length === 16 && !!m.cur && !!m.nx && Array.isArray(m.last);
     if (!ENG[m.game] || !Array.isArray(m.order) || !m.h || !m.fx || !m.order.every(p => Array.isArray(m.h[p]))) return false;
     if (m.game === 'poker') return [m.bd, m.dk, m.sc].every(Array.isArray) && [m.bt, m.tot, m.fd, m.mv].every(o => o && typeof o === 'object'); if (m.game === 'snakes') return !!SNK[m.n] && !!SNK[m.n][m.map] && !!m.at && m.order.every(p => Number.isInteger(m.at[p]) && m.at[p] >= 0 && m.at[p] <= m.n) && Array.isArray(m.star);
@@ -3641,14 +3712,14 @@ const room = (() => {
     if (closing) return;
     const f = m.f, P = peers.get(f) || {}; P.at = now(); peers.set(f, P); if (isHost() && m.k !== 'hi' && m.k !== 'st' && barred(f)) return; /* a page asks for the state by itself, everything else is a hand */ if (P.stir !== undefined && ((m.k === 'do' && m.op !== 'sync') || m.k === 'shot')) P.stir = now();
     if (m.k === 'st') {
-      m.S = fit(m.S, 1); if (!okState(m.S)) return; const mine = m.S.kk && m.S.kk[ME]; if (mine && mine[0] > (known.c === code ? known.x : 0)) { if (better(m.S, S)) S = m.S; else S = { ...S, kk: m.S.kk }; const n = part(); if (n) n.close(); return; }
+      if (m.v) P.v = m.v; m.S = fit(m.S, 1); if (!okState(m.S)) return; const mine = m.S.kk && m.S.kk[ME]; if (mine && mine[0] > (known.c === code ? known.x : 0)) { if (better(m.S, S)) S = m.S; else S = { ...S, kk: m.S.kk }; const n = part(); if (n) n.close(); return; }
       if (S && S.host === m.S.host && S.rev === m.S.rev && S.born === m.S.born) { deadline = now() + (m.l || 0); return; }
       if (!better(m.S, S)) { if ((isHost() || f === S.host) && now() - lastSt > 700) send(); return; }
       m.S.pl.forEach(p => { p.n = cleanName(p.n) || 'لاعب'; p.q = cleanCue(p.q); p.f = cleanFace(p.f); }); m.S.cfg = cleanCfg(m.S.cfg);
-      const prev = S; S = m.S; deadline = now() + (m.l || 0); want = null; /* the room has just been handed to me */ if (isHost() && (!prev || prev.host !== ME)) { calm = now() + (burning() ? 400 : 1500); if (deadline < now() + (burning() ? 1500 : 4000)) deadline = now() + (burning() ? 2200 : 6000); }
+      if (m.sit) from(m.sit.id, m.sit.by); const prev = S; S = m.S; deadline = now() + (m.l || 0); want = null; /* the room has just been handed to me */ if (isHost() && (!prev || prev.host !== ME)) { calm = now() + (burning() ? 400 : 1500); if (deadline < now() + (burning() ? 1500 : 4000)) deadline = now() + (burning() ? 2200 : 6000); }
       if (resend && S.m && S.m.seq > resend.a.s) resend = null;
       if (!pl(ME) || !pl(ME).on) hi();
-      fire('state', S, { a: m.a, by: m.by, u: m.u, fresh: m.fresh, gone: m.gone, out: m.out, back: m.back, prev });
+      fire('state', S, { a: m.a, by: m.by, u: m.u, fresh: m.fresh, gone: m.gone, out: m.out, back: m.back, sit: m.sit, prev });
     } else if (m.k === 'hi') {
       if (m.v > VERSION && !told) { told = true; fire('old'); }
       if (Number.isFinite(m.ago)) P.stir = Math.max(P.stir || 0, now() - Math.max(0, m.ago)); P.x = Number.isFinite(m.x) ? m.x : 0; P.v = m.v; P.r = m.r;
@@ -3667,14 +3738,14 @@ const room = (() => {
       if (!S || !S.m || !m.a) return;
       if (isHost()) keep(m.a, f);
       else if (asked(S.m, f) && m.a.s === S.m.seq && m.a.uc === (S.m.uses || 0)) fire('shot', m.a, f);
-    } else if (m.k === 'bye') { peers.delete(f); if (isHost()) away(f); else if (S && f === S.host) elect(); }
+    } else if (m.k === 'bye') { const said = P.v >= 20 && !m.h; peers.delete(f); if (isHost()) away(f, said); else if (S && f === S.host) elect(said); }
   }
-  function elect() {
+  function elect(said) {
     if (!S || isHost()) return;
     const alive = heirs();
     if (!alive.length || alive[0].id !== ME) return;
     const old = pl(S.host); S = clone(S); S.host = ME; S.term++;
-    if (old) { const o = pl(old.id); if (S.m) o.on = 0; else S.pl = S.pl.filter(p => p.id !== old.id); }
+    if (old) { const o = pl(old.id); if (S.m) { o.on = 0; if (said) o.o = 2; } else S.pl = S.pl.filter(p => p.id !== old.id); }
     calm = now() + (burning() ? 400 : 1500); if (deadline < now() + (burning() ? 1500 : 4000)) deadline = now() + (burning() ? 2200 : 6000);
     push({ gone: old && old.n });
   }
@@ -3748,22 +3819,22 @@ const room = (() => {
       if (S && !isHost()) { const h = peers.get(S.host); if (!h || t - h.at > 9500) { if (!h) peers.set(S.host, { at: t }); else elect(); } }
       if (isHost()) for (const p of S.pl) if (p.id !== ME && p.on && !p.bot && !p.loc) { const q = peers.get(p.id); if (!q) peers.set(p.id, { at: t }); else if (t - q.at > 9500) { away(p.id); break; } }
     }
-    if (isHost() && !offline) { if (live()) nod(t); else home(t); } if (isHost() && live()) mind(t);
+    if (isHost() && !offline) { if (live()) nod(t); else home(t); if (S) tidy(t); } if (isHost() && live()) mind(t);
   });
   /* a game without the network lives through a refresh, and through the browser closing a page nobody looks at to save memory */
   let staying = FLOAT; const solo = () => { if (!FLOAT) try { if (offline && live()) sessionStorage.setItem('bg.solo', JSON.stringify(S)); else sessionStorage.removeItem('bg.solo'); } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (document.hidden) solo(); });
-  addEventListener('pagehide', () => { if (staying) store.set('move', pack()); else if (net) net.send({ k: 'bye' }); solo(); closing = true; });
+  addEventListener('pagehide', () => { if (staying) store.set('move', pack()); else if (net) net.send({ k: 'bye', h: 1 }); solo(); closing = true; });
   addEventListener('pageshow', e => { closing = false; if (e.persisted) { fresh(); hi(); } });
 
-  async function connect(c) {
+  async function connect(c, own) {
     code = c; offline = false; joinedAt = now(); peers.clear();
     /* a room that was just left can still be talking for a moment: it may not touch the next game */
     const chg = () => fire('conn', net ? net.up : false), hear = m => { if (code === c) onMsg(m); };
     if (window.claude && window.claude.use) net = await claudeNet(c, hear, () => { if (net && net.up) { fresh(); hi(); } chg(); });
     else net = webNet(c, hear, () => { if (net && net.up) { fresh(); if (!S) joinedAt = now(); hi(); } chg(); }, f => S ? S.pl.some(p => p.id === f && p.on) : null);
     if (code !== c) { if (net) net.close(); return false; }
-    if (!net) { offline = true; code = null; S = null; return false; }
+    if (!net) { offline = true; code = null; if (!own) S = null; return false; }
     if (net.up) hi(); if (isHost()) send(); chg();
     return true;
   }
@@ -3787,7 +3858,12 @@ const room = (() => {
     async look() { const o = {}, l = S && net && net.way ? S.pl.filter(p => p.id !== ME && p.on && !p.bot) : []; for (const p of l) { const P = peers.get(p.id), ms = await net.way(p.id); if (P && !P.met) P.met = now(); if (ms !== null || (P && now() - P.met > 15000)) o[p.id] = ms; } ways = o; },
     mine: id => id === ME || !!(offline && pl(id) && pl(id).loc), hello: () => hi(),
     async create(cfg) { const c = rid(5); S = blank(cfg); seat(ME, store.get('name', ''), myCue(), myFace()); lastHi = 0; const ok = await connect(c); if (ok) fire('state', S, {}); return ok; },
-    async join(c, cfg) { S = null; want = cfg; lastHi = 0; return connect(c); },
+    async join(c, cfg) { S = null; want = cfg; lastHi = 0; eye = ''; return connect(c); },
+    /* a match against the computer goes on the air as it is, so that a friend can come in and sit down. Two who share one device stay at home */
+    get mayAir() { return offline && live() && !S.pl.some(p => p.loc); },
+    async air() { if (!this.mayAir) return false; S = { ...S, host: ME, own: ME }; lastHi = 0; if (!await connect(rid(5), true)) return false; fire('state', S, {}); return true; },
+    /* chairs: which is free, whether the keeper of this room knows about changing them, and what somebody may ask for */
+    get eye() { return eye; }, spare, next(id) { if (!S) return false; const l = S.pl.filter(p => p.t < 0 && p.on && !p.w), n = seated().filter(p => p.on).length, bots = seated().filter(p => p.bot).length; return l.findIndex(p => p.id === id) > -1 && l.findIndex(p => p.id === id) < bots + SEATS[S.cfg.game] - n; }, get swaps() { return !!S && !offline && live() && (isHost() || (peers.get(S.host) || {}).v >= 20); }, sit(id) { ask({ op: 'sit', id }); }, want(id) { ask({ op: 'want', id }); }, reply(id, ok) { ask({ op: 'reply', id, ok: ok ? 1 : 0 }); }, drop() { ask({ op: 'drop' }); }, stay(v) { ask({ op: 'stay', v: v ? 1 : 0 }); }, team(t) { ask({ op: 'team', t }); },
     /* no network: against the computer, or two people at one pool table */
     local(cfg, foe, n = 2) {
       this.leave(); offline = true; S = blank(cfg); seat(ME, store.get('name', ''), myCue(), myFace()); S.pl[0].t = 0;
@@ -3926,8 +4002,8 @@ const book = (() => {
   /* a match that has just ended, once for each friend who was there to the end. An older page does not say who played at billiards:
      there only somebody who saw the match itself can tell */
   function note(S) {
-    const m = S && S.m; if (!m || room.offline || !LET[m.game]) return; const key = keyOf(m), L = sidesOf(S), me = L.findIndex(l => l.includes(ME)); if (me < 0) return; if (!(m.win >= 0)) { ran.add(key); return; } if (m.game === 'pool' && !m.side && !ran.has(key)) return; look = -1e9;
-    const l = S.pl.filter(p => p.id !== ME && !p.bot && p.on && !done.has(p.id + key) && !near(p.id)).map(p => [p, L.findIndex(x => x.includes(p.id))]).filter(x => x[1] >= 0), seat = id => L.flat().indexOf(id).toString(16); if (!l.length) return;
+    const m = S && S.m; if (!m || room.offline || !LET[m.game]) return; const key = keyOf(m), L = sidesOf(S), me = L.findIndex(l => l.includes(ME)); if (me < 0) return; if (!(m.win >= 0)) { ran.add(key); return; } if (m.game === 'pool' && !m.side && !ran.has(key)) return; const late = id => !!(m.sub && m.sub[id]); /* who came to his chair in the middle has no part in it */ if (late(ME)) return; look = -1e9;
+    const l = S.pl.filter(p => p.id !== ME && !p.bot && p.on && !done.has(p.id + key) && !near(p.id) && !late(p.id)).map(p => [p, L.findIndex(x => x.includes(p.id))]).filter(x => x[1] >= 0), seat = id => L.flat().indexOf(id).toString(16); if (!l.length) return;
     edit(list => l.map(([p, he]) => { done.add(p.id + key); const r = fate(m, L.length, me, he); return put(list, p, [key[0] + r + today() + seat(ME) + seat(p.id) + key.slice(1)]); }).some(Boolean));
   }
 
@@ -4072,7 +4148,7 @@ const home = (() => {
   const on = !!HOME && !(window.claude && window.claude.use) && !!(window.crypto && crypto.subtle && window.WebSocket), clock = () => performance.now(), text = new TextEncoder();
   /* acc: who is in on this device, and his ticket. V: the last picture the server gave of him: me, pals, asks, sent */
   let acc = store.get('acc', null), V = null, now = { msg: null, shut: {}, mode: 'code', dc: 0 }, seenNow = -1e9, room_ = { r: '', l: {} }; if (!acc || typeof acc.t !== 'string' || typeof acc.id !== 'string') acc = null;
-  const api = { on, found: false, news: null, inv: null, ans: null, did: null, left: null, who_: null, gain: null }, tell = () => { if (api.news) api.news(); };
+  const api = { on, found: false, news: null, inv: null, ans: null, did: null, see: null, left: null, who_: null, gain: null }, tell = () => { if (api.news) api.news(); };
 
   /* ---- asking ---- */
   async function call(op, d = {}, as = true) {
@@ -4111,20 +4187,20 @@ const home = (() => {
     w.onclose = () => { if (ws !== w) return; ws = null; if (up) { up = false; tell(); } tries = Math.min(tries + 1, 6); again = clock() + 1000 * 2 ** tries * (0.7 + Math.random() * 0.6); };
   }
   function hear(m) {
-    if (m.k === 'me') { const first = !up; up = true; tries = 0; take(m); if (first) { sync(); pay(); } }
+    if (m.k === 'me') { const first = !up; up = true; tries = 0; take(m); if (first) { sync(); pay(); halves(); } }
     else if (m.k === 'is') { const p = V && V.pals.find(p => p.id === m.id); if (!p) return; const was = p.at; p.at = m.at; if (!m.at) p.seen = m.seen; tell(); if (!was && m.at && api.here) api.here(p); }
     else if (m.k === 'lv') { if (V && (m.id === V.me.id ? (raise(m), 1) : V.pals.filter(p => p.id === m.id).map(p => Object.assign(p, { l: m.l, cup: m.cup, w: m.w })).length)) tell(); }
-    else if (m.k === 'now') { hear_(m.now); tell(); } else if (m.k === 'room') { room_ = { r: m.r, l: m.l || {} }; if (api.who_) api.who_(); } else if (m.k === 'inv') { if (api.inv) api.inv(m); } else if (m.k === 'ans') { if (api.ans) api.ans(m); } else if (m.k === 'did') { if (api.did) api.did(m.id); }
+    else if (m.k === 'now') { hear_(m.now); tell(); } else if (m.k === 'room') { room_ = { r: m.r, l: m.l || {} }; if (api.who_) api.who_(); } else if (m.k === 'inv') { if (api.inv) api.inv(m); } else if (m.k === 'ans') { if (api.ans) api.ans(m); } else if (m.k === 'did') { if (api.did) api.did(m.id); } else if (m.k === 'see') { if (api.see) api.see(m.f); }
     else if (m.k === 'book') { if (m.rev !== rev) sync(); } else if (m.k === 'out') { if (m.why === 'many') { drop(); again = clock() + 300000; } else leave(m.why, m); }
   }
   function hear_(n) { if (!n || typeof n !== 'object') return; now = { msg: n.msg || null, shut: n.shut || {}, mode: n.mode || 'code', dc: n.dc || 0 }; seenNow = clock(); api.found = true; }
   /* where this page is: a match, a room with its number so that the others there learn who I am, or the menu. The server passes on only the game */
-  function spot() { const S = room.S; if (!S || !S.cfg) return { s: 'menu' }; const live = !!S.m && S.m.win < 0; if (room.offline) return live ? { s: 'game', g: S.m.game } : { s: 'menu' }; return { s: live ? 'game' : 'room', g: live ? S.m.game : S.cfg.game, r: room.code, me: ME }; }
+  function spot() { const S = room.S; if (!S || !S.cfg) return { s: 'menu' }; const live = !!S.m && S.m.win < 0, me = S.pl.find(p => p.id === ME); if (room.offline) return live ? { s: 'game', g: S.m.game } : { s: 'menu' }; return { s: !live ? 'room' : me && me.t < 0 ? 'watch' : 'game', g: live ? S.m.game : S.cfg.game, r: room.code, me: ME }; }
   /* what everybody may know, with or without an account. soft: only when what is here is not fresh. While nobody answers it asks less and less often */
   let misses = 0; async function look(soft) { if (!on || (soft && (up || (misses ? clock() - seenNow < 20000 : clock() - seenNow < 30000 && api.found)))) return; seenNow = clock(); try { const r = await fetch(HOME + '/now'); hear_(await r.json()); misses = 0; tell(); } catch (e) { misses++; } }
   if (on) {
     ticker.add(() => {
-      const t = clock(); if (acc && !ws && t >= again) link(); if (ws && up) { const s = JSON.stringify(spot()); if (s !== told) { told = s; ws.send(`{"k":"at","at":${s}}`); } if (t - ping > 40000) { ping = t; ws.send('p'); } }
+      const t = clock(); if (acc && !ws && t >= again) link(); if (ws && up) { const s = JSON.stringify(spot()); if (s !== told) { told = s; ws.send(`{"k":"at","at":${s}}`); } if (t - ping > 40000) { ping = t; ws.send('p'); halves(); } }
       if (ws && t - heard > 75000) { const w = ws; ws = null; if (up) { up = false; tell(); } try { w.close(); } catch (e) {} again = t + 500; } if (!up && !document.hidden && t - seenNow > (misses ? Math.min(600000, 30000 * 2 ** misses) : 180000)) look(); if (dirty && t > dirty && !busy) sync();
       /* Saturday has come: the table begins anew, and somebody has the cup */
       if (up && V && V.wk && Date.now() > V.wk + 2000) { V.wk += 60000; call('me'); } begun();
@@ -4151,14 +4227,25 @@ const home = (() => {
      Whoever has an account says what it was for him and how long it took, and hears his points (57-level.js). What could not be said is
      kept and said as soon as the server answers again. Without an account the host says that there was one, for the owner's numbers */
   const counted = new Set(), list = k => { const l = store.get(k, []); return Array.isArray(l) ? l.filter(Array.isArray) : []; }, keyOf = m => m.game + (m.seed >>> 0).toString(36); let going = '';
-  /* when the match began, as this device saw it; a page that is loaded again finds it there */
-  function begun() { const m = room.S && room.S.m; if (!m || m.win >= 0 || !GDEF[m.game]) return; const k = keyOf(m); if (k === going) return; going = k; const l = list('run'); if (!l.some(x => x[0] === k)) store.set('run', [...l, [k, Date.now()]].slice(-6)); }
+  /* since when I sit in this match, and how long I had sat in it before I gave my chair away, as this device saw it: [match, since, before].
+     A page that is loaded again finds it there. Part of a match is told when the match ends, when I sit down to another one, or ten minutes
+     after I got up: until then I may be back on my chair, and then the whole of it counts */
+  const sat = x => (x[2] || 0) + (x[1] ? Math.max(0, Date.now() - x[1]) : 0), runs = f => { const l = list('run'); f(l); store.set('run', l.slice(-6)); };
+  function begun() {
+    const S = room.S, m = S && S.m, on = !!m && !(m.win >= 0) && !!GDEF[m.game], k = on ? keyOf(m) : '', me = on && sidesOf(S).some(l => l.includes(ME)) ? 1 : 0; if (going === k + me) return; going = k + me;
+    if (on) runs(l => { let x = l.find(x => x[0] === k); if (!x) l.push(x = [k, 0, 0]); if (me && !x[1]) x[1] = Date.now(); else if (!me && x[1]) { x[2] = sat(x); x[1] = 0; x[3] = Date.now(); } }); halves();
+  }
+  /* I have got up and left the others playing */
+  function rose() { const S = room.S, m = S && S.m; if (!m || m.win >= 0 || room.offline) return; const k = keyOf(m); runs(l => { const x = l.find(x => x[0] === k); if (x && x[1]) { x[2] = sat(x); x[1] = 0; x[3] = Date.now(); } }); going = ''; }
+  function halves() { if (!acc) return; const S = room.S, m = S && S.m, on = !!m && !(m.win >= 0) && !!GDEF[m.game], k = on ? keyOf(m) : '', sit = on && sidesOf(S).some(l => l.includes(ME)); for (const x of list('run')) if (x[0] !== k && !x[1] && x[2] > 0 && (sit || Date.now() - (x[3] || 0) > 6e5)) { runs(l => { const i = l.findIndex(y => y[0] === x[0]); if (i >= 0) l.splice(i, 1); }); half(x); } }
+  /* a match I was in for a part of the time: points for that time, and nothing else is said about it */
+  async function half(x) { if (!acc || counted.has(x[0])) return; counted.add(x[0]); const g = Object.keys(GDEF).find(g => x[0].startsWith(g)); if (!g) return; const q = { g, m: x[0].slice(g.length), r: 'h', s: Math.round(sat(x) / 1000) }, who = acc.id, r = await call('played', q); if (!acc || acc.id !== who) return; if (r.lv) { raise(r.lv); tell(); if (api.gain && r.lv.add) api.gain(x[0], r.lv); } else if (r.e === 'net') store.set('owed', [...list('owed'), [who, q, Date.now()]].slice(-30)); }
   /* what the server knows of my points, or what they come to until it is asked again */
   function raise(r) { if (!V || !Number.isFinite(r.x) || r.x < V.me.x) return; Object.assign(V.me, { x: r.x, l: r.l, w: r.w || V.me.w, ...(r.cup !== undefined ? { cup: r.cup } : {}) }); if (acc && acc.x !== r.x) { acc = { ...acc, x: r.x }; store.set('acc', acc); } }
   async function played(S) {
-    begun(); const m = S && S.m; if (!on || !m || !(m.win >= 0) || !GDEF[m.game]) return; const id = keyOf(m); if (counted.has(id)) return; counted.add(id); const L = sidesOf(S), me = L.findIndex(l => l.includes(ME)), men = L.flat().filter(id => { const p = S.pl.find(p => p.id === id); return id === ME || (p && !p.bot && !book.near(id)); }).length;
+    begun(); const m = S && S.m; if (!on || !m || !(m.win >= 0) || !GDEF[m.game]) return; const id = keyOf(m), my = list('run').find(x => x[0] === id); if (counted.has(id)) return; if (my && !my[1] && my[2] > 0) half(my); counted.add(id); const L = sidesOf(S), me = L.findIndex(l => l.includes(ME)), men = L.flat().filter(id => { const p = S.pl.find(p => p.id === id); return id === ME || (p && !p.bot && !book.near(id)); }).length;
     const q = { g: m.game, m: (m.seed >>> 0).toString(36), ...(room.offline || men < 2 ? { b: 1 } : {}) }; if (!acc || me < 0) { if (room.offline || room.isHost()) call('played', q, false); return; }
-    const t = list('run').find(x => x[0] === id), won = m.win === me; q.r = m.win >= L.length ? 'd' : won ? 'w' : 'l'; if (t) q.s = Math.max(0, Math.round((Date.now() - t[1]) / 1000)); const who = acc.id, was = V && V.me.x !== undefined ? V.me.x : acc.x, r = await call('played', q); if (!acc || acc.id !== who) return;
+    const late = !!(m.sub && m.sub[ME]), won = !late && m.win === me; q.r = late ? 'h' : m.win >= L.length ? 'd' : won ? 'w' : 'l'; if (my) q.s = Math.max(0, Math.round(sat(my) / 1000)); const who = acc.id, was = V && V.me.x !== undefined ? V.me.x : acc.x, r = await call('played', q); if (!acc || acc.id !== who) return;
     if (r.lv) { raise(r.lv); tell(); if (api.gain) api.gain(id, r.lv); return; } if (r.e !== 'net') return; store.set('owed', [...list('owed'), [who, q, Date.now()]].slice(-30));
     if (was === undefined) return; const add = LEVEL.worth(q.s === undefined ? LEVEL.USUAL : q.s, won, !!q.b), x = was + add, g = { add, was: LEVEL.of(was), l: LEVEL.of(x), x, late: 1 }; if (V) raise({ ...g, w: V.me.w && [V.me.w[0] + add, V.me.w[1] + 1, V.me.w[2]] }); else { acc = { ...acc, x }; store.set('acc', acc); } tell(); if (api.gain) api.gain(id, g);
   }
@@ -4167,7 +4254,7 @@ const home = (() => {
   if (acc && on) { book.own(acc.id); if (acc.n) store.set('name', acc.n); }
   /* what is read here is always how it stands now, so the getters go over as they are */
   return Object.defineProperties(api, Object.getOwnPropertyDescriptors({
-    call, sign, login, key, pass, bye, out, look, link, played, enter: need, touch(old) { dirty = clock() + 2500; if (old) older = true; }, get now() { return now; }, get acc() { return acc; }, get me() { return V && V.me; },
+    call, sign, login, key, pass, bye, out, look, link, played, rose, enter: need, touch(old) { dirty = clock() + 2500; if (old) older = true; }, get now() { return now; }, get acc() { return acc; }, get me() { return V && V.me; },
     /* me as this device knows me while the server says nothing */
     get face() { return V ? V.me : !acc ? null : { id: acc.id, n: acc.n, c: acc.c, ...(Number.isFinite(acc.x) ? { x: acc.x, l: LEVEL.of(acc.x) } : {}) }; }, get up() { return up; }, get synced() { return synced; }, get V() { return V || { pals: [], asks: [], sent: [], wk: 0 }; },
     /* my level: 0 without an account. Whoever comes in without the server has the one he had */
@@ -7255,7 +7342,7 @@ const HOWTO = {
 };
 
 /* what is written with somebody who is not playing by himself now */
-const absent = p => p.on === 0 ? (p.k ? 'اتشال' : 'النت قاطع') : p.id && room.naps(p.id) ? 'AFK' : '';
+const absent = p => p.on === 0 ? (p.k ? 'اتشال' : p.o === 2 ? 'خرج' : 'النت قاطع') : p.id && room.naps(p.id) ? 'AFK' : '';
 
 const ui = (() => {
   const vis = (e, v) => { e.hidden = !v; };
@@ -7331,18 +7418,18 @@ const ui = (() => {
     },
     /* everybody in the room, in the settings: how he is reached, and for the host the way to put him out */
     people() {
-      const S = room.S, l = S && !room.offline ? S.pl.filter(p => !p.bot) : []; vis($('ways'), l.length > 1); if (l.length < 2) return; const host = room.isHost(), k = JSON.stringify([l.map(p => [p.id, p.n, absent(p), S.afk && S.afk[p.id]]), host, armed]); if (k === folkK) return; folkK = k;
-      $('ways').querySelector('ul').replaceChildren(...l.map(p => { const w = label(p); w.dataset.full = 1; if (absent(p)) w.classList.add('awol'); setTxt(w, absent(p) || wayOf(p.id, true)); return h('li', '', h('b', '', p.n), w, p.id === ME || p.k ? null : host ? outBtn(p, 'kick', () => 'شيله', api.people) : S.afk && S.afk[p.id] ? sayBtn(p.id, S.afk[p.id]) : null); }));
+      const S = room.S, l = S && !room.offline ? S.pl.filter(p => !p.bot) : []; vis($('ways'), l.length > 1); if (l.length < 2) return; const host = room.isHost(), sits = l.some(p => p.id === ME && p.t >= 0), k = JSON.stringify([l.map(p => [p.id, p.n, absent(p), S.afk && S.afk[p.id]]), host, sits, armed]); if (k === folkK) return; folkK = k;
+      $('ways').querySelector('ul').replaceChildren(...l.map(p => { const w = label(p); w.dataset.full = 1; if (absent(p)) w.classList.add('awol'); setTxt(w, absent(p) || wayOf(p.id, true)); return h('li', '', h('b', '', p.n), w, p.id === ME || p.k ? null : host ? outBtn(p, 'kick', () => 'شيله', api.people) : sits && S.afk && S.afk[p.id] ? sayBtn(p.id, S.afk[p.id]) : null); }));
     },
     /* the game waits for somebody who has his hands off: who it is, and the way to go on without him. He himself is asked whether he is still there */
     afk() {
-      const e = $('afk'), a = hall.screen === 'game' ? room.asleep : null, me = !!a && a.id === ME; if (skip && !room.naps(skip)) skip = ''; const on = !!a && (me ? room.idle > 3000 : a.id !== skip), k = on ? JSON.stringify([a, room.isHost()]) : ''; if (k === afkK) return; const asked = afkK && e.className === 'me'; afkK = k; vis(e, on); if (!on) return;
+      const e = $('afk'), a = hall.screen === 'game' ? room.asleep : null, me = !!a && a.id === ME; if (skip && !room.naps(skip)) skip = ''; const on = !!a && (me ? room.idle > 3000 : a.id !== skip), k = on ? JSON.stringify([a, room.isHost(), (room.pl(ME) || {}).t]) : ''; if (k === afkK) return; const asked = afkK && e.className === 'me'; afkK = k; vis(e, on); if (!on) return;
       e.className = me ? 'me' : ''; if (me) { e.replaceChildren(svg(MOON), h('b', '', 'لسه معانا؟'), h('span', '', TOUCH ? 'المس الشاشة' : 'حرّك الماوس')); if (!asked) sfx.bell(); return; }
-      const p = room.pl(a.id), x = h('button', 'no', svg(X)); x.type = 'button'; x.setAttribute('aria-label', 'استناه'); x.addEventListener('click', () => { sfx.click(); skip = a.id; api.afk(); }); e.replaceChildren(svg(MOON), h('b', '', p ? p.n : 'لاعب'), h('i', '', 'AFK'), sayBtn(a.id, a), x);
+      const p = room.pl(a.id), x = h('button', 'no', svg(X)); x.type = 'button'; x.setAttribute('aria-label', 'استناه'); x.addEventListener('click', () => { sfx.click(); skip = a.id; api.afk(); }); e.replaceChildren(svg(MOON), h('b', '', p ? p.n : 'لاعب'), h('i', '', 'AFK'), room.isHost() || (room.pl(ME) || {}).t >= 0 ? sayBtn(a.id, a) : '', x);
     },
     /* the referee's card, for whoever has just been put out */
     red(n) { const c = h('div', 'red', h('b', '', 'برّه!'), h('span', '', n)); $('reveal').replaceChildren(c); sfx.whistle(); setTimeout(() => { if (c.isConnected) c.remove(); }, 1900); },
-    screen(s) { for (const k of ['menu', 'lobby', 'style']) vis($(k), s === k); if (s !== 'game') { api.afk(); api.end(null); api.closeTip(); api.hint(''); vis($('round'), false); $('fx').dataset.k = ''; $('fx').replaceChildren(); } },
+    screen(s) { for (const k of ['menu', 'lobby', 'style']) vis($(k), s === k); if (s !== 'game') { api.afk(); api.end(null); api.closeTip(); api.hint(''); api.cards([], null, false, null); vis($('round'), false); $('fx').dataset.k = ''; $('fx').replaceChildren(); } },
     gameKind(k, g) { document.body.classList.toggle('pokergame', !!k && g === 'poker'); document.body.classList.toggle('oldgame', !!k && g === 'shayeb'); vis($('hud'), k === 'pool'); vis($('tb'), k === 'cards'); vis($('ch'), k === 'chess'); vis($('sk'), k === 'snakes' || k === 'tram'); vis($('tr'), k === 'tram'); document.body.classList.toggle('tramgame', k === 'tram'); vis($('fk'), k === 'fark'); document.body.classList.toggle('farkgame', k === 'fark'); vis($('fz'), k === 'fuse'); document.body.classList.toggle('fusegame', k === 'fuse'); vis($('common'), !!k); document.body.classList.toggle('cardgame', k === 'cards'); document.body.classList.toggle('chessgame', k === 'chess'); document.body.classList.toggle('snakegame', k === 'snakes' || k === 'tram'); },
     /* ten pictures side by side leave little room for a name */
     tiles() { const RAIL = { snakes: 'السلم' }; document.querySelectorAll('.games').forEach(g => g.replaceChildren(...Object.keys(GNAME).map(k => { const i = h('img'); i.alt = ''; i.draggable = false; i.src = PICS[k]; const b = h('button', '', i, h('span', '', RAIL[k] || GNAME[k])); b.type = 'button'; b.dataset.v = k; b.setAttribute('aria-label', GNAME[k]); return b; }))); $('cols').replaceChildren(...LCOL.map((c, i) => { const b = h('button', '', LNAME[i]); b.type = 'button'; b.style.background = c; return b; })); },
@@ -7431,7 +7518,7 @@ const ui = (() => {
     closeTip() { tipFor = null; vis($('tip'), false); vis($('hint'), true); document.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel')); },
     reveal(u, name) { const c = h('div', 'card ' + AB[u.id].k, h('small', '', name), svg(u.id), h('span', '', AB[u.id].n)); $('reveal').replaceChildren(c); setTimeout(() => { if (c.isConnected) c.remove(); }, 1750); },
     end(o) { const e = $('end'); clearTimeout(turnT); vis(e, !!o); if (!o) { level.stop(); return; } e.style.setProperty('--tc', o.c); setTxt(e.querySelector('h2'), o.title); setTxt(e.querySelector('p'), o.sub); e.querySelector('.rank').replaceChildren(...(o.rows || []).map(([n, v, c]) => { const l = h('li', '', h('b', '', n), h('span', '', v)); l.style.setProperty('--sc', c); return l; })); setTxt($('back'), o.back); vis($('next'), !!o.next); setTxt($('next'), o.next || ''); level.show(); api.duel(); },
-    fitEnd, fitNames,
+    fitEnd, fitNames, /* where the sign of whoever looks on begins (93-seats.js): names in that corner make room for it */ edge() { const e = $('eye'); return e.hidden ? 1e9 : e.offsetLeft; },
     /* under the result: the lasting numbers between me and every friend who played. The one that has just changed turns over */
     duel(still) {
       const S = room.S, l = book.duels(S), D = $('duel'), g = S && S.m && S.m.game, one = l.length === 1, self = !one && book.self(S), go = []; vis(D, l.length > 0 || self); D.className = one ? 'one' : l.length ? 'more' : '';
@@ -8089,7 +8176,7 @@ const shTable = T => {
   const gone = to => ui.toast('خلصت منه!', 'الشايب بقى مع ' + nameOf(to), 1900);
   /* two are left with three cards: the card is turned over in front of everybody */
   function slow(e, m) {
-    const calm = lib.calm, old = e.c === SHB, me = e.by === ME, his = e.of === ME; face(e.c, T.V.cfg.sy); text(); set('duel'); for (const [at, k] of [[330, 0.7], [1130, 0.85], [1700, 1], [2080, 1]]) wait(at, () => { sfx.fz.heart(k); if (!calm && bigE.animate) bigE.animate([{ scale: 1 }, { scale: 1 + 0.045 * k, offset: 0.3 }, { scale: 1 }], { duration: 330, easing: 'ease-out' }); });
+    const calm = lib.calm, old = e.c === SHB, me = e.by === ME, his = e.of === ME; /* everybody sees him come to me: I am not told apart as well */ if (old && me) own = true; face(e.c, T.V.cfg.sy); text(); set('duel'); for (const [at, k] of [[330, 0.7], [1130, 0.85], [1700, 1], [2080, 1]]) wait(at, () => { sfx.fz.heart(k); if (!calm && bigE.animate) bigE.animate([{ scale: 1 }, { scale: 1 + 0.045 * k, offset: 0.3 }, { scale: 1 }], { duration: 330, easing: 'ease-out' }); });
     wait(2330, () => { set('duel open' + (old ? ' old' : ' safe')); sfx.flip(); }); wait(2540, () => { if (old) { sfx.fz.laugh(0.62, 132); text(me ? 'الشايب!' : his ? 'خلصت منه!' : 'الشايب!', me ? 'بقى معاك. لخبطهم بسرعة' : 'بقى مع ' + nameOf(e.by)); } else { sfx.good(); text(me ? 'نجيت!' : nameOf(e.by) + ' نجا!', ''); } }); wait(SHT.slow - 170, () => set('duel open bye' + (old ? ' old' : ' safe'))); wait(SHT.slow + 90, () => { set(''); text(); });
   }
   /* the end of a round: the last card turns over */
@@ -8163,7 +8250,7 @@ const shTable = T => {
     if (T.iPlay() && f === ME) return m.h[ME].length < 2 ? nameOf(m.who) + ' بيسحب آخر ورقة معاك' : du ? nameOf(m.who) + ' قدامه ورقتين. خدعه!' : nameOf(m.who) + ' بيسحب منك' + (T.G.size[0] > (T.tall() ? (m.order.length > 4 ? 379 : 0) : 599) ? see('seen.bait', 8) ? (T.tall() || T.short() ? '. ارفعله ورقة طُعم' : '. دوس على ورقة ترفعهاله طُعم') : '' : ''); return '';
   }
   /* the little moustache beside a name: for those who are out or only watch, for whoever asked, and for all at the end */
-  function knows(id) { const d = D(); if (!d || !d.h || !d.order.length || !d.ready) return false; if (d.stop && d.res) return d.res.lose === id; const m = m0(); if (m && m.fx && m.fx.who && m.fx.who.by === ME && T.quiet()) return m.fx.who.of === id; const free = !T.iPlay() || (d.out || []).includes(ME); return free && id !== ME && (d.h[id] || []).includes(SHB); }
+  function knows(id) { const d = D(); if (!d || !d.h || !d.order.length || !d.ready) return false; if (d.stop && d.res) return d.res.lose === id; const m = m0(); if (m && m.fx && m.fx.who && m.fx.who.by === ME && T.quiet()) return m.fx.who.of === id; /* whoever only watches may sit down a moment later, so he is not told */ const free = T.iPlay() && (d.out || []).includes(ME); return free && id !== ME && (d.h[id] || []).includes(SHB); }
   const RANK = ['الأول', 'التاني', 'التالت', 'الرابع', 'الخامس'];
   function info(id) { const d = D(), n = (d.h[id] || []).length, i = (d.out || []).indexOf(id), o = [i >= 0 && !n ? 'خلّص ' + RANK[i] : !n ? 'خلّص' : T.cards(n)]; return o; }
   /* how often somebody has caught him in a long match: three rings that fill up */
@@ -8188,7 +8275,7 @@ const shTable = T => {
    ============================================================ */
 const table = (() => {
   const cv = $('c');
-  let G = null, TH = null, PX = null, V = null, D = null, queue = [], cur = null, on = false, kind = '', skin = '', deckB = null, capB = [], extra = [], ringO = null, ringK = '', ringT = 1, ringDir = 1, hot = new Set(), sel = null, over = null, mode = null, endAt = 0, passAt = 0, sentSeq = -1, lastTick = 0, lastTurn = '', dirty = true, handPx = 0, padH = 160, cssK = '', ahead = -1, shownM = '';
+  let G = null, TH = null, PX = null, V = null, D = null, queue = [], cur = null, on = false, kind = '', skin = '', deckB = null, capB = [], extra = [], ringO = null, ringK = '', ringT = 1, ringDir = 1, hot = new Set(), sel = null, over = null, mode = null, endAt = 0, passAt = 0, sentSeq = -1, lastTick = 0, lastTurn = '', dirty = true, handPx = 0, corner = 146, padH = 160, cssK = '', ahead = -1, shownM = '';
   const P = new Map(), slots = new Map(), says = new Map();
   let v0, v1, v2, q0, q1, m0, X3, Y3, colT, soon = [];
   /* things that happen a moment later, counted in frames shown and dropped when the picture jumps ahead */
@@ -8196,7 +8283,7 @@ const table = (() => {
   const isDom = () => kind === 'domino', isPk = () => kind === 'poker', isSh = () => kind === 'shayeb'; let PK = null, SH = null;
   /* on a phone the betting buttons have the bottom edge, and the hand stands above them */
   const lift = () => isPk() && tall() && iPlay() ? (PK && PK.open ? 108 : 62) : 0;
-  const order = () => D ? D.order : [], seatIx = () => { const i = order().indexOf(ME); return i < 0 ? 0 : i; }, iPlay = () => order().includes(ME);
+  const order = () => D ? D.order : [], seatIx = () => { const l = order(), i = l.indexOf(ME); return i < 0 ? Math.max(0, l.indexOf(room.eye)) : i; }, iPlay = () => order().includes(ME);
   const rel = id => { const n = order().length; return (order().indexOf(id) - seatIx() + n) % n; };
   const nameOf = id => { const p = (room.S || V).pl.find(q => q.id === id) || (V && V.pl.find(q => q.id === id)); return p ? p.n : 'لاعب'; };
   /* the hand is sorted until this player moves something; from then on it stays as they put it, and new cards come in at the
@@ -8558,7 +8645,7 @@ const table = (() => {
   function seats() {
     const box = $('seats'); if (!D || !V) { box.replaceChildren(); return; } box.hidden = V.m.win >= 0 && !endAt && quiet(); const m = V.m, n = order().length, t = performance.now();
     if (dirty) {
-      dirty = false; box.replaceChildren(...order().map((id, i) => {
+      dirty = false; corner = $('tools').offsetLeft + $('tools').offsetWidth + 6; box.replaceChildren(...order().map((id, i) => {
         const p = (room.S || V).pl.find(q => q.id === id) || {}, cnt = (D.h[id] || []).length, sd = sideOf(m, id), foe = mode && mode.k === 'foe' && mode.foes.includes(id), e = h(foe ? 'button' : 'div', 'seat' + (id === ME ? ' me' : '') + (asked(m, id) && !m.stop && m.win < 0 && !tal ? ' on' : '') + (tal && (id === tal.by || (tal.score !== null && sd === tal.sd)) ? ' won' : '') + (foe ? ' pick' : '') + (isPk() && D.fd[id] && !m.stop ? ' off' : '') + (isSh() ? (D.src === id ? ' from' : '') + (!cnt && D.ready ? ' off' : '') : '')); e.style.setProperty('--sc', SEATCOL[m.duo ? i % 2 : i]); e.dataset.id = id;
         const full = V.cfg.len === 'f', told = (isDom() && D.reveal) || isPk(), info = tal ? counted(id, sd, cnt, full) : isPk() ? PK.info(id) : isSh() ? SH.info(id) : kind === 'basra' ? ['لمّ ' + D.cap[sd].length, D.bs[sd] ? 'بصرة ' + D.bs[sd] : ''] : told ? [cnt ? count(pips(D.h[id]), POINTW) : 'خلّص', m.res && m.res.shut && !m.res.tie && m.res.by === id ? 'الأقل' : ''] : [count(cnt, isDom() ? TILEW : CARDW)]; if (full && !told && !isSh()) info.push(kind === 'last' ? 'كسب ' + m.sc[sd] : count(m.sc[sd], POINTW)); if (m.sh && m.sh[id]) info.push('درع');
         e.append(h('b', '', p.n || 'لاعب'), h('span', '', info.filter(Boolean).join('، '))); if (isSh() && full) e.lastChild.append(SH.marks((D.sc || m.sc)[i])); if (isSh() && SH.knows(id)) { e.firstChild.append(SH.tash()); e.classList.add('old'); } if (absent(p)) e.append(h('span', '', absent(p))); const s = says.get(id); if (s && s.until > t && !(id === ME && $('hint').textContent)) e.append(h('i', 'say', s.t)); if (foe) e.addEventListener('click', () => { sfx.click(); room.card(mode.id, id); mode = null; ui.hint(''); dirty = true; }); return e;
@@ -8568,9 +8655,9 @@ const table = (() => {
     /* sizes are read once per change and styles written only when they differ, so a still table costs the browser nothing */
     const l = [...box.children], [W, H] = G.size, sec = clockOf(V.cfg), ms = sec && m.win < 0 && !m.stop && quiet() ? room.left() : null; for (const e of l) if (!e.bw) { const q = e.lastElementChild; e.bw = e.offsetWidth / 2 + 6; e.bh = e.offsetHeight / 2; e.say = q.className === 'say' ? q : null; e.sw = e.say ? q.offsetWidth / 2 + 6 : 0; }
     for (const e of l) {
-      const k = rel(e.dataset.id), w = e.bw; let x, y; if (k === 0) { x = W / 2; y = H - handPx * (isDom() ? 1.13 : 0.98) - 26 - lift(); } else { const [sx, sy] = seatAt(k, n); [x, y] = G.project(sx, sy, isDom() ? 0.13 : 0.17); y -= e.bh; }
-      /* beside the three buttons in the corner of a low window, not under them */
-      e.py = clamp(y, tall() ? 78 : 30, H - 40); e.lo = short() && e.py - e.bh < 50 ? w + 146 : w; e.px = clamp(x, e.lo, W - w); e.far = k > 0;
+      const k = rel(e.dataset.id), w = e.bw; let x, y; if (k === 0) { /* whoever looks on has his sign in that corner */ x = iPlay() || tall() ? W / 2 : Math.min(W / 2, ui.edge() - w - 4); y = iPlay() ? H - handPx * (isDom() ? 1.13 : 0.98) - 26 - lift() : H - 40; } else { const [sx, sy] = seatAt(k, n); [x, y] = G.project(sx, sy, isDom() ? 0.13 : 0.17); y -= e.bh; }
+      /* beside the buttons in the corner of a low window, not under them */
+      e.py = clamp(y, tall() ? 78 : 30, H - 40); e.lo = short() && e.py - e.bh < 50 ? w + corner : w; e.px = clamp(x, e.lo, W - w); e.far = k > 0;
     }
     apart(l.filter(e => e.far), W);
     for (const e of l) {
@@ -8731,7 +8818,7 @@ const chess = (() => {
     const it = cur; cur = null; if (it.wait && !it.S0) ahead = it.a.s; settle(it.S0 || it.S);
   }
   function open(S) {
-    const m = S.m, mine = m.order.filter(id => room.mine(id)); V = S; flip = mine.length === 1 && colOf(m, mine[0]) === 1 ? 1 : 0; look = S.cfg.ps; men = []; mv = m.mv; CP.use(look); hall.dress(S); stand(m); sentSeq = ahead = -1; endAt = 0; lastTurn = ''; ui.end(null); says[0] = says[1] = null; sel = over = keyAt = -1; drag = null; mode = null; prom(null); dirty = true; sure = 0;
+    const m = S.m, mine = m.order.filter(id => room.mine(id)); V = S; flip = (mine.length === 1 && colOf(m, mine[0]) === 1) || (!mine.length && m.order.includes(room.eye) && colOf(m, room.eye) === 1) ? 1 : 0; look = S.cfg.ps; men = []; mv = m.mv; CP.use(look); hall.dress(S); stand(m); sentSeq = ahead = -1; endAt = 0; lastTurn = ''; ui.end(null); says[0] = says[1] = null; sel = over = keyAt = -1; drag = null; mode = null; prom(null); dirty = true; sure = 0;
     /* a new game: the two armies march in */
     if (m.ply === 0) men.forEach(q => { const w = (q.c === near() ? 0 : 0.12) + (q.s & 7) * 0.03; q.y = 0.28; q.size = 0; glide(q, q.x, q.z, { dur: 0.42, arc: 0, wait: w, land: (q.s & 7) % 3 === 0 ? () => sfx.wood(q.x * 0.6) : null }); });
   }
@@ -8849,7 +8936,7 @@ const chess = (() => {
   function finish() {
     const m = V.m, w = m.res.w, win = m.win < 2, me = win && room.mine(m.order[m.win]) && !(room.offline && V.pl.some(p => p.loc)); hall.ended = true; document.title = 'بين الجيمات'; ui.hint(''); ui.cards([], null, false, null); const n = Math.ceil(m.ply / 2);
     if (win) { me || !playing() || room.offline && V.pl.some(p => p.loc) ? sfx.win() : sfx.lose(); G.turn(SEATCOL[m.win]); if (m.res.by === 'mate' || m.res.by === 'king') ui.banner(m.res.by === 'mate' ? 'كش مات' : 'الملك وقع', SEATCOL[m.win]); for (let i = 0; i < 4; i++) later(0.5 + i * 0.24, () => G.burst((Math.random() - 0.5) * 0.9, (Math.random() - 0.5) * 0.8, 0.2, i % 2 ? '#ffd76a' : SEATCOL[m.win], 44, 1.2, { life: 1.5, g: 1.4, size: 0.014 })); /* the beaten king lies down */ const k = men.find(q => q.k === 'k' && !q.out && q.c === 1 - w); if (k) k.glow = 0.5; } else sfx.join();
-    const next = V.pl.find(p => p.t < 0 && p.on); endInfo = { c: win ? SEATCOL[m.win] : '#b3281a', title: win ? nameOf(m.order[m.win]) + ' كسب' : 'تعادل', sub: WHY[m.res.by] + (n > 1 ? `، بعد ${n} نقلة` : ''), rows: (win && m.win ? [1, 0] : [0, 1]).map(i => [nameOf(m.order[i]), 'كسب ' + (V.sc[i] || 0), SEATCOL[i]]), back: room.offline ? 'القايمة' : 'ارجع للأوضة', next: next && !room.offline ? 'الدور على ' + next.n : '' }; endAt = performance.now() + (win ? 1900 : 1300); dirty = true;
+    const next = V.pl.find(p => p.t < 0 && p.on && !p.w); endInfo = { c: win ? SEATCOL[m.win] : '#b3281a', title: win ? nameOf(m.order[m.win]) + ' كسب' : 'تعادل', sub: WHY[m.res.by] + (n > 1 ? `، بعد ${n} نقلة` : ''), rows: (win && m.win ? [1, 0] : [0, 1]).map(i => [nameOf(m.order[i]), 'كسب ' + (V.sc[i] || 0), SEATCOL[i]]), back: room.offline ? 'القايمة' : 'ارجع للأوضة', next: next && !room.offline ? 'الدور على ' + next.n : '' }; endAt = performance.now() + (win ? 1900 : 1300); dirty = true;
   }
 
   /* ---------- the picture behind the menu ---------- */
@@ -9053,7 +9140,7 @@ const snakes = (() => {
   function finish() {
     const m = V.m, id = m.order[m.win], me = room.mine(id) && !(room.offline && V.pl.some(p => p.loc)), col = SEATCOL[m.win], [x, z] = snkAt(m.n, m.n); hall.ended = true; document.title = 'بين الجيمات'; ui.hint(''); ui.cards([], null, false, null); me || !playing() || room.offline && V.pl.some(p => p.loc) ? sfx.win() : sfx.lose(); G.turn(col); ui.banner('وصل!', col);
     const q = man(id), y = q.y; go(1.6, k => { q.y = y + 0.05 * Math.abs(Math.sin(k * Math.PI * 4)) * (1 - k); q.turn = face(m.n) + ease(k) * TAU * 2; q.light = 0.35 * (1 - k); }, () => { q.y = y; q.light = 0; }); for (let i = 0; i < 5; i++) later(0.1 + i * 0.22, () => G.burst(x + (Math.random() - 0.5) * 0.4, -z - Math.random() * 0.3, 0.2, i % 2 ? '#ffd76a' : col, 44, 1.2, { life: 1.5, g: 1.4, size: 0.014 }));
-    const next = V.pl.find(p => p.t < 0 && p.on), l = m.order.filter(p => p !== id).sort((a, b) => m.at[b] - m.at[a]); endInfo = { c: col, title: nameOf(id) + ' كسب', sub: '', rows: [id, ...l].map(p => [nameOf(p), p === id ? 'وصل' : m.at[p] ? 'خانة ' + m.at[p] : 'ما طلعش', colOf(p)]), back: room.offline ? 'القايمة' : 'ارجع للأوضة', next: next && !room.offline ? 'الدور على ' + next.n : '' }; endAt = performance.now() + 1900; dirty = true;
+    const l = m.order.filter(p => p !== id).sort((a, b) => m.at[b] - m.at[a]); endInfo = { c: col, title: nameOf(id) + ' كسب', sub: '', rows: [id, ...l].map(p => [nameOf(p), p === id ? 'وصل' : m.at[p] ? 'خانة ' + m.at[p] : 'ما طلعش', colOf(p)]), back: room.offline ? 'القايمة' : 'ارجع للأوضة' }; endAt = performance.now() + 1900; dirty = true;
   }
 
   /* ---------- the picture behind the menu ---------- */
@@ -9094,7 +9181,7 @@ const fark = (() => {
   let G = null, TH = null, PX = null, CB = null, PA = null, TR = null, HA = null, V = null, D = null, on = false, queue = [], cur = null, soon = [], mode = null, sel = null, over = null, key = null, sentSeq = -1, ahead = -1, lastTurn = '', shown = '', dirty = true, endAt = 0, endInfo = null, tickS = 0, form = '', askAt = 0, actK = '', nameK = '', clap = null, lamp = { k: 0, x: 0, y: 0, r: 0.5 }, eyes = [], tp, tq, ts = 1, tq2, tv, tv2, YY, QU, QD, X3, Y3;
   const later = (t, f) => soon.push({ t, f }), say = (id, t, ms = 1700) => { says.set(id, { t, until: performance.now() + ms }); dirty = true; };
   const tall = () => innerWidth / innerHeight < 0.95, short = () => !tall() && innerHeight <= 620, bar = () => tall() || innerWidth < 760, slim = () => bar() || innerHeight < 470;      // bar: the buttons stand in a row along the bottom; slim: small name plates
-  const order = () => D ? D.order : [], iPlay = () => order().includes(ME), rel = id => { const l = order(), n = l.length, i = Math.max(0, l.indexOf(ME)); return (l.indexOf(id) - i + n) % n; }, mine = id => id === ME && iPlay();
+  const order = () => D ? D.order : [], iPlay = () => order().includes(ME), rel = id => { const l = order(), n = l.length, m = l.indexOf(ME), i = m < 0 ? Math.max(0, l.indexOf(room.eye)) : m; return (l.indexOf(id) - i + n) % n; }, mine = id => id === ME && iPlay();
   const nameOf = id => { const p = (room.S || V).pl.find(q => q.id === id) || (V && V.pl.find(q => q.id === id)); return p ? p.n : 'لاعب'; }, col = id => SEATCOL[order().indexOf(id)] || '#b3281a';
   const quiet = () => !cur && !queue.length, live = () => !!(V && V.m && V.m.win < 0 && !V.m.stop), myTurn = () => !!(on && live() && quiet() && V.m.who === ME && iPlay() && sentSeq !== V.m.seq);
 
@@ -9134,9 +9221,13 @@ const fark = (() => {
   const peekAt = () => { const [W, H] = size(), hp = Math.min(clamp(H * 0.35, 126, 380), (W - 40) / 2.3 / CW * CH); return { hp, y: -H * 0.07 }; };
   function slotPose(p, i, c) {
     const [x, y, s] = spot(p, i), open = D.open && D.open.has(c);
+    if (lore && lore.up && mine(p) && lore.l.includes(c)) { const n = lore.l.length, k = lore.l.indexOf(c) - (n - 1) / 2, q = peekAt(), hp = Math.min(q.hp, (size()[0] - 40) / (n * 1.15) / CW * CH); return near(k * hp * CW / CH * 1.12, q.y, hp, { r: -k * 0.07 }); }
     if (D.peek && i > 1 && i < 4) { if (mine(p)) { const { hp, y: py } = peekAt(), w = hp * CW / CH; return near((i - 2.5) * w * 1.12, py, hp, { r: (2.5 - i) * 0.07 }); } return tilt(x, y, 0.034, 0.4, s * 1.04, { sec: true }); }
     return flat(x, y, open ? 0.006 : 0.0016, rough(c), open, s, { sec: !open, em: open ? 0.16 : 0 });
   }
+  /* somebody who has just sat down in the middle of a scene sees for a moment what his chair knew: those cards rise, and go down again */
+  let lore = null; function learn(m) { const l = iPlay() && !m.stop && m.win < 0 ? m.h[ME].filter(c => c !== null && m.kn[ME].includes(c)) : [], t = performance.now(); /* the words that he sits here now go first */ lore = l.length ? { l, up: 0, at: t + 1700, till: t + 5700 } : null; }
+  function recall() { const t = performance.now(), m = V && V.m; if (!lore.up && t > lore.at) { lore.up = 1; const [, H] = size(), { hp, y } = peekAt(); document.documentElement.style.setProperty('--fkw', Math.round(H / 2 + y - hp * 0.54 - 40) + 'px'); document.body.classList.add('fkpeek'); layout({ dur: 0.42 }); sfx.whoosh(0, 0.6); hint(); } else if (t > lore.till || !m || m.stop || m.win >= 0) { lore = null; document.body.classList.remove('fkpeek'); layout({ dur: 0.36 }); sfx.slap(0); hint(); } else { const l = lore.l.filter(c => m.h[ME] && m.h[ME].includes(c)); if (l.length < lore.l.length) { lore.l = l; layout(); } } }
   function where(id) {
     if (D.look && D.look.c === id) return lookPose(D.look); const z = seenOf(); if (z && z.c === id) return lookPose(z); if (D.dr === id) return heldPose(D.who); if (D.up && D.up.c === id) return D.up.g;
     for (const p of order()) { const i = D.h[p].indexOf(id); if (i >= 0) return slotPose(p, i, id); } const j = D.gd.lastIndexOf(id); return j >= 0 ? gndPose(j) : null;
@@ -9340,6 +9431,7 @@ const fark = (() => {
   }
   const selI = () => { const m = V.m; return m.h[ME].findIndex(c => c !== null && 'c' + c === sel); }, same1 = () => { const i = selI(); if (i >= 0) send({ t: 'match', i }); };
   function hint() {
+    if (lore && lore.up) return ui.hint(lore.l.length > 1 ? 'دي اللي كان عارفها. احفظها!' : 'دي اللي كان عارفها. احفظها');
     if (!myTurn()) { ui.hint(''); return; } const m = V.m, top = fkTop(m); if (mode && mode.id) return ui.hint({ own: 'اختار ورقة من عندك تشوفها', other: 'اختار ورقة من عند حد', foe: mode.id === 'mix' ? 'تلخبط ورق مين؟' : 'الضيف يروح عند مين؟' }[mode.k]);
     if (m.pw) {
       const k = m.pw.k, d = m.pw.did.length, was = mode && mode.q; return ui.hint(k === 'any' ? '' : k === 'cross' ? (was ? (was.p === ME ? 'ودلوقتي ورقة من عند حد' : 'ودلوقتي ورقة من عندك') : 'اختار ورقة من عندك وورقة من عند حد') : k === 'give' ? (was ? (was.p === ME ? 'تدّيها لمين؟' : 'أنهي ورقة من عندك؟') : 'اختار ورقة من عندك تدّيها لحد')
@@ -9410,7 +9502,7 @@ const fark = (() => {
     }
     const l = [...box.children], ms = V.cfg.clock && live() && quiet() ? room.left() : null; for (const e of l) if (!e.bw) { const q = e.lastElementChild; e.bw = e.offsetWidth / 2 + 6; e.bh = e.offsetHeight / 2; e.say = q.className === 'say' ? q : null; e.sw = e.say ? q.offsetWidth / 2 + 6 : 0; }
     for (const e of l) {
-      const id = e.dataset.id, q = seat(id); let x, y; if (!rel(id)) { x = W / 2; y = H - (bar() ? foot() - e.bh - 3 : e.bh + 9); } else { [x, y] = G.project(q.x, q.y + (q.c === 4 ? 0.54 : 1.08) * CH * q.s, 0.002); y -= e.bh + 5; } const cx = clamp(x, e.bw, W - e.bw), tf = `translate(-50%,-50%) translate(${Math.round(cx)}px,${Math.round(clamp(y, e.bh + 5, H - e.bh - 5))}px)`; if (tf !== e.tf) { e.tf = e.style.transform = tf; if (e.say) e.say.style.setProperty('--dx', Math.round(clamp(cx, e.sw, W - e.sw) - cx) + 'px'); }
+      const id = e.dataset.id, q = seat(id); let x, y; if (!rel(id)) { /* whoever looks on has his sign in that corner */ x = iPlay() ? W / 2 : clamp(ui.edge() - e.bw - 4, e.bw, W / 2); y = H - (bar() ? foot() - e.bh - 3 : e.bh + 9); } else { [x, y] = G.project(q.x, q.y + (q.c === 4 ? 0.54 : 1.08) * CH * q.s, 0.002); y -= e.bh + 5; } const cx = clamp(x, e.bw, W - e.bw), tf = `translate(-50%,-50%) translate(${Math.round(cx)}px,${Math.round(clamp(y, e.bh + 5, H - e.bh - 5))}px)`; if (tf !== e.tf) { e.tf = e.style.transform = tf; if (e.say) e.say.style.setProperty('--dx', Math.round(clamp(cx, e.sw, W - e.sw) - cx) + 'px'); }
       if (id === m.who) { const v = ms === null ? 1 : Math.ceil(clamp(ms / (V.cfg.clock * 1000), 0, 1) * 100) / 100; if (v !== e.tv) { e.tv = v; e.style.setProperty('--t', v); } }
     }
     if (ms !== null && mine(m.who) && ms < 5200) { const s = Math.ceil(ms / 1000); if (s !== tickS) { tickS = s; sfx.tick(); } }
@@ -9433,14 +9525,14 @@ const fark = (() => {
   /* ---------- the queue of things that happened ---------- */
   function advance(dt) {
     if (!cur) {
-      if (!queue.length) return; cur = queue.shift(); cur.i = -1; cur.w = 0; mode = null; sel = null; over = null; key = null; askAt = 0; acts(); if (cur.set) { const it = cur; if (it.fresh || !D) { open(it.S); cur = { S: it.S, S0: it.S, ev: it.S.m.seq > 1 ? [] : [{ k: 'deal', first: true }], i: -1, w: 0.3 }; if (it.S.m.seq > 1) { cur = null; settle(it.S); } } else { cur = null; settle(it.S); } return; }
+      if (!queue.length) return; cur = queue.shift(); cur.i = -1; cur.w = 0; mode = null; sel = null; over = null; key = null; askAt = 0; acts(); if (cur.set) { const it = cur; if (it.fresh || !D) { open(it.S); cur = { S: it.S, S0: it.S, ev: it.S.m.seq > 1 ? [] : [{ k: 'deal', first: true }], i: -1, w: 0.3 }; if (it.S.m.seq > 1) { cur = null; settle(it.S); } } else { cur = null; settle(it.S); if (it.came) learn(it.S.m); } return; }
       if (cur.u) { ui.reveal(cur.u, nameOf(cur.u.by)); sfx.card(); cur.w = 1.15; }
     }
     cur.w -= dt; if (cur.w > 0) return; const e = cur.ev[cur.i + 1]; if (e) { cur.i++; cur.w = evMs(cur.S.m, [e]) / 1000; if (tell[e.k]) tell[e.k](e, cur.S.m); dirty = true; return; }
     if (cur.wait && !cur.S0 && !queue.length) { cur.hold = (cur.hold || 0) + dt; if (cur.hold > 7) { cur.hold = 3; room.ask({ op: 'sync' }); } return; }
     const it = cur; cur = null; if (it.wait && !it.S0) ahead = it.a.s; settle(it.S0 || it.S);
   }
-  function wipe() { P.clear(); soon = []; clap = null; shut = drag = null; blink(); if (CB) { CB.o.visible = HA.o.visible = false; PA.clear(); TR.clear(); } says.clear(); for (const e of tagE.values()) e.remove(); tagE.clear(); popsE.replaceChildren(); ui.vis(leadE, false); finder(false); document.body.classList.remove('fkend', 'fkpeek'); }
+  function wipe() { P.clear(); lore = null; soon = []; clap = null; shut = drag = null; blink(); if (CB) { CB.o.visible = HA.o.visible = false; PA.clear(); TR.clear(); } says.clear(); for (const e of tagE.values()) e.remove(); tagE.clear(); popsE.replaceChildren(); ui.vis(leadE, false); finder(false); document.body.classList.remove('fkend', 'fkpeek'); }
   function open(S) { const m = S.m; wipe(); V = S; D = clone(m); D.h = Object.fromEntries(m.order.map(p => [p, []])); D.gd = []; D.dr = null; D.sum = null; D.open = null; skinOf(S.cfg); hall.dress(S); sentSeq = ahead = -1; endAt = 0; lastTurn = ''; form = ''; fit(); ui.end(null); summary(false); dirty = true; }
   const skinOf = c => PX.use('fark', c.fb);
   function settle(S) {
@@ -9453,6 +9545,7 @@ const fark = (() => {
   function state(S, info) {
     if (info.fresh || !V || !V.m || V.m.seed !== S.m.seed || V.m.game !== S.m.game) { queue = [{ set: 1, S, fresh: true }]; cur = null; hall.ended = false; return; }
     const w = [cur, ...queue].find(i => i && i.wait && !i.S0), p = info.prev; if (!info.a && !info.u && quiet() && JSON.stringify(S.m) === shown) { V = S; dirty = true; return; }
+    if (!V.m.order.includes(ME) && S.m.order.includes(ME)) { queue.push({ set: 1, S, came: 1 }); return; }
     if (info.a && w && info.a.s === w.a.s) { w.S0 = S; return; } if (info.a && info.a.s === ahead) { queue.push({ set: 1, S }); return; }
     if ((info.a || info.u) && p && p.m && p.m.seed === S.m.seed) { const r = info.res || (info.a ? applyAct(p, info.by || p.m.who, info.a) : applyPower(p, info.u.by, info.u.id, info.u.p)); if (r) { queue.push({ S: { ...S }, S0: S, ev: r.ev, a: info.a, u: info.u }); return; } }
     if (w && S.m.seq <= w.a.s) return; queue.push({ set: 1, S });
@@ -9469,7 +9562,7 @@ const fark = (() => {
   let sizeK = ''; function refresh() { const k = [innerWidth, innerHeight, camNow].join(); if (k === sizeK && G.cam.still) return; sizeK = k; if (!drag) for (const p of P.values()) if (p.g && !p.fl && !p.pv) { const g = where(p.id); if (g) p.g = g; } dirty = true; }
   function update(dt, real) {
     if (!on || (!V && !queue.length)) { if (G) G.draw.clear(); if (D && D.pv) for (const p of P.values()) p.em = 1; return; } if (real > 1.5 && queue.length + (cur ? 1 : 0) > 0) { const l = [cur, ...queue].filter(Boolean), z = l[l.length - 1]; if (z.S0 || z.set) { cur = null; queue = []; if (z.fresh) open(z.S); P.clear(); clap = null; CB.o.visible = false; settle(z.S0 || z.S); } }
-    for (const l of soon.splice(0)) { l.t -= dt; if (l.t > 0) soon.push(l); else l.f(); } advance(dt); fit(); refresh(); const lit = myTurn() ? new Set(targets().map(q => q.key)) : null;
+    for (const l of soon.splice(0)) { l.t -= dt; if (l.t > 0) soon.push(l); else l.f(); } advance(dt); if (lore && quiet()) recall(); fit(); refresh(); const lit = myTurn() ? new Set(targets().map(q => q.key)) : null;
     for (const p of [...P.values()]) { p.key = lit && lit.has('c' + p.id) ? 'c' + p.id : null; const eg = p.g ? (p.key && p.key === over ? 0.5 : p.key && p.key === sel ? 0.42 : p.fl && p.fl[0] && p.fl[0].g ? p.fl[0].g.em || 0 : p.g.em || 0) : 0; p.em = Math.abs(p.em - eg) < 0.004 ? eg : lerp(p.em, eg, 1 - Math.exp(-dt * 11)); step(p, dt); }
     for (const e of eyes) e.t += dt; board(dt); PA.update(dt); TR.update(dt); beam(dt); G.draw.clear(); if (D && !D.pv) marks(dt); seats(); tagRow(); label(); picker(); if (endAt && performance.now() > endAt) { endAt = 0; tags(); ui.end(endInfo); } view();
   }
@@ -9647,7 +9740,7 @@ const tram = (() => {
     dig(e) { D.fx.dig = [...(D.fx.dig || []), [e.c, e.by]]; sfx.build(1, trAt(e.c)[0]); shine(e.c, 2); say(e.by, 'كسّر شارع ' + names(e.c)); }, gift(e) { say(e.by, 'كسب كارت'); sfx.orb(); },
     round(e, m) { if (e.how === 'time') tally(m); },
   };
-  const take = m => ({ order: m.order.slice(), at: { ...m.at }, cash: { ...m.cash }, own: m.own.slice(), lv: m.lv.slice(), jl: { ...m.jl }, out: { ...m.out }, pot: m.pot, up: m.up, sale: m.sale ? { i: m.sale.i, n: m.sale.l.length, c: m.sale.c, v: m.sale.v, by: m.sale.by, no: { ...m.sale.no }, of: m.sale.of, k: m.sale.n } : null, fx: clone({ dig: m.fx.dig || [], boom: m.fx.boom || '', sh: m.fx.sh || {} }), tp: V.cfg.tp, show: D && D.show ? D.show : { ...m.cash } });
+  const take = m => ({ order: m.order.slice(), at: { ...m.at }, cash: { ...m.cash }, own: m.own.slice(), lv: m.lv.slice(), jl: { ...m.jl }, out: { ...m.out }, pot: m.pot, up: m.up, sale: m.sale ? { i: m.sale.i, n: m.sale.l.length, c: m.sale.c, v: m.sale.v, by: m.sale.by, no: { ...m.sale.no }, of: m.sale.of, k: m.sale.n } : null, fx: clone({ dig: m.fx.dig || [], boom: m.fx.boom || '', sh: m.fx.sh || {} }), tp: V.cfg.tp, /* a chair can have another number than a moment ago */ show: Object.fromEntries(m.order.map(p => [p, D && D.show && Number.isFinite(D.show[p]) ? D.show[p] : m.cash[p]])) });
 
   /* ---------- the end of a quick match: everything everybody owns is laid out and counted ---------- */
   function tally(m) {
@@ -9834,7 +9927,7 @@ const tram = (() => {
     const m = V.m, id = m.order[m.win], mine = room.mine(id), col = SEATCOL[m.win]; hall.ended = true; document.title = 'بين الجيمات'; ui.hint(''); ui.cards([], null, false, null); closeTrade(); mine || !playing() ? sfx.win() : sfx.lose(); G.turn(col); ui.banner('ملك الترماي!', col);
     const q = man(id), y = q.y; go(1.6, k => { q.y = y + 0.05 * Math.abs(Math.sin(k * Math.PI * 4)) * (1 - k); q.turn = faceOf(m.at[id]) + ease(k) * TAU * 2; q.light = 0.35 * (1 - k); }, () => { q.y = y; q.light = 0; }); for (let i = 0; i < 5; i++) later(0.1 + i * 0.22, () => G.burst((Math.random() - 0.5) * 0.6, (Math.random() - 0.5) * 0.5, 0.2, i % 2 ? '#ffd76a' : col, 44, 1.2, { life: 1.5, g: 1.4, size: 0.014 }));
     bills.shower(on, G.quality > 0, counter());
-    const next = V.pl.find(p => p.t < 0 && p.on), l = m.order.map((p, i) => i).filter(i => i !== m.win).sort((a, b) => m.res.sum[b] - m.res.sum[a] || (m.out[m.order[b]] || 0) - (m.out[m.order[a]] || 0)); endInfo = { c: col, title: nameOf(id) + ' كسب', sub: '', rows: [m.win, ...l].map(i => [nameOf(m.order[i]), m.out[m.order[i]] ? 'فلّس' : String(m.res.sum[i]), SEATCOL[i]]), back: room.offline ? 'القايمة' : 'ارجع للأوضة', next: next && !room.offline ? 'الدور على ' + next.n : '' }; endAt = performance.now() + 1900; dirty = true;
+    const l = m.order.map((p, i) => i).filter(i => i !== m.win).sort((a, b) => m.res.sum[b] - m.res.sum[a] || (m.out[m.order[b]] || 0) - (m.out[m.order[a]] || 0)); endInfo = { c: col, title: nameOf(id) + ' كسب', sub: '', rows: [m.win, ...l].map(i => [nameOf(m.order[i]), m.out[m.order[i]] ? 'فلّس' : String(m.res.sum[i]), SEATCOL[i]]), back: room.offline ? 'القايمة' : 'ارجع للأوضة' }; endAt = performance.now() + 1900; dirty = true;
   }
 
   /* ---------- the picture behind the menu: a match in full swing, on the board that so many would play on ---------- */
@@ -9881,10 +9974,10 @@ const tram = (() => {
 const fz = (() => {
   const TOOTH = TAU / 22, NTH = ['', 'الأول', 'التاني', 'التالت', 'الرابع'], CANDLE = '<path d="M8 21V10.500a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1V21z"/><path class="f" d="M12 2c1.700 1.700 2.300 2.700 2.300 3.800a2.300 2.300 0 0 1-4.600 0C9.700 4.700 10.300 3.700 12 2z"/>', PUSH = '<path d="M7 11.500V6a1.500 1.500 0 0 1 3 0v4.500"/><path d="M10 10V4.500a1.500 1.500 0 0 1 3 0V10"/><path d="M13 10.500V6a1.500 1.500 0 0 1 3 0v6"/><path d="M16 9.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.500a6 6 0 0 1-4.700-2.300L3.600 14.500a1.500 1.500 0 0 1 2.300-1.900L7 13.800"/>', HAT = '<path d="M7 16V7.500C7 6 9 5 12 5s5 1 5 2.500V16"/><path d="M2.500 16.500C4 18.500 8 19 12 19s8-.500 9.500-2.500c-1-.900-2.700-1-4.500-.700-3.300.600-6.700.600-10 0-1.800-.300-3.500-.200-4.500.700z"/>';
   const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]), soft = t => t * t * (3 - 2 * t), out = t => 1 - (1 - t) ** 3, near = d => d - TAU * Math.round(d / TAU), wild = n => { const h = Math.sin(n * 127.1) * 43758.5453; return h - Math.floor(h); }, now = () => performance.now();
-  let G = null, st = null, X = null, V = null, on = false, want = false, ready = 0, queue = [], cur = null, soon = [], tw = [], mode = null, sentSeq = -1, ahead = -1, sentAt = 0, pushed = '', lastTurn = '', dirty = true, endAt = 0, endInfo = null, tickS = 0, camNow = store.get('fzcam', 'seat'), T = 0, goal = { room: 1, key: 1, v: 6 }, L = { room: 1, key: 1 }, dark = null, burn = null, tooth = 0, hushAt = 0, fogK = 0, foggy = false, tipFor = null, actK = '', sizeK = '', frameK = '', hold = 0, kick = 0, shakeT = 0, known = '', aimed = '', cine = 0, pv = null, words = [], dead = false;
+  let G = null, st = null, X = null, V = null, on = false, want = false, ready = 0, queue = [], cur = null, soon = [], tw = [], mode = null, sentSeq = -1, ahead = -1, sentAt = 0, pushed = '', lastTurn = '', dirty = true, corner = 0, endAt = 0, endInfo = null, tickS = 0, camNow = store.get('fzcam', 'seat'), T = 0, goal = { room: 1, key: 1, v: 6 }, L = { room: 1, key: 1 }, dark = null, burn = null, tooth = 0, hushAt = 0, fogK = 0, foggy = false, tipFor = null, actK = '', sizeK = '', frameK = '', hold = 0, kick = 0, shakeT = 0, known = '', aimed = '', cine = 0, pv = null, words = [], dead = false;
   const later = (t, f) => soon.push({ t, f }), go = (dur, run, end, wait = 0) => { tw.push({ t: -wait / dur, dur, run, end }); };
   const tall = () => innerWidth / innerHeight < 0.95, slim = () => innerHeight < 440 || innerWidth < 560;
-  const live = () => !!(V && V.m && V.m.win < 0), iPlay = () => !!(V && V.m && V.m.order.includes(ME)), mine = id => id === ME && iPlay(), quiet = () => !cur && !queue.length, up = id => V.m.hp[id] > 0, ghost = () => iPlay() && (dead || !up(ME)) && live(), ring = () => { const l = V ? V.m.order : [], i = Math.max(0, l.indexOf(ME)); return [...l.slice(i), ...l.slice(0, i)]; };
+  const live = () => !!(V && V.m && V.m.win < 0), iPlay = () => !!(V && V.m && V.m.order.includes(ME)), mine = id => id === ME && iPlay(), quiet = () => !cur && !queue.length, up = id => V.m.hp[id] > 0, ghost = () => iPlay() && (dead || !up(ME)) && live(), ring = () => { const l = V ? V.m.order : [], m = l.indexOf(ME), i = m < 0 ? Math.max(0, l.indexOf(room.eye)) : m; return [...l.slice(i), ...l.slice(0, i)]; };
   const nameOf = id => { const f = S => S && S.pl.find(q => q.id === id), p = f(room.S) || f(V); return p ? p.n : 'لاعب'; }, col = id => SEATCOL[(V || room.S).m.order.indexOf(id)] || '#b3281a', secs = e => evMs(V.m, [e]) / 1000, man = id => st.men.get(id) || {}, angle = id => man(id).a || 0, side = id => Math.sin(angle(id));
   const myTurn = () => !!(on && live() && quiet() && !V.m.fire && !V.m.stop && V.m.who === ME && iPlay() && sentSeq !== V.m.seq && now() - sentAt > 900), eye = () => ghost() ? 'ghost' : camNow === 'high' ? 'ghost' : 'seat';
 
@@ -10141,8 +10234,8 @@ const fz = (() => {
         e.append(h('b', '', p.n || 'لاعب'), h('div', 'fzcn', ...(a ? c : [h('span', '', 'شبح')]), ...b, m.of > 1 && m.rw[id] ? h('i', 'rw', range(m.rw[id]).map(() => '●').join('')) : null, absent(p) ? h('em', '', absent(p)) : null)); e.setAttribute('aria-label', `${p.n || 'لاعب'}، ${a ? `${m.hp[id]} شمعات من ${m.mx}${m.ps[id] ? '، ومعاه زقّة' : ''}` : 'شبح'}`); if (hot) { e.type = 'button'; if (!mode) e.setAttribute('aria-label', 'لف المدفع على ' + (p.n || 'لاعب')); e.addEventListener('click', () => { sfx.start(); pick(id); }); } return e;
       })); things();
     }
-    const W = innerWidth, H = innerHeight, l = [...box.children], ms = V.cfg.clock && live() && quiet() && !m.fire && !m.stop ? room.left() : null; for (const e of l) if (!e.bw) { e.bw = e.offsetWidth / 2; e.bh = e.offsetHeight / 2; }
-    const put = []; for (const e of l) { const id = e.dataset.id; let x, y; if (!man(id).k) { x = tall() ? W - e.bw - 8 : W - e.bw - 14; y = H - e.bh - (tall() ? foot() - e.bh * 2 - 6 : slim() ? 7 : 16); /* above the buttons where they need the corner themselves */ const f = $('fza').getBoundingClientRect(); if (f.width && !cine && f.right > x - e.bw - 5 && f.top < y + e.bh + 4) y = Math.max(e.bh + 5, f.top - e.bh - 6); } else { const o = st.over(id); if (!o) continue; x = clamp(o[0], e.bw + 5, W - e.bw - 5); y = clamp(o[1] - e.bh, e.bh + (tall() ? 50 : 5), H - e.bh - 60); for (const q of put) if (man(q.id).k && Math.abs(q.x - x) < q.w + e.bw + 4 && Math.abs(q.y - y) < q.h + e.bh + 2) { if (q.y - q.h - e.bh * 2 - 3 > 4) y = q.y - q.h - e.bh - 3; else x = x > q.x ? Math.min(W - e.bw - 4, q.x + q.w + e.bw + 5) : Math.max(e.bw + 4, q.x - q.w - e.bw - 5); } } put.push({ id, x, y, w: e.bw, h: e.bh }); const tf = `translate(${Math.round(x - e.bw)}px,${Math.round(y - e.bh)}px)`; if (tf !== e.tf) e.tf = e.style.transform = tf; if (id === m.who) { const v = ms === null ? 1 : Math.ceil(clamp(ms / (V.cfg.clock * 1000), 0, 1) * 100) / 100; if (v !== e.tv) { e.tv = v; e.style.setProperty('--t', v); } } }
+    const W = innerWidth, H = innerHeight, l = [...box.children], ms = V.cfg.clock && live() && quiet() && !m.fire && !m.stop ? room.left() : null; for (const e of l) if (!e.bw) { e.bw = e.offsetWidth / 2; e.bh = e.offsetHeight / 2; corner = $('tools').offsetLeft + $('tools').offsetWidth + 5; }
+    const put = []; for (const e of l) { const id = e.dataset.id; let x, y; if (!man(id).k) { x = tall() ? W - e.bw - 8 : W - e.bw - 14; y = H - e.bh - (tall() ? foot() - e.bh * 2 - 6 : slim() ? 7 : 16); /* above the buttons where they need the corner themselves */ const f = $(iPlay() ? 'fza' : 'eye').getBoundingClientRect(); if (f.width && !cine && f.right > x - e.bw - 5 && f.top < y + e.bh + 4) y = Math.max(e.bh + 5, f.top - e.bh - 6); } else { const o = st.over(id); if (!o) continue; x = clamp(o[0], e.bw + 5, W - e.bw - 5); y = clamp(o[1] - e.bh, e.bh + (tall() ? 50 : 5), H - e.bh - 60); for (const q of put) if (man(q.id).k && Math.abs(q.x - x) < q.w + e.bw + 4 && Math.abs(q.y - y) < q.h + e.bh + 2) { if (q.y - q.h - e.bh * 2 - 3 > (tall() && x - e.bw < corner ? 50 : 4)) y = q.y - q.h - e.bh - 3; else x = x > q.x ? Math.min(W - e.bw - 4, q.x + q.w + e.bw + 5) : Math.max(e.bw + 4, q.x - q.w - e.bw - 5); } } put.push({ id, x, y, w: e.bw, h: e.bh }); const tf = `translate(${Math.round(x - e.bw)}px,${Math.round(y - e.bh)}px)`; if (tf !== e.tf) e.tf = e.style.transform = tf; if (id === m.who) { const v = ms === null ? 1 : Math.ceil(clamp(ms / (V.cfg.clock * 1000), 0, 1) * 100) / 100; if (v !== e.tv) { e.tv = v; e.style.setProperty('--t', v); } } }
     if (ms !== null && mine(m.who) && ms < 5200) { const s = Math.ceil(ms / 1000); if (s !== tickS) { tickS = s; sfx.tick(); } }
   }
   const foot = () => tall() ? 176 : slim() ? 52 : 76;
@@ -10168,7 +10261,7 @@ const fz = (() => {
 
   function finish() {
     const m = V.m, id = m.order[m.win], me = mine(id); hall.ended = true; document.title = 'بين الجيمات'; ui.hint(''); me || !iPlay() ? sfx.win() : sfx.lose(); veil(1, '#fff6dc'); cinema(true); go(0.9, k => veil(1 - k, '#fff6dc'), () => veil(0)); lite(0.8, 0.9, 3);
-    const next = V.pl.find(p => p.t < 0 && p.on), l = m.of > 1 ? m.order.slice().sort((a, b) => (b === id) - (a === id) || (m.rw[b] || 0) - (m.rw[a] || 0)) : [id, ...m.fell.slice().reverse()], R = n => n === 1 ? 'راوند' : n === 2 ? 'راوندين' : n ? `${n} راوندات` : 'ولا راوند'; endInfo = { c: col(id), title: nameOf(id) + ' كسب', sub: 'خرج من الباب، ومعاه برنيطة الديلر لحد الجيم الجاي.', rows: l.map((p, i) => [nameOf(p), m.of > 1 ? R(m.rw[p] || 0) : i ? NTH[i + 1] : m.hp[p] === 1 ? 'فاضله شمعة' : m.hp[p] === 2 ? 'فاضله شمعتين' : `فاضله ${m.hp[p]} شمعات`, col(p)]), back: room.offline ? 'القايمة' : 'ارجع للأوضة', next: next && !room.offline ? 'الدور على ' + next.n : '' }; endAt = now() + 500; dirty = true;
+    const l = m.of > 1 ? m.order.slice().sort((a, b) => (b === id) - (a === id) || (m.rw[b] || 0) - (m.rw[a] || 0)) : [id, ...m.fell.slice().reverse()], R = n => n === 1 ? 'راوند' : n === 2 ? 'راوندين' : n ? `${n} راوندات` : 'ولا راوند'; endInfo = { c: col(id), title: nameOf(id) + ' كسب', sub: 'خرج من الباب، ومعاه برنيطة الديلر لحد الجيم الجاي.', rows: l.map((p, i) => [nameOf(p), m.of > 1 ? R(m.rw[p] || 0) : i ? NTH[i + 1] : m.hp[p] === 1 ? 'فاضله شمعة' : m.hp[p] === 2 ? 'فاضله شمعتين' : `فاضله ${m.hp[p]} شمعات`, col(p)]), back: room.offline ? 'القايمة' : 'ارجع للأوضة' }; endAt = now() + 500; dirty = true;
   }
 
   /* ---------- the picture behind the menu ---------- */
@@ -10226,11 +10319,14 @@ const hall = (() => {
   function scenery() { let c = room.S ? room.S.cfg : fair(cfg); seen = lookKey(c); if (screen !== 'style') peeked = null; if (peeked && peeked[0] !== 'cue') c = { ...c, [peeked[0]]: peeked[1] }; if (!G) return; if (shown !== c.game) { if (shown) G.cut(); shown = c.game; } const cue = inPool(c) && tab === 'cue' && screen === 'style'; dress({ cfg: cue ? { ...c, sh: 'rect' } : c }); if (inPool(c)) { for (const X of ON) X.reset(); only(null); cue ? game.showCue(peeked ? peeked[1] : myCue()) : game.show(c); } else { for (const X of ALL) X.reset(); const C = screenOf(c.game); C.preview(c, inTram(c) ? lineOf({ cfg: c }) : undefined); only(C); G.turn(-1); } }
   function go(s) {
     const was = screen; screen = s; ui.screen(s); if (s !== 'game') { active = null; document.title = 'بين الجيمات'; hall.ended = false; } const now = s === 'game' ? active : null; /* two games share a corner of the page: the one that leaves tidies up first */ for (const X of ALL) if (X !== now) X.on = false; if (now) now.on = true; ui.gameKind(s === 'game' ? kindOf(active) : '', room.S && room.S.cfg.game);
-    if (s !== 'game') { scenery(); if (was === 'game' && G) G.cam.first = false; if (!G) requestAnimationFrame(ui.clear); } if (s === 'lobby') { ui.net(room.up, room.kind); if (room.S) ui.lobby(room.S); } if (s === 'menu') { pals.draw(); home.look(true); } ui.isme();
+    if (s !== 'game') { scenery(); if (was === 'game' && G) G.cam.first = false; if (!G) requestAnimationFrame(ui.clear); } if (s === 'lobby') { ui.net(room.up, room.kind); if (room.S) ui.lobby(room.S); } if (s === 'menu') { pals.draw(); home.look(true); } ui.isme(); seats.draw();
   }
+  const sits = S => !!S && S.pl.some(p => p.id === ME && p.t >= 0);
   room.on.state = (S, info) => {
+    /* my chair is another one now: the board of chess is turned round, and everybody else's place with it */
+    if (info.prev && info.prev.m && S.m && S.m.game === 'chess' && info.prev.m.seed === S.m.seed && sits(info.prev) !== sits(S)) info = { ...info, fresh: 1 };
     loop.wake(); book.note(S); home.played(S); show(S, info); ui.afk(); if (!$('sheet').hidden) ui.people();
-    if (info.gone) ui.toast(info.gone + ' خرج'); if (info.back && info.back !== ME) { const p = room.pl(info.back); if (p) ui.toast(p.n + ' رجع'); }
+    if (info.gone && !seats.asks(S)) ui.toast(info.gone + ' خرج', seats.left(S), 3400); seats.news(S, info); seats.draw(); if (info.back && info.back !== ME) { const p = room.pl(info.back); if (p) ui.toast(p.n + ' رجع'); }
     if (info.out) { const p = room.pl(info.out.id); ui.red(info.out.n); ui.toast(info.out.n + ' اتشال من الأوضة', [p && S.m && S.m.win < 0 ? 'الكمبيوتر بيلعب مكانه لحد ما يرجع.' : '', info.prev && info.prev.host !== ME && S.host === ME ? 'انت الهوست دلوقتي.' : ''].filter(Boolean).join(' '), 3600); }
   };
   room.on.stir = () => ui.afk();
@@ -10290,7 +10386,7 @@ const pals = (() => {
   }
   const many = (n, one, two, few, lot) => n === 1 ? one : n === 2 ? two : n + ' ' + (n % 100 > 2 && n % 100 < 11 ? few : lot);
   const ago = t => { const m = Math.max(0, Date.now() - t) / 6e4, H = m / 60, d = H / 24; return m < 3 ? 'من شوية' : m < 55 ? 'من ' + many(Math.round(m), 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : H < 22 ? 'من ' + many(Math.max(1, Math.round(H)), 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : d < 1.6 ? 'امبارح' : d < 40 ? 'من ' + many(Math.round(d), 'يوم', 'يومين', 'أيام', 'يوم') : 'من ' + many(Math.round(d / 30), 'شهر', 'شهرين', 'شهور', 'شهر'); };
-  const where = a => !a ? '' : a.s === 'menu' || !GNAME[a.g] ? 'في القايمة' : (a.s === 'room' ? 'في أوضة ' : 'بيلعب ') + GNAME[a.g], day = t => new Date(t).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
+  const where = a => !a ? '' : a.s === 'menu' || !GNAME[a.g] ? 'في القايمة' : (a.s === 'room' ? 'في أوضة ' : a.s === 'watch' ? 'بيتفرج على ' : 'بيلعب ') + GNAME[a.g], day = t => new Date(t).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
   const until = t => t === -1 ? 'الأكونت واقف.' : `الأكونت واقف لحد ${day(t)}.`, span = s => s < 90 ? 'دقيقة' : s < 3600 ? many(Math.ceil(s / 60), 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : many(Math.ceil(s / 3600), 'ساعة', 'ساعتين', 'ساعات', 'ساعة');
   /* what the server answered, in words that say what to do */
   const WHY = {
@@ -10321,14 +10417,25 @@ const pals = (() => {
   /* ---- inviting ---- */
   const asked = new Map(), waiting = id => performance.now() - (asked.get(id) ?? -1e9) < 30000;
   async function invite(p) {
-    if (waiting(p.id)) return; asked.set(p.id, performance.now()); draw(); const no = t => { asked.delete(p.id); ui.toast(t, '', 3600); draw(); };
+    if (waiting(p.id)) return; if (offTable() && !sureOf('i' + p.id)) return; asked.set(p.id, performance.now()); draw(); const no = t => { asked.delete(p.id); ui.toast(t, '', 3600); draw(); };
+    /* a match against the computer goes on as it is, and he comes in to it */
+    if (room.mayAir && await room.air()) { setHash(room.code); linkView(''); }
     /* nobody has opened a room yet: this opens one for the game that is chosen */
     if (!room.S || room.offline) { if (home.shut(hall.cfg.game)) return no(GNAME[hall.cfg.game] + ' مقفولة دلوقتي. اختار لعبة تانية.'); sheet(false); await openRoom(null); if (!room.S || room.offline) { asked.delete(p.id); return draw(); } }
-    const r = await home.call('inv', { id: p.id, r: room.code, g: room.S ? room.S.cfg.game : hall.cfg.game }); if (r.e) return no(r.e === 'away' ? p.n + ' قفل اللعبة خلاص.' : why(r)); ui.toast('الدعوة راحت لـ' + p.n, '', 2200); setTimeout(draw, 30200); draw();
+    const S = room.S, r = await home.call('inv', { id: p.id, r: room.code, g: S ? S.cfg.game : hall.cfg.game, ...(S && live() ? { w: S.pl.some(room.spare) || (S.cfg.game === 'pool' && S.pl.filter(q => q.t >= 0).length < SEATS.pool) ? 2 : 1 } : {}) }); if (r.e) return no(r.e === 'away' ? p.n + ' قفل اللعبة خلاص.' : why(r)); ui.toast('الدعوة راحت لـ' + p.n, '', 2200); setTimeout(draw, 30200); draw();
   }
   const inRoom = id => home.mates.has(id);
+  /* a match that only this device knows, between two people who share it, is over when I go anywhere else: that is asked first, on the same button */
+  let leaving = '', leaveT = 0; const sureOf = k => { if (leaving === k) { leaving = ''; clearTimeout(leaveT); return true; } leaving = k; clearTimeout(leaveT); leaveT = setTimeout(() => { leaving = ''; draw(); }, 5000); draw(); return false; }, offTable = () => room.offline && live() && !room.mayAir, playing = () => { const q = room.S && room.pl(ME); return live() && (room.offline || (!!q && q.t >= 0)); };
+  /* in to a friend, without being asked: his room if he has one. If he plays alone against the computer his page opens one first and calls me */
+  let wanted = null; const look = p => { if (inRoom(p.id) || !p.at || p.at.s === 'menu') return null; const sure = leaving === 's' + p.id, b = press('act' + (sure ? ' sure' : ''), sure ? 'هتسيب الجيم؟' : p.at.s === 'room' ? 'ادخل' : 'اتفرج', () => see(p)); b.setAttribute('aria-label', (p.at.s === 'room' ? 'ادخل عند ' : 'اتفرج على ') + p.n); return b; };
+  async function see(p) {
+    if (playing() && !sureOf('s' + p.id)) return; /* his page can be quicker than the answer to my question: I wait for it from now on */ const my = wanted = { id: p.id, till: performance.now() + 9000 }, r = await home.call('see', { id: p.id }); if (wanted !== my) return; if (r.e || r.r) wanted = null; if (r.e) { ui.toast(r.e === 'away' ? p.n + ' قفل اللعبة خلاص.' : r.e === 'idle' ? p.n + ' رجع القايمة.' : why(r), '', 3600); return; } if (r.r) return into(r.r);
+    ui.toast('لحظة، بندخل عند ' + p.n, '', 3000); setTimeout(() => { if (wanted === my) { wanted = null; ui.toast(p.n + ' مش بيرد دلوقتي', 'ابعتله يعزمك.', 3600); } }, 9000);
+  }
+  home.see = async f => { if (!f || typeof f.id !== 'string' || !home.V.pals.some(p => p.id === f.id)) return; if (room.mayAir && await room.air()) { setHash(room.code); linkView(''); } if (room.S && !room.offline && room.code) home.call('inv', { id: f.id, r: room.code, g: room.S.cfg.game, w: 1 }); else home.call('ans', { id: f.id, ok: 0 }); };
   /* one button for a friend who is here, wherever he is listed */
-  const call = p => { const w = waiting(p.id), b = press(w ? 'alt' : 'act', inRoom(p.id) ? 'معاك' : w ? 'اتبعتت' : 'اعزمه', () => invite(p)); b.disabled = w || inRoom(p.id); if (b.disabled) b.className = 'alt'; return b; };
+  const call = p => { const w = waiting(p.id), sure = leaving === 'i' + p.id, two = !inRoom(p.id) && p.at && p.at.s !== 'menu', b = press(sure ? 'act sure' : w || two ? 'alt' : 'act', inRoom(p.id) ? 'معاك' : w ? 'اتبعتت' : sure ? 'هتسيب الجيم؟' : 'اعزمه', () => invite(p)); b.disabled = w || inRoom(p.id); if (b.disabled) b.className = 'alt'; return b; };
   /* in the room: friends who are here and not in it yet */
   function row() {
     const box = $('askin'), S = room.S, l = S && !S.m && !room.offline && home.up ? home.V.pals.filter(p => p.at && !inRoom(p.id)).sort(byName) : [], was = box.hidden, k = JSON.stringify(l.map(p => [p.id, p.n, p.c, p.p, p.l, waiting(p.id)])); vis(box, l.length > 0); if (was !== box.hidden) ui.turns++; if (box.dataset.k === k) return; box.dataset.k = k;
@@ -10347,18 +10454,24 @@ const pals = (() => {
   let cards = [], sure = false, cardT = 0, titled = ''; const live = () => !!(room.S && room.S.m && room.S.m.win < 0);
   /* the short messages stand below the card as long as it is there */
   const low = () => { const n = $('notes'), e = $('inv'), d = e.hidden ? 0 : e.offsetTop + e.offsetHeight + 8 - n.offsetTop; n.style.translate = d > 0 ? `0 ${d}px` : ''; }; addEventListener('resize', low);
+  const calls = c => c.w === 1 ? `${c.f.n} بيعزمك تتفرج على ${GNAME[c.g]}` : c.w === 2 ? `${c.f.n} بيعزمك تكمّل معاه ${GNAME[c.g]}` : `${c.f.n} بيعزمك على ${GNAME[c.g]}`;
+  /* what somebody at this table asks comes before an invitation from outside. It is smaller: there is a game under it */
+  function inside_(e, q, t) {
+    clearTimeout(cardT); cardT = setTimeout(knock, q.till - t + 50); if (q.fresh) { sfx.knock(); loop.wake(); if (document.hidden) document.title = titled = q.text; } vis(e, true); if (e.dataset.k === q.k) return; e.dataset.k = q.k; e.classList.add('mini'); e.classList.remove('still'); const bar = h('i', 't'); bar.style.animationDuration = q.ms + 'ms'; bar.style.animationDelay = `${Math.round(q.till - t - q.ms)}ms`;
+    e.replaceChildren(h('p', '', tok(q.tok), h('span', '', q.text, q.sub ? h('small', '', q.sub) : null)), h('div', 'row', press('act', ...q.yes), press('alt', ...q.no)), bar); low();
+  }
   function knock() {
-    const e = $('inv'), t = performance.now(); cards = cards.filter(c => t < c.till); const c = cards[0]; clearTimeout(cardT); vis(e, !!c); if (titled && document.title === titled) document.title = 'بين الجيمات'; titled = ''; if (!c) { e.dataset.k = ''; sure = false; low(); return; } cardT = setTimeout(knock, c.till - t + 50); if (document.hidden) document.title = titled = `${c.f.n} بيعزمك على ${GNAME[c.g]}`;
+    const e = $('inv'), t = performance.now(), q = seats.card(t); if (q) return inside_(e, q, t); if (e.classList.contains('mini')) { e.classList.remove('mini'); e.dataset.k = ''; } cards = cards.filter(c => t < c.till); const c = cards[0]; clearTimeout(cardT); vis(e, !!c); if (titled && document.title === titled) document.title = 'بين الجيمات'; titled = ''; if (!c) { e.dataset.k = ''; sure = false; low(); return; } cardT = setTimeout(knock, c.till - t + 50); if (document.hidden) document.title = titled = calls(c);
     const k = [c.f.id, c.r, c.g, sure].join(); if (e.dataset.k === k) return; const same = (e.dataset.k || '').startsWith([c.f.id, c.r, c.g].join() + ','); e.dataset.k = k; const i = h('img', 'pic'), bar = h('i', 't'); i.alt = ''; i.src = PICS[c.g]; bar.style.animationDuration = CARD + 'ms'; bar.style.animationDelay = `${Math.round(c.till - t - CARD)}ms`; e.classList.toggle('still', same);
-    const go = press(sure ? 'act sure' : 'act', sure ? 'هتسيب الجيم؟' : 'ادخل', () => { if (live() && !sure) { sure = true; knock(); e.querySelector('.act').focus({ preventScroll: true }); return; } answer(c, true); }); e.replaceChildren(i, h('p', '', tok(c.f), h('span', '', `${c.f.n} بيعزمك على ${GNAME[c.g]}`)), h('div', 'row', go, press('alt', 'مش دلوقتي', () => answer(c, false))), bar); low();
+    const go = press(sure ? 'act sure' : 'act', sure ? 'هتسيب الجيم؟' : c.w === 1 ? 'اتفرج' : 'ادخل', () => { if (playing() && !sure) { sure = true; knock(); e.querySelector('.act').focus({ preventScroll: true }); return; } answer(c, true); }); e.replaceChildren(i, h('p', '', tok(c.f), h('span', '', calls(c))), h('div', 'row', go, press('alt', 'مش دلوقتي', () => answer(c, false))), bar); low();
   }
   function answer(c, yes) {
-    cards = cards.filter(x => x !== c); sure = false; knock(); home.call('ans', { id: c.f.id, ok: yes ? 1 : 0 }); if (!yes) return; if (room.code === c.r && !room.offline) return;
-    sheet(false); account(null); level.close(); ui.sheet(false); ui.book(false); ui.end(null); if (room.S || room.code) leaveRoom(); setHash(c.r); linkView(c.r); openRoom(c.r);
+    cards = cards.filter(x => x !== c); sure = false; knock(); home.call('ans', { id: c.f.id, ok: yes ? 1 : 0 }); if (!yes) return; if (room.code === c.r && !room.offline) return; into(c.r);
   }
-  home.inv = m => { const f = m.f; if (win || !f || typeof f.id !== 'string' || !GNAME[m.g] || !/^[a-z0-9]{5}$/.test(m.r) || (room.code === m.r && !room.offline)) return; cards = [{ f: { ...f, n: cleanName(f.n) }, r: m.r, g: m.g, till: performance.now() + CARD }, ...cards.filter(c => c.f.id !== f.id)].slice(0, 3); sure = false; knock(); sfx.knock(); loop.wake(); };
+  function into(r) { sheet(false); account(null); level.close(); ui.sheet(false); ui.book(false); ui.end(null); if (room.S || room.code) leaveRoom(); setHash(r); linkView(r); openRoom(r); }
+  home.inv = m => { const f = m.f; if (win || !f || typeof f.id !== 'string' || !GNAME[m.g] || !/^[a-z0-9]{5}$/.test(m.r) || (room.code === m.r && !room.offline)) return; if (wanted && wanted.id === f.id && performance.now() < wanted.till) { wanted = null; into(m.r); return; } cards = [{ f: { ...f, n: cleanName(f.n) }, r: m.r, g: m.g, w: m.w === 1 || m.w === 2 ? m.w : 0, till: performance.now() + CARD }, ...cards.filter(c => c.f.id !== f.id)].slice(0, 3); sure = false; knock(); sfx.knock(); loop.wake(); };
   home.did = id => { cards = cards.filter(c => c.f.id !== id); knock(); }; document.addEventListener('visibilitychange', () => { if (!document.hidden && cards.length) knock(); });
-  home.ans = m => { const f = m.f || {}; asked.delete(f.id); ui.toast(m.ok ? cleanName(f.n) + ' داخل عليك' : cleanName(f.n) + ': مش دلوقتي', '', 3200); if (m.ok) sfx.join(); draw(); };
+  home.ans = m => { const f = m.f || {}; asked.delete(f.id); if (wanted && wanted.id === f.id && !m.ok) wanted = null; ui.toast(m.ok ? cleanName(f.n) + ' داخل عليك' : cleanName(f.n) + ': مش دلوقتي', '', 3200); if (m.ok) sfx.join(); draw(); };
   home.ask = a => { ui.toast(a.n + ' عايز يضيفك', hall.screen === 'menu' ? 'الطلب مستنيك في صحابك.' : 'هتلاقي الطلب في القايمة.', 4200); sfx.join(); };
   home.pal = p => { ui.toast(p.n + ' بقى صاحبك', '', 3200); sfx.join(); };
   home.left = (e, m) => { const T = { out: ['خرجت من الأكونت', 'ادخل تاني باسمك والباسورد.'], pass: ['الباسورد اتغيّر', 'ادخل تاني بالباسورد الجديد.'], stop: [until(m.until === undefined ? -1 : m.until), 'تقدر تلعب كضيف باللينك عادي.'], gone: ['الأكونت اتمسح', 'والسجل اللي كان عليه راح معاه.'] }[e]; if (T) ui.toast(T[0], T[1], 6000); if (!$('acc').hidden) account(null); sheet(false); };
@@ -10367,19 +10480,20 @@ const pals = (() => {
   let note = ['', false], dropping = false, dropT = 0, armed = '', sheetK = '';
   const say = (t, bad) => { note = [t, bad]; draw(); }, act = async (op, id) => { const r = await home.call(op, { id }); if (r.e) say(why(r), true); else draw(); return r; };
   function sheet(v) {
-    const e = $('pals'); if (v !== undefined) { const was = !e.hidden; vis(e, v && !!home.acc); if (v && !was) { note = ['', false]; dropping = false; armed = ''; sheetK = ''; $('palN').value = ''; if (!home.up) home.link(); } } if (e.hidden) return;
-    const V = home.V, here = V.pals.filter(p => p.at).sort(byName), gone = V.pals.filter(p => !p.at).sort((a, b) => b.seen - a.seen), up = home.up, k = JSON.stringify([V, up, note, dropping, armed, V.pals.map(p => waiting(p.id)), [...home.mates], book.rev, Math.floor(Date.now() / 6e4)]); if (k === sheetK && v === undefined) return; sheetK = k;
-    set($('palM'), note[0] || (!up ? AWAY : '')); $('palM').classList.toggle('bad', note[1] || (!up && !note[0])); vis($('palM'), !!$('palM').textContent);
+    const e = $('pals'), top = seats.rows(), acc = !!home.acc, play = hall.screen === 'game'; e.classList.toggle('atable', play); if (v !== undefined) { const was = !e.hidden; vis(e, v && (acc || !!top)); if (v && !was) { note = ['', false]; dropping = false; armed = leaving = ''; sheetK = ''; $('palN').value = ''; if (!home.up) home.link(); } } if (e.hidden) return; if (!acc && !top) { vis(e, false); return; }
+    const V = home.V, here = V.pals.filter(p => p.at && !(top && inRoom(p.id))).sort(byName), gone = V.pals.filter(p => !p.at).sort((a, b) => b.seen - a.seen), up = home.up, k = JSON.stringify([V, up, note, dropping, armed, V.pals.map(p => waiting(p.id)), [...home.mates], book.rev, Math.floor(Date.now() / 6e4), seats.rowsK(), leaving, play, acc]); if (k === sheetK && v === undefined) return; sheetK = k; vis($('palF'), acc && !play);
+    set($('palM'), note[0] || (acc && !up ? AWAY : '')); $('palM').classList.toggle('bad', note[1] || (!up && !note[0])); vis($('palM'), !!$('palM').textContent);
     const face = (p, cls, sub, his) => { const l = [tok(p, cls, true), h('div', '', h('b', '', h('span', '', p.n), cupOf(p)), sub ? h('small', '', ...[sub].flat()) : null)]; if (!his || !p.l) return l; const b = press('who', l, () => level.open(p)); b.setAttribute('aria-label', 'صفحة ' + p.n + '، ليفل ' + p.l); return [b]; }, line = (p, cls, sub, ...tail) => h('li', '', ...face(p, cls, sub, V.pals.includes(p)), ...tail), part = (cls, title, n, l) => l.length ? h('section', cls, h('h3', '', title, n ? h('b', 'bdg', String(n)) : null), h('ul', '', ...l)) : null;
     const rec = p => { const c = past(p.id); return c && c.w + c.l ? h('span', 'rec', `، كسبته ${c.w} وكسبك ${c.l}`) : ''; }, off = p => { const s = armed === p.id, b = press('kick' + (s ? ' sure' : ''), s ? 'شيله؟' : 'شيل', () => { if (!s) { armed = p.id; clearTimeout(dropT); dropT = setTimeout(() => { armed = ''; dropping = false; draw(); }, 9000); draw(); return; } armed = ''; act('drop', p.id); }); b.setAttribute('aria-label', (s ? 'متأكد؟ شيل ' : 'شيل ') + p.n + ' من صحابك'); return b; };
     const hand = $('palL').contains(document.activeElement);
     $('palL').replaceChildren(...[
+      ...(top || []), !acc && home.found && !['early', 'shut'].includes(home.now.mode) ? h('div', 'row guest', h('p', 'net', 'بأكونت تشوف مين من صحابك فاتح، وتعزمه من هنا.'), press('alt', 'اعمل أكونت', () => { sheet(false); enter(); })) : null,
       part('asks', 'عايزين يضيفوك', V.asks.length, V.asks.map(a => { const c = past(a.id); return line(a, '', a.mu.length ? 'صاحب ' + a.mu.join(' و') : c && c.all ? 'لعبتوا مع بعض قبل كده' : 'طلبه ' + ago(a.t), press('act', 'اقبل', () => act('yes', a.id)), press('alt', 'لأ', () => act('no', a.id))); })),
-      part('', 'فاتحين دلوقتي', 0, here.map(p => line(p, 'on', [where(p.at), rec(p)], dropping ? off(p) : call(p)))),
+      part('here_', 'فاتحين دلوقتي', 0, here.map(p => line(p, 'on', [where(p.at), rec(p)], ...(dropping ? [off(p)] : [look(p), call(p)].filter(Boolean))))),
       part('gone', 'مش هنا', 0, gone.map(p => dropping ? line(p, 'off', '', off(p)) : line(p, 'off', '', h('small', '', 'كان هنا ' + ago(p.seen))))),
       part('gone', 'لسه ماردوش', 0, V.sent.map(p => h('li', '', tok(p, 'off'), h('div', '', h('b', '', p.n)), press('link', 'رجّع الطلب', () => act('undo', p.id))))),
-      up && !V.pals.length && !V.asks.length ? h('p', 'net none', V.sent.length ? 'أول ما يقبلوا هتلاقيهم هنا.' : 'لسه مفيش حد هنا. اكتب فوق اسم أكونت صاحبك، أو ضيفه من الأوضة وانتوا بتلعبوا.') : null,
-    ].filter(Boolean)); vis($('palD'), V.pals.length > 0); set($('palD'), dropping ? 'خلاص' : 'شيل حد'); $('palD').setAttribute('aria-pressed', String(dropping)); if (v) $('palX').focus({ preventScroll: true }); else if (hand) { const b = $('palL').querySelector('.sure') || $('palL').querySelector('button:not(:disabled)') || $('palX'); b.focus({ preventScroll: true }); }
+      acc && up && !V.pals.length && !V.asks.length && !top ? h('p', 'net none', V.sent.length ? 'أول ما يقبلوا هتلاقيهم هنا.' : 'لسه مفيش حد هنا. اكتب فوق اسم أكونت صاحبك، أو ضيفه من الأوضة وانتوا بتلعبوا.') : null,
+    ].filter(Boolean)); vis($('palD'), V.pals.length > 0 && !play); set($('palD'), dropping ? 'خلاص' : 'شيل حد'); $('palD').setAttribute('aria-pressed', String(dropping)); if (v) $('palX').focus({ preventScroll: true }); else if (hand) { const b = $('palL').querySelector('.sure') || $('palL').querySelector('button:not(:disabled)') || $('palX'); b.focus({ preventScroll: true }); }
   }
   $('palF').addEventListener('submit', async e => { e.preventDefault(); sfx.start(); sfx.click(); const i = $('palN'), n = i.value.trim(), b = $('palF').querySelector('button'); if (!n) { i.focus(); return; } b.disabled = true; const r = await home.call('ask', { n }); b.disabled = false; if (r.e) say(why(r), true); else { i.value = ''; say(r.ok === 2 ? r.n + ' كان باعتلك طلب، وبقيتوا صحاب.' : 'الطلب راح لـ' + r.n + '.', false); } });
   $('palD').addEventListener('click', () => { sfx.click(); dropping = !dropping; armed = ''; draw(); }); $('palX').addEventListener('click', () => { sfx.click(); sheet(false); }); $('pals').addEventListener('click', e => { if (e.target === $('pals')) sheet(false); });
@@ -10454,10 +10568,100 @@ const pals = (() => {
   }
 
   /* everything here again, wherever it stands now */
-  function draw() { crew(); sheet(); word(); shutters(); account(); whose(); row(); level.draw(); if (hall.screen === 'lobby' && room.S && !room.S.m) ui.lobby(room.S); }
+  function draw() { crew(); seats.badge(); sheet(); word(); shutters(); account(); whose(); row(); level.draw(); if (hall.screen === 'lobby' && room.S && !room.S.m) ui.lobby(room.S); }
   /* on a chair, before the name: the level of whoever has an account; behind it the cup */
   const his = p => !home.acc && p.id === ME ? null : p.bot || room.offline ? null : p.id === ME ? home.face : home.who(p.id), lead = p => { const w = his(p); return w && w.l ? plate(w.l, TOKC[w.c] || TOKC[0]) : null; }, cup = p => cupOf(his(p));
-  home.news = draw; home.who_ = draw; const api = { tok, letter, many, lead, cup, sheet, account, add, row, spot, fit, draw, knock, invite, get open() { return ['pals', 'acc', 'mine'].some(k => !$(k).hidden); }, close() { if (!$('mine').hidden) return; account(null); sheet(false); } }; return api;
+  home.news = draw; home.who_ = draw; const api = { tok, press, letter, many, lead, cup, sheet, account, add, row, spot, fit, draw, knock, invite, get open() { return ['pals', 'acc', 'mine'].some(k => !$(k).hidden); }, close() { if (!$('mine').hidden) return; account(null); sheet(false); } }; return api;
+})();
+
+/* ============================================================
+   10d2) Chairs: who sits here and who watches, the way from one to the other, and the way out that leaves the others playing.
+   The room decides (50-room.js); this is what there is to see and to press. Names come from other people: they go in as text.
+   ============================================================ */
+const seats = (() => {
+  const { vis } = ui, { press } = pals, now = () => performance.now(), me = () => room.S && room.pl(ME), live = () => !!(room.S && room.S.m && room.S.m.win < 0 && hall.screen === 'game');
+  /* a match with others, and I only look on */
+  const watching = () => { const p = me(); return !!p && p.t < 0 && !room.offline && live(); }, pool = () => room.S.cfg.game === 'pool';
+  /* the chair that is offered first: one whose player has gone, then a computer's */
+  const free = () => room.S.pl.filter(p => room.spare(p)).sort((a, b) => !!a.bot - !!b.bot), sideFor = () => { const [a, b] = [0, 1].map(t => teamList(room.S, t).length); return !pool() || a + b >= SEATS.pool || Math.min(a, b) >= TEAM_MAX ? -1 : a <= b ? 0 : 1; };
+  const sent = () => (room.S.bid || []).find(x => x.f === ME), nameOf = id => { const p = room.pl(id); return p ? p.n : 'لاعب'; };
+
+  /* ---- what was asked and said ---- */
+  let asked = null, tried = null; const no = new Map(), cold = id => now() - (no.get(id) ?? -1e9) < 30000;
+  const sit = p => { tried = { id: p.id, n: p.n, at: now() }; room.sit(p.id); }, want = p => { asked = { id: p.id, n: p.n, at: now() }; room.want(p.id); };
+
+  /* ---- the sign of somebody who watches, with one button that says what it does ---- */
+  let signK = '';
+  function sign() {
+    const e = $('eye'), on = watching(), q = on && room.swaps ? free()[0] : null, w = on && sent(), s = on && room.swaps && !q ? sideFor() : -1, k = on ? JSON.stringify([q && [q.id, q.n], w && w.t, s, room.swaps]) : ''; if (k === signK) return; signK = k; document.body.classList.toggle('looker', on); vis(e, on); if (!on) return;
+    const b = !room.swaps ? null : q ? press('act gold', 'العب مكان ' + q.n, () => sit(q)) : s >= 0 ? press('act gold', 'انزل مع ' + TNAME[s], () => room.team(s)) : w ? press('act thin', 'مستني ' + nameOf(w.t), () => pals.sheet(true)) : press('act', 'عايز ألعب', () => pals.sheet(true)); e.replaceChildren(h('span', '', svg(IC.peek), 'بتتفرج'), ...(b ? [b] : []));
+  }
+
+  /* ---- what somebody asks me, as a small card on top ----
+     He wants my chair, he gives me his, or a chair has just become free. A press that was meant for the table does not answer it */
+  const seen = new Map(), done = new Set();
+  function card(t) {
+    if (!room.swaps || !live()) { seen.clear(); done.clear(); return null; } const S = room.S, p = me(), l = []; if (!p) return null;
+    for (const x of S.bid || []) if (x.t === ME) l.push({ k: 'b' + x.n, id: x.f, g: x.g });
+    if (p.t < 0 && !p.w) { const q = free()[0]; if (q) l.push({ k: 's' + q.id, id: q.id, s: 1, bot: q.bot }); }
+    for (const k of [...done, ...seen.keys()]) if (!l.some(c => c.k === k)) { done.delete(k); seen.delete(k); }
+    const c = l.find(c => !done.has(c.k)); if (!c) return null; let fresh = false; if (!seen.has(c.k)) { seen.set(c.k, t); fresh = true; } const till = seen.get(c.k) + room.NAP.bid; if (t >= till) { done.add(c.k); return card(t); }
+    const q = room.pl(c.id), end = f => () => { if (now() - seen.get(c.k) < 500) return; done.add(c.k); f(); pals.knock(); };
+    return { k: c.k, fresh, till, ms: room.NAP.bid, tok: face(q), text: c.s ? c.bot ? `تلعب مكان ${q.n}؟` : `${q.n} خرج. تكمّل مكانه؟` : c.g ? `${q.n} بيديك مكانه` : `${q.n} عايز يلعب مكانك`, sub: c.s && c.bot ? 'ده كمبيوتر' : '', yes: [c.s ? 'العب مكانه' : c.g ? 'اقعد' : 'سيبهوله', end(() => c.s ? sit(q) : room.reply(c.id, true))], no: [c.s ? 'بتفرج بس' : 'لأ', end(() => { if (!c.s) room.reply(c.id, false); })] };
+  }
+
+  /* ---- everybody in this room, at the head of the page of friends ---- */
+  const tint = n => [...n].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) >>> 0;
+  const face = p => { const w = p.bot ? null : p.id === ME ? home.face : home.who(p.id); return w ? { ...w, n: p.n } : { n: p.n, c: tint(p.n) % 8 }; };
+  function rows() {
+    if (!live() || room.offline) return null; const S = room.S, mine = me(), w = sent(), ok = room.swaps, on = watching(), side = on && ok ? sideFor() : -1, seat = S.pl.filter(p => p.t >= 0), look = S.pl.filter(p => p.t < 0 && p.on), chair = pool() ? null : S.m.order; if (chair) seat.sort((a, b) => chair.indexOf(a.id) - chair.indexOf(b.id));
+    const line = p => {
+      const self = p.id === ME, sub = self ? p.t >= 0 ? 'إنت' : p.w ? 'إنت، بتتفرج بس' : 'إنت، وهتلعب الجيم الجاي لو في مكان' : p.bot ? 'كمبيوتر' : absent(p) || (p.t < 0 ? 'بيتفرج' : 'بيلعب'), l = [pals.tok(face(p), p.on || p.bot ? 'on' : 'off'), h('div', '', h('b', '', h('span', '', p.n)), h('small', p.on === 0 ? 'awol' : '', sub))];
+      const wait = () => { const b = press('alt', 'مستني رده', () => room.drop()); b.title = 'دوس عشان تلغي الطلب'; b.setAttribute('aria-label', 'مستني رد ' + p.n + '. دوس عشان تلغي'); return b; }, off = t => { const b = press('alt', t, () => {}); b.disabled = true; return b; };
+      if (ok && self && p.t < 0) l.push(press('alt', p.w ? 'هلعب الجاي' : 'بتفرج بس', () => room.stay(!p.w))); else if (ok && !self) {
+        if (on && p.t >= 0) l.push(...(room.spare(p) ? [press('act', 'العب مكانه', () => { sit(p); pals.sheet(false); })] : !p.on ? [h('small', '', 'مستنيينه شوية')] : p.loc ? [] : w && w.t === p.id ? [wait()] : cold(p.id) ? [off('مش دلوقتي')] : [press('act', 'اطلب مكانه', () => want(p))]));
+        else if (mine && mine.t >= 0 && !mine.loc && p.t < 0) l.push(w && w.t === p.id ? wait() : cold(p.id) ? off('مش دلوقتي') : press('act', 'اديله مكانك', () => want(p)));
+      } return h('li', self ? 'self_' : '', ...l);
+    };
+    const part = (t, l) => l.length ? h('section', 'room_', h('h3', '', t), h('ul', '', ...l.map(line))) : null, teams = side < 0 ? null : h('div', 'row', ...[0, 1].map(t => { const b = press('act', 'انزل مع ' + TNAME[t], () => { room.team(t); pals.sheet(false); }); b.disabled = teamList(S, t).length >= TEAM_MAX; return b; }));
+    return [part('بيلعبوا ' + GNAME[S.m.game], seat), teams, part('بيتفرجوا', look)].filter(Boolean);
+  }
+  const rowsK = () => !live() || room.offline ? '' : JSON.stringify([room.S.pl.map(p => [p.id, p.n, p.t, p.on, p.o, p.w, p.k, absent(p), (home.who(p.id) || {}).l]), room.S.bid, room.swaps, [...no.keys()].filter(cold)]);
+
+  /* ---- who came, who went, who sits where now ---- */
+  let was = null;
+  function news(S, info) {
+    const old = was, k = room.code + S.born, on = !!S.m && S.m.win < 0; was = { k, on, seed: S.m && S.m.seed, pl: new Map(S.pl.map(p => [p.id, { t: p.t, on: p.on, n: p.n, b: p.bot }])), bid: (S.bid || []).find(x => x.f === ME) }; if (room.offline || !old || old.k !== k || !on || !old.on || old.seed !== was.seed) { if (!on) { asked = tried = null; no.clear(); } return; }
+    const p = me(), o = old.pl.get(ME), by = S.pl.find(q => q.t >= 0 && !(old.pl.get(q.id) && old.pl.get(q.id).t >= 0) && !q.bot), s = info.sit, rest = pool() ? '' : 'كل حاجة زي ما سابها.';
+    if (by && by.id === ME && o && o.t < 0) { ui.toast(s && s.by === ME ? `إنت مكان ${s.n} دلوقتي` : 'نزلت تلعب', s && s.by === ME ? rest : '', S.m.game === 'fark' ? 1500 : 3400); sfx.swap(); asked = tried = null; }
+    else if (by && p && p.t < 0 && o && o.t >= 0) { ui.toast(by.n + ' بيلعب مكانك', 'وإنت بتتفرج.', 3400); sfx.swap(); asked = null; }
+    else if (by) { ui.toast(s && s.by === by.id ? `${by.n} قعد مكان ${s.n}` : by.n + ' نزل يلعب', '', 2600); sfx.join(); }
+    /* somebody else was quicker */
+    if (tried && now() - tried.at < 6000 && by && by.id !== ME && (!s || s.id === tried.id)) { ui.toast(by.n + ' سبقك على المكان', '', 2800); tried = null; }
+    /* my request is gone, and nobody has changed places */
+    if (old.bid && !was.bid && p && o && (p.t >= 0) === (o.t >= 0) && asked && old.bid.t === asked.id) { no.set(asked.id, now()); ui.toast(asked.n + ': مش دلوقتي', '', 2800); asked = null; }
+    for (const q of S.pl) { const z = old.pl.get(q.id); if (q.id === ME || q.bot) continue; if (!z && q.t < 0 && q.on) { ui.toast(q.n + ' دخل يتفرج', '', 2600); sfx.join(); } else if (z && !z.on && q.on && q.t >= 0 && !info.back) ui.toast(q.n + ' رجع مكانه', '', 2600); }
+  }
+  /* what is said when somebody goes in the middle of a match */
+  const left = S => { const l = S.pl.filter(p => p.t >= 0 && !p.on && !p.k); if (!S.m || S.m.win >= 0 || !l.length || room.offline) return ''; const g = S.m.game; return g === 'pool' ? teamList(S, l[l.length - 1].t).some(p => p.on) ? '' : 'الجيم مستنيه يرجع، أو حد يكمّل مكانه.' : g === 'chess' ? 'وقته ماشي لحد ما يرجع، أو حد يكمّل مكانه.' : 'الكمبيوتر بيلعب مكانه لحد ما يرجع، أو حد يكمّل.'; };
+
+  /* whoever is asked whether he wants that chair has heard it already */
+  const asks = S => watching() && room.swaps && !me().w && S.pl.some(p => room.spare(p) && !p.bot);
+
+  /* ---- at the end of a match: is there a chair for me in the next one? ---- */
+  function after() {
+    const e = $('endW'), S = room.S, p = me(), on = !!S && !!S.m && S.m.win >= 0 && !room.offline && !!p && p.t < 0; vis(e, on); if (!on) return; const yes = !p.w && room.next(ME), far = yes && room.idle >= room.NAP.gone, k = [p.w, yes, far].join(); if (e.dataset.k === k) return; e.dataset.k = k;
+    e.replaceChildren(h('span', '', p.w ? 'بتتفرج بس.' : far ? 'لسه هنا؟ دوس في أي حتة، وتلعب معاهم الجاي.' : yes ? 'الجيم الجاي إنت معاهم.' : 'كل الأماكن مليانة، هتتفرج على الجاي.'), ...(p.w || yes ? [press('link', p.w ? 'هلعب الجاي' : 'بتفرج بس', () => room.stay(!p.w))] : [])); ui.fitEnd();
+  }
+
+  /* ---- the button beside the settings: friends who are here, and not in this room ---- */
+  function badge() { const b = $('bPal'), on = hall.screen === 'game' && ((!!room.S && !room.offline) || !!home.acc), n = on && home.acc && home.up ? home.V.pals.filter(p => p.at && !home.mates.has(p.id)).length : 0, e = b.lastElementChild; vis(b, on); document.body.classList.toggle('four', hall.screen === 'game' && $('tools').querySelectorAll('.tool:not([hidden])').length > 3); vis(e, n > 0); if (e.textContent !== String(n)) e.textContent = n; b.setAttribute('aria-label', n ? 'صحابك، فاتحين دلوقتي: ' + n : 'صحابك'); }
+  $('bPal').addEventListener('click', () => { sfx.start(); sfx.click(); pals.sheet(true); });
+
+  function draw() { sign(); badge(); after(); pals.sheet(); pals.knock(); }
+  /* requests run out, and the keeper's page may only now have said that it knows of all this */
+  ticker.add(() => { if (hall.screen === 'game' && !room.offline && room.S) { sign(); if (watching() || room.S.bid) pals.knock(); if (!$('pals').hidden) pals.sheet(); if (!$('endW').hidden) after(); } });
+  return { card, rows, rowsK, news, left, asks, draw, badge, get watching() { return watching(); } };
 })();
 
 /* ============================================================
@@ -10567,7 +10771,7 @@ async function openRoom(code) {
   if (!ok) { ui.msg('الأونلاين مش شغال في النسخة دي من الصفحة. لازم تكون داخل بحساب Claude وصاحب الصفحة عازمك. تقدر تلعب ضد الكمبيوتر.'); return; }
   setHash(room.code); if (code) { if (!room.S) ui.seek(code); hall.go('lobby'); }
 }
-function leaveRoom() { room.leave(); setHash(''); hall.go('menu'); ui.menu(hall.cfg); linkView(''); }
+function leaveRoom() { home.rose(); room.leave(); setHash(''); hall.go('menu'); ui.menu(hall.cfg); linkView(''); }
 function linkView(code, out) {
   const j = !!code; $('menu').classList.toggle('joining', j); $('mk').textContent = out ? 'ارجع الأوضة' : j ? 'ادخل أوضة ' + code.toUpperCase() : 'افتح أوضة لصحابك'; $('mk').dataset.code = code || ''; $('mk').dataset.out = out || ''; ui.menu(hall.cfg);
 }
@@ -10646,13 +10850,15 @@ if (IN_CLAUDE) $('cp').textContent = 'انسخ الكود';
 
 /* game */
 $('bCam').addEventListener('click', () => { sfx.click(); hall.nextCam(); });
-$('bSet').addEventListener('click', () => { $('quit').textContent = room.offline ? 'ارجع للقايمة' : 'اقفل الجيم وارجع للأوضة'; ui.sheet(true); });
+/* leaving: whoever only watches just goes. A player closes the match for everybody, or gets up and leaves his chair to somebody else */
+$('bSet').addEventListener('click', () => { const w = seats.watching, on = !room.offline && !w; $('quit').textContent = room.offline ? 'ارجع للقايمة' : w ? 'اخرج من الأوضة' : 'اقفل الجيم للكل'; ui.vis($('part'), on); ui.sheet(true); });
+$('part').addEventListener('click', () => { sfx.click(); ui.sheet(false); leaveRoom(); });
 document.querySelectorAll('.set').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); ui.sheet(true); }));
 document.querySelectorAll('.rec').forEach(b => b.addEventListener('click', () => { sfx.start(); sfx.click(); ui.book(true); })); $('bkX').addEventListener('click', () => { sfx.click(); ui.book(false); }); for (const [b, v] of [['imY', true], ['imN', false]]) $(b).addEventListener('click', () => { sfx.start(); sfx.click(); book.answer(v); ui.isme(); }); $('book').addEventListener('click', e => { if (e.target === $('book')) ui.book(false); });
 $('shX').addEventListener('click', () => ui.sheet(false)); $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) ui.sheet(false); });
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (level.on) level.close(); else if (pals.open) pals.close(); else if (!$('book').hidden) ui.book(false); else if (!$('sheet').hidden) ui.sheet(false); });
 $('vol').addEventListener('input', e => { sfx.start(); sfx.vol = +e.target.value; });
-$('quit').addEventListener('click', () => { ui.sheet(false); if (room.offline) leaveRoom(); else room.ask({ op: 'lobby' }); });
+$('quit').addEventListener('click', () => { ui.sheet(false); if (room.offline || seats.watching) leaveRoom(); else room.ask({ op: 'lobby' }); });
 /* a game that the owner has closed is played to its end, and does not begin again */
 const closed = () => { const g = room.S && room.S.cfg.game; if (!g || !home.shut(g)) return false; ui.toast(GNAME[g] + ' مقفولة دلوقتي', 'اختار لعبة تانية.', 3600); return true; };
 $('again').addEventListener('click', () => { sfx.start(); if (closed()) return; ui.end(null); room.ask({ op: 'start' }); });
@@ -10698,7 +10904,7 @@ async function load3D() {
     document.addEventListener('visibilitychange', () => { if (revive) revive(); }); revive();
   });
   hall.update(0.016, 0.016); await G.prepare();
-  if (window.HOLD) window.BG = { ticker, home, pals, level, LEVEL, STOPN: OPENN, bills, trNotes, trPayS, sfx, book, game, table, chess, snakes, fark, tram, fz, CC, chessTurn, brain, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, fzCan, fzMayPush, fzFire, fzReal, FZT, FZFACE, FZPLACE, pkMoves, pkScore, pkName, pkIn, snkXY, snkMap, SNK, DT28, GEO, simulate, FKC, fkVal, fkAim, fkPlan, fkDealt, FKT, evMs, trUse, trAsk, trBuyers, shFrom, shDuel, shIn, shHas, shPair, shPack, SHB, SHT, shThink, shTease, TSALE, TMAPS, get TSQ() { return TSQ; }, get TKIN() { return TKIN; }, get TN() { return TN; }, get TS1() { return TS1; }, get TLAND() { return TLAND; }, get TSTREET() { return TSTREET; }, trAt, trFind, trRent, trWorth, trOf, trFull, trCan, trMoves, trPicks, trBuilds }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
+  if (window.HOLD) window.BG = { ticker, home, pals, seats, level, LEVEL, STOPN: OPENN, bills, trNotes, trPayS, sfx, book, game, table, chess, snakes, fark, tram, fz, CC, chessTurn, brain, hall, room, ui, G, ENGT: { ENG, applyAct, applyPower, fzCan, fzMayPush, fzFire, fzReal, FZT, FZFACE, FZPLACE, pkMoves, pkScore, pkName, pkIn, snkXY, snkMap, SNK, DT28, GEO, simulate, FKC, fkVal, fkAim, fkPlan, fkDealt, FKT, evMs, trUse, trAsk, trBuyers, shFrom, shDuel, shIn, shHas, shPair, shPack, SHB, SHT, shThink, shTease, TSALE, TMAPS, get TSQ() { return TSQ; }, get TKIN() { return TKIN; }, get TN() { return TN; }, get TS1() { return TS1; }, get TLAND() { return TLAND; }, get TSTREET() { return TSTREET; }, trAt, trFind, trRent, trWorth, trOf, trFull, trCan, trMoves, trPicks, trBuilds }, bot: (S, id) => ENG[S.m.game] && ENG[S.m.game].bot(S, S.m, id) };      // tests drive the frames themselves
   else { hall.update(0.016, 0.016); G.render(0.016, false); awake = true; loop.wake(); }
   $('c').classList.add('on'); $('load').remove(); say('ready');
   if (!window.HOLD) setTimeout(() => { if (G.stage === 'pool') G.cueStyle(myCue()); G.prepare(true); }, 500);
