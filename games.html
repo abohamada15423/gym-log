@@ -9,7 +9,7 @@
 <meta property="og:description" content="بلياردو وشطرنج وسلم وثعبان وبوكر وبصرة وآخر كارت ودومنة وفركش والترماي والفتيل ليك ولصحابك. افتح اللينك وادخل الأوضة على طول.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='23' fill='%23120b08'/%3E%3Ccircle cx='24' cy='24' r='12' fill='%23f6efdd'/%3E%3Cpath d='M24 15l5 9-5 9-5-9z' fill='%23c4261a'/%3E%3C/svg%3E">
-<meta name="beyn" content="202701010139 1 0.170.0">
+<meta name="beyn" content="202701010428 1 0.170.0">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120b08">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -354,7 +354,7 @@ body:has(.sheet:not([hidden])) #load{visibility:hidden}
   #tip{bottom:calc(122px + env(safe-area-inset-bottom))}
   #hint{left:66px;right:92px;font-size:14px;line-height:1.4}.power #hint{left:16px;right:60px;bottom:calc(116px + env(safe-area-inset-bottom))}
   .cardgame #tools{bottom:auto;top:calc(8px + env(safe-area-inset-top));flex-direction:row}
-  .cardgame #hint{left:14px;right:112px;bottom:calc(var(--tag) + 5px)}.cardgame.power #hint{left:124px;right:98px}
+  .cardgame #hint{left:14px;right:112px;bottom:calc(var(--tag) + 5px)}.cardgame.power #hint{left:124px;right:98px}.cardgame.power:has(#acts .act:nth-child(3)) #hint{right:114px}
   .cardgame #cards{left:8px;bottom:calc(var(--hand) + 34px);gap:4px}.cardgame #cards .card{width:52px;height:58px;padding:6px 2px 4px;font-size:0;justify-content:center;border-radius:9px}.cardgame #cards .card svg{width:28px;height:28px}
   .cardgame #tip{left:12px;bottom:calc(var(--hand) + 102px)}
   #acts{right:8px;bottom:calc(var(--hand) + 34px);gap:7px}.act{min-height:46px;padding:2px 16px 6px;font-size:16px}
@@ -1662,8 +1662,6 @@ function lastDraw(m, pid, n, rnd) {
 }
 /* the colour somebody has most of */
 const lastCol = h => { const n = [0, 0, 0, 0]; h.forEach(c => { if (LC[c][0] < 4) n[LC[c][0]]++; }); return n.indexOf(Math.max(...n)); };
-/* how quickly the cards come when somebody draws until he can play, in seconds each: the more of them, the quicker */
-const HUNT = n => Math.min(0.21, 2.4 / n);
 function lastRound(S, m, rnd) {
   m.dk = shuffle(range(LC.length), rnd); m.dir = 1; m.pend = 0; m.one = null; m.drew = null; m.stop = 0; m.res = null; m.fx = {}; m.act = null; for (const p of m.order) m.h[p] = m.dk.splice(-7);
   let i = m.dk.length - 1; while (LC[m.dk[i]][1] > 9) i--; m.ds = m.dk.splice(i, 1); m.col = LC[m.ds[0]][0]; m.who = m.order[(m.rd - 1) % m.order.length]; return { k: 'deal', first: true };
@@ -1680,12 +1678,11 @@ const LAST = {
     if (a.t === 'draw' || a.t === 'idle') {
       if (m.drew !== null) return null; m.one = null; m.arm = 0;
       if (m.pend) { const n = m.pend; m.pend = 0; if (hit(pid)) { ev.push({ k: 'draw', by: pid, cards: lastDraw(m, pid, n, rnd), forced: 1 }); const g = giveAb(S, m, pid, rnd); if (g) ev.push({ k: 'gift', by: pid }); } m.who = nextOf(m, pid); return ev; }
-      /* nothing to play: he goes on drawing until something comes that fits, and that one he has to play */
-      const got = []; for (;;) { const [c] = lastDraw(m, pid, 1, rnd); if (c === undefined) break; got.push(c); if (lastOk(m, c)) { m.drew = c; break; } }
-      if (got.length) ev.push({ k: 'draw', by: pid, cards: got, hunt: 1 }); if (m.drew === null) { ev.push({ k: 'pass', by: pid }); m.who = nextOf(m, pid); return ev; }
-      /* his time ran out: it is played for him */
-      if (a.t === 'draw') return ev; a = { t: 'play', c: m.drew, col: lastCol(h) };
+      /* one card, and no more. If it fits he may play it at once or keep it; otherwise, or when his time has run out, the turn goes on */
+      const [c] = lastDraw(m, pid, 1, rnd); ev.push(c === undefined ? { k: 'pass', by: pid } : { k: 'draw', by: pid, cards: [c] });
+      if (c !== undefined && a.t === 'draw' && lastOk(m, c)) m.drew = c; else m.who = nextOf(m, pid); return ev;
     }
+    if (a.t === 'pass') { if (m.drew === null) return null; m.drew = null; m.arm = 0; m.who = nextOf(m, pid); return [{ k: 'pass', by: pid }]; }
     const i = h.indexOf(a.c); if (a.t !== 'play' || i < 0 || !lastOk(m, a.c) || (m.drew !== null && m.drew !== a.c)) return null;
     const [col, k] = LC[a.c]; if (k >= WILD && !(a.col >= 0 && a.col < 4)) return null;
     h.splice(i, 1); m.ds.push(a.c); if (m.ds.length > 14) m.dk.unshift(...shuffle(m.ds.splice(0, 6), rnd)); m.col = k >= WILD ? a.col : col; m.drew = null; m.one = null; ev.push({ k: 'play', by: pid, c: a.c, col: m.col });
@@ -1696,9 +1693,9 @@ const LAST = {
     let n = nextOf(m, pid); if (k === SKIP || (k === REV && m.order.length === 2)) { if (hit(n)) { ev.push({ k: 'skip', of: n }); n = nextOf(m, n); } }
     if (k === TWO) m.pend += 2; if (k === FOUR) m.pend += 4; m.who = n; return ev;
   },
-  auto(S, m, pid) { return m.drew !== null ? { t: 'play', c: m.drew, col: lastCol(m.h[pid]) } : { t: 'idle' }; },
+  auto(S, m, pid) { return m.drew !== null ? { t: 'pass' } : { t: 'idle' }; },
   bot(S, m, pid) {
-    const h = m.h[pid], ok = h.filter(c => lastOk(m, c) && (m.drew === null || m.drew === c)); if (!ok.length) return { t: 'draw' };
+    const h = m.h[pid], ok = h.filter(c => lastOk(m, c) && (m.drew === null || m.drew === c)); if (!ok.length) return m.drew !== null ? { t: 'pass' } : { t: 'draw' };
     const cnt = [0, 0, 0, 0]; h.forEach(c => { if (LC[c][0] < 4) cnt[LC[c][0]]++; }); const foe = m.h[nextOf(m, pid)].length;
     const s = c => { const [col, k] = LC[c]; return (k === FOUR ? (foe < 4 ? 9 : -4) : k === WILD ? -2 : k >= 10 ? (foe < 4 ? 8 : 3) : 4) + (col < 4 ? cnt[col] * 0.6 : 0) + Math.random(); };
     const c = ok.sort((a, b) => s(b) - s(a))[0]; return { t: 'play', c, col: LC[c][1] >= WILD ? lastCol(h) : undefined, call: h.length === 2 };
@@ -1823,7 +1820,7 @@ function applyAct(S0, pid, a) {
   if (a.t === 'next') { if (!m.stop) return null; m.rd++; m.seq++; m.uses = 0; const ev = ENG[m.game].round(S, m, rnd); m.note = { s: m.seq, k: 'round' }; return { S, ev }; }
   if (m.stop) return null; const late = FREE[a.t] === 1;
   const ev = ENG[m.game].act(S, m, pid, a, rnd); if (!ev) return null;
-  if (!late) { m.seq++; if (m.who !== pid || m.stop) { m.act = null; if (m.fx.peek) m.fx.peek = null; } }
+  if (!late) { m.seq++; if (m.who !== pid || m.stop) { m.act = null; if (m.fx.peek) m.fx.peek = null; if (m.fx.dump) m.fx.dump = 0; } }
   if (m.win >= 0 && m.win < m.sc.length) S.sc[m.win] = (S.sc[m.win] || 0) + 1;      // chess: one more than the last side means a draw
   m.note = { s: m.seq, by: pid }; return { S, ev };
 }
@@ -1843,7 +1840,6 @@ function autoPower(S, pid) {
 /* how long each thing takes on the table, in milliseconds: the players' pictures and the keeper's clock share it */
 const SNK_HOP = 160, SNK_DIE = 860, TR_HOP = 125;      // one square; from the hand until the die lies still
 const EVT = {
-  last: { draw: e => { const n = e.cards.length; return e.hunt ? Math.round(1000 * (0.34 + HUNT(n) * n)) + (n > 1 ? 260 : 0) : 260 + 130 * n; } },
   domino: { round: (e, m) => { const c = domCountMs(m); return c ? (e.shut ? CNT.shut : CNT.out) + c : 2300; } },
   chess: { mv: e => 380 + (e.boom ? 650 : 0), sw: 700, back: 600, crown: 600, betray: 700, over: 700, offer: 0, no: 0 },
   poker: { deal: 1300, bet: e => e.v ? 620 : 460, fold: 480, pot: 480, open: 1000, board: e => 420 + 230 * e.c.length + (e.slow ? 1100 : 250), show: 1300, win: 1700, out: 900, redraw: 900, redo: 1100, tax: 850, round: e => e.win >= 0 ? 1300 : 500 },
@@ -3461,7 +3457,7 @@ const FLOAT = window.name === 'beyn', takeMove = () => { const m = store.get('mo
 const ME = (() => { try { if (MOVED && MOVED.id) sessionStorage.setItem('bg.id', MOVED.id); let v = sessionStorage.getItem('bg.id'); if (!v) sessionStorage.setItem('bg.id', v = rid(8)); return v; } catch (e) { return rid(8); } })();
 const cleanName = s => String(s ?? '').replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, 14);
 /* goes up when the rules or the messages change. A page is always the newest one, an installed program may not be */
-const VERSION = 20;
+const VERSION = 21;
 const TEAM_MAX = 4;
 const BOTS = ['عم سيد', 'أم حسن', 'حمادة', 'الكابتن', 'زيزو', 'نانا'];
 
@@ -7337,7 +7333,7 @@ const HOWTO = {
     [['التنشين', 'حرّك الماوس، أو السهمين يمين وشمال للدقة'], ['الضرب', 'دوس واسحب لورا وسيب، أو دوس مسافة وسيب'], ['السبين', 'حرّك النقطة الحمرا على البيضا اللي تحت'], ['الكاميرا', 'كليك يمين واسحب، والعجلة للزوم، وC تغيّر المنظر'], ['إلغاء الضربة', 'كليك يمين أو Esc وانت ساحب']],
   basra: [['اللمّ', 'الورقة بتلمّ اللي زيها، أو أي ورق مجموعه قيمتها'], ['الولد والكومي', 'الولد و7 الديناري بيقشوا الترابيزة كلها'], ['البصرة', 'لو لمّيت كل اللي على الترابيزة بورقة عادية: 10 نقط'], ['الحساب', 'الأكتر ورق 30، والآس والولد 1، و2 السباتي 2، و10 الديناري 3'], ARRANGE],
   chess: [['اللعب', 'دوس على القطعة وبعدها على الخانة، أو اسحبها. الترقية بتختارها'], ['الوقت', 'لكل لاعب وقته، وكل دور بيزوّد ثانيتين. اللي وقته يخلص يخسر'], ['بالقدرات', 'مفيش كش مات: اللي ياكل الملك يكسب. قدرة واحدة في الدور، ودورها ما ينفعش ياكل الملك. اللي يخسر قطعة كبيرة ياخد كارت'], ['التعادل', 'باتفاقكم، أو مفيش نقلة، أو نفس الوضع 3 مرات، أو 50 نقلة من غير أكل'], ['الكاميرا', 'الزرار بيغيّر المنظر، ومنه رسم مسطح من فوق للشباك الصغير']],
-  last: [['اللعب', 'نفس اللون أو نفس الرقم أو ورقة لون'], ['مفيش؟', 'بتفضل تسحب لحد ما تيجي ورقة تتلعب، وتلعبها'], ['اسحب 2 و4', 'بيتراكموا: رد بزيها أو اسحب المجموع كله ودورك يعدّي'], ['آخر كارت', 'دوس الزرار لما يفضل معاك اتنين، قبل ما حد يمسكك وتسحب 2'], ['المكسب', 'أول واحد يخلّص ورقه'], ARRANGE],
+  last: [['اللعب', 'نفس اللون أو نفس الرقم أو ورقة لون'], ['مفيش؟', 'اسحب ورقة واحدة. لو نفعت العبها أو خليها معاك، ولو مانفعتش دورك يعدّي'], ['اسحب 2 و4', 'بيتراكموا: رد بزيها أو اسحب المجموع كله ودورك يعدّي'], ['آخر كارت', 'دوس الزرار لما يفضل معاك اتنين، قبل ما حد يمسكك وتسحب 2'], ['المكسب', 'أول واحد يخلّص ورقه'], ARRANGE],
   domino: [['اللعب', 'ركّب حجر على أي طرف. ماعكش؟ اسحب من الأرض، ولو مفيش أرض بتمرّر'], ['اتنين', '7 ورق لكل واحد، والباقي أرض'], ['تلاتي', 'من غير البلاطة، و9 ورق لكل واحد'], ['رباعي', '7 ورق لكل واحد، تيمات أو كل واحد لوحده'], ['التوزيع', 'بيتعاد لوحده لو حد نزله 6 من نفس النوع أو 5 بفات'], ['القفلة', 'مفيش حجر يركب على أي طرف؟ الأقل نقط يكسب، وفي التيمات بأقل إيد لوحدها'], ['الحساب', 'اللي يكسب ياخد نقط الباقيين، وفي التيمات ورق الاتنين التانيين'], ['التيمات', 'اللي يكسبوا الجولة، أي حد فيهم يبدأ اللي بعدها'], ['ترتيب الأحجار', 'اسحب الحجر يمين أو شمال، ولو سحبته للترابيزة يتلعب']],
 };
 
@@ -8483,12 +8479,9 @@ const table = (() => {
     deal(e) { const m = cur.S.m; summary(false); D.h = clone(m.h); D.dk = (m.dk || []).slice(); if (m.st) D.st = m.st.slice(); const n = order().length; if (e.first) { Object.assign(D, clone(m)); slots.clear(); for (const p of P.values()) { p.zone = ''; const [x, y] = deckAt(); if (!isDom()) { p.o.position.set(x, 0.03, -y); p.o.quaternion.copy(flatQ(0, false)); } } D.reveal = false; if (isDom() && n === 3) { D.out = 1; const k = store.get('seen.three', 0); if (k < 3) { store.set('seen.three', k + 1); ui.toast('تلاتي', 'من غير البلاطة، و9 ورق لكل واحد.'); } } } const at = new Map(); order().forEach((p, i) => (D.h[p] || []).forEach((c, k) => at.set(c, (k * n + i) * (e.first ? 0.045 : 0.055)))); (D.tb || []).forEach((c, k) => { if (typeof c === 'number' && e.first) at.set(c, 0.5 + k * 0.1); }); layout({ deal: c => at.get(c) || 0 }); },
     last(e) { D.tb = []; D.cap[e.sd].push(...e.cards); sfx.sweep(); layout({ dur: 0.6 }); ui.toast('الباقي راح لآخر واحد لمّ', null, 1600); },
     draw(e) {
-      const h = D.h[e.by], n = e.cards.length, st = e.hunt ? HUNT(n) : 0.12, at = new Map(e.cards.map((c, i) => [c, i * st])); if (kind === 'last') D.dk.splice(-n); else D.st = D.st.filter(c => !e.cards.includes(c)); h.push(...e.cards); if (kind === 'last' && e.forced && n > 1) { D.pend = 0; say(e.by, 'سحب ' + n); }
-      /* drawing until something fits: everybody counts along, higher and higher, and the one that fits lights up */
-      if (e.hunt) {
-        const m = cur.S.m, fits = m.drew !== null || m.who !== e.by && m.ds[m.ds.length - 1] === e.cards[n - 1], [x, y] = deckAt(); if (n > 1) e.cards.forEach((c, i) => later(i * st + 0.05, () => { say(e.by, 'سحب ' + (i + 1), 1900); sfx.count(Math.min(9, i), 0); }));
-        later((n - 1) * st + 0.4, () => { if (n > 5) { say(e.by, 'سحب ' + n + '!', 2600); sfx.hit(); G.st.shake = 0.022; } if (!fits) return; sfx.good(); G.light(x, y, '#ffd76a', 4); G.wave(x, y, 0.3, '#ffd76a'); const p = P.get(e.cards[n - 1]); if (p && p.zone === 'me') p.hop = 1; });
-      }
+      const h = D.h[e.by], n = e.cards.length, at = new Map(e.cards.map((c, i) => [c, i * 0.12])); if (kind === 'last') D.dk.splice(-n); else D.st = D.st.filter(c => !e.cards.includes(c)); h.push(...e.cards); if (kind === 'last' && e.forced && n > 1) { D.pend = 0; say(e.by, 'سحب ' + n); }
+      /* the card I have just drawn can be played: it jumps, and nobody else is told */
+      if (kind === 'last' && e.by === ME && cur.S.m.drew === e.cards[0]) later(0.4, () => { sfx.good(); const p = P.get(e.cards[0]); if (p && p.zone === 'me') p.hop = 1; });
       layout({ deal: c => at.get(c) || 0 });
     },
     pass(e) { say(e.by, isDom() ? 'مرّر' : 'عدّى'); sfx.knock(); }, lead(e) { say(e.by, 'ابدأ إنت'); sfx.deal(); }, skip(e) { say(e.of, 'اقعد!'); sfx.foul(); }, rev() { D.dir = cur.S.m.dir; sfx.swap(); }, call(e) { say(e.by, 'آخر كارت!', 2600); sfx.turn(); }, shield(e) { say(e.of, 'درع!'); sfx.lock(0); },
@@ -8525,9 +8518,9 @@ const table = (() => {
     const old = V, m = S.m; V = S; soon = []; uncount(); if (m.one && m.one.ok && !(old && old.m && old.m.one && old.m.one.ok && old.m.one.id === m.one.id) && !says.has(m.one.id)) say(m.one.id, 'آخر كارت!', 2600); const look = D.look; D = clone(m); shownM = JSON.stringify(m); D.look = look; D.reveal = (!!m.stop || m.win >= 0) && m.game !== 'basra'; if (isPk()) PK.settle(m); if (isSh()) SH.settle(m); hot = new Set(); sel = null; layout(); hand(); passAt = 0; const me = room.pl(ME) && iPlay();
     summary(m.stop && m.win < 0 && !isPk() && !queue.length);      /* somebody may have gone on already */
     if (m.win >= 0) { if (!endAt && !hall.ended) finish(); return; }
-    const k = m.seq + m.who; if (k !== lastTurn) { lastTurn = k; if (!m.stop) { const i = m.order.indexOf(m.who); G.turn(SEATCOL[m.duo ? i % 2 : i]); if (asked(m, ME) && me) { sfx.turn(); document.title = room.offline ? 'بين الجيمات' : '● دورك، بين الجيمات'; const n = store.get('seen.' + kind, 0); if (m.mate) ui.hint('مين يبدأ، إنت ولا صاحبك؟'); else if (n < 3) { store.set('seen.' + kind, n + 1); ui.hint({ basra: TOUCH ? 'دوسة على الورقة بتوريك هتلمّ إيه، والتانية بتلعبها.' : 'دوس على الورقة تلعبها. اللي هتلمّه بينوّر على الترابيزة.', last: 'نفس اللون أو الرقم. مفيش؟ اسحب لحد ما تلعب.', domino: 'دوس على الحجر اللي يركب على طرف من الطرفين.', poker: 'ورقتينك ليك لوحدك، واللي في النص للكل.', shayeb: '' }[kind]); } else { const q = store.get('seen.sort', 0); if (q < 3 && !isPk() && !isSh() && m.h[ME].length > 2) { store.set('seen.sort', q + 1); ui.hint(isDom() ? 'رتّب إيدك: اسحب الحجر يمين أو شمال.' : 'رتّب إيدك: اسحب الورقة يمين أو شمال.'); } else ui.hint(''); } } else { document.title = 'بين الجيمات'; ui.hint(''); } } }
+    const k = m.seq + m.who; if (k !== lastTurn) { lastTurn = k; if (!m.stop) { const i = m.order.indexOf(m.who); G.turn(SEATCOL[m.duo ? i % 2 : i]); if (asked(m, ME) && me) { sfx.turn(); document.title = room.offline ? 'بين الجيمات' : '● دورك، بين الجيمات'; const n = store.get('seen.' + kind, 0); if (m.mate) ui.hint('مين يبدأ، إنت ولا صاحبك؟'); else if (n < 3) { store.set('seen.' + kind, n + 1); ui.hint({ basra: TOUCH ? 'دوسة على الورقة بتوريك هتلمّ إيه، والتانية بتلعبها.' : 'دوس على الورقة تلعبها. اللي هتلمّه بينوّر على الترابيزة.', last: 'نفس اللون أو الرقم. مفيش؟ اسحب ورقة واحدة.', domino: 'دوس على الحجر اللي يركب على طرف من الطرفين.', poker: 'ورقتينك ليك لوحدك، واللي في النص للكل.', shayeb: '' }[kind]); } else { const q = store.get('seen.sort', 0); if (q < 3 && !isPk() && !isSh() && m.h[ME].length > 2) { store.set('seen.sort', q + 1); ui.hint(isDom() ? 'رتّب إيدك: اسحب الحجر يمين أو شمال.' : 'رتّب إيدك: اسحب الورقة يمين أو شمال.'); } else ui.hint(''); } } else { document.title = 'بين الجيمات'; ui.hint(''); } } }
     if (isSh()) { if (!(mode && mode.k === 'src' && me && m.who === ME)) { mode = null; ui.hint(SH.hint(m)); } }
-    if (kind === 'last' && m.drew !== null && m.who === ME && me) { sel = m.drew; ui.hint('جت ورقة تتلعب، العبها'); }
+    if (kind === 'last' && m.drew !== null && m.who === ME && me) { sel = m.drew; ui.hint('جت ورقة تتلعب'); }
     acts(); if (m.who === ME && me && !m.stop && kind === 'domino' && domStuck(m, ME)) { if (helps(m)) ui.hint('مفيش حجر يركب: استخدم كارت أو عدّي'); else passAt = performance.now() + 1100; }
   }
   function clear() { uncount(); grip = null; P.clear(); slots.clear(); deckB = null; capB = []; extra = []; hot = new Set(); sel = over = null; }
@@ -8631,7 +8624,7 @@ const table = (() => {
   $('cols').addEventListener('click', e => { const i = [...$('cols').children].indexOf(e.target.closest('button')); if (i >= 0 && mode && mode.k === 'color') { sfx.click(); send({ t: 'play', c: mode.c, col: i }); } });
   function acts() {
     const m = V && V.m, l = []; if (m && isPk()) { if (m.stop && m.win < 0 && iPlay()) l.push(['الدور الجاي', () => room.ask({ op: 'act', a: { t: 'next' } })]); } else if (m && m.win < 0 && !m.stop && iPlay()) {
-      const h = m.h[ME] || [], t = myTurn(); if (t && canDraw()) l.push(['اسحب' + (m.pend ? ' ' + m.pend : ''), draw, m.pend || kind === 'last' && !playable().size ? 'hot' : '']); if (t && kind === 'last' && m.drew !== null) l.push(['العبها', () => { sel = m.drew; tap(m.drew); }, 'gold']); if (t && isDom() && domStuck(m, ME) && helps(m)) l.push(['عدّي', () => send({ t: 'pass' })]); if (isSh()) { if (t && TOUCH && SH.over !== null && !(mode && mode.k === 'src')) l.push(['اسحبها', () => SH.pull(SH.over), 'gold']); if (SH.mayMix()) l.push(['لخبط ورقك', SH.mix]); } if (t && m.mate) l.push(['صاحبك يبدأ', () => { sfx.click(); send({ t: 'give' }); }, 'mate']);
+      const h = m.h[ME] || [], t = myTurn(); if (t && canDraw()) l.push(['اسحب' + (m.pend ? ' ' + m.pend : ''), draw, m.pend || kind === 'last' && !playable().size ? 'hot' : '']); if (t && kind === 'last' && m.drew !== null) l.push(['العبها', () => { sel = m.drew; tap(m.drew); }, 'gold'], ['خليها', () => send({ t: 'pass' })]); if (t && isDom() && domStuck(m, ME) && helps(m)) l.push(['عدّي', () => send({ t: 'pass' })]); if (isSh()) { if (t && TOUCH && SH.over !== null && !(mode && mode.k === 'src')) l.push(['اسحبها', () => SH.pull(SH.over), 'gold']); if (SH.mayMix()) l.push(['لخبط ورقك', SH.mix]); } if (t && m.mate) l.push(['صاحبك يبدأ', () => { sfx.click(); send({ t: 'give' }); }, 'mate']);
       if (kind === 'last') { if ((m.who === ME && h.length === 2 && !m.arm && h.some(c => lastOk(m, c))) || (m.one && m.one.id === ME && !m.one.ok)) l.push(['آخر كارت!', () => { room.ask({ op: 'act', a: { t: 'call' } }); sfx.click(); }, 'gold']); if (m.one && !m.one.ok && m.one.id !== ME) l.push(['امسك ' + nameOf(m.one.id) + '!', () => { room.ask({ op: 'act', a: { t: 'catch' } }); }, 'hot']); }
     }
     const k = l.map(q => q[0]).join(); if ($('acts').dataset.k === k && !k) return; $('acts').dataset.k = k; $('acts').replaceChildren(...l.map(([t, f, c]) => { const b = h_btn(t, c); b.addEventListener('click', f); return b; }));
